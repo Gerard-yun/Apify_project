@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ClinicalTrials.gov Intelligence Output",
+  "description": "Structured clinical trials dataset and run summary produced by the Actor.",
+  "type": "object",
+  "properties": {
+    "trials": {
+      "type": "string",
+      "title": "Clinical Trials Dataset",
+      "description": "Structured list of matching clinical trials from NIH ClinicalTrials.gov v2 API.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including total fetched trial count, filters used, and capture timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
