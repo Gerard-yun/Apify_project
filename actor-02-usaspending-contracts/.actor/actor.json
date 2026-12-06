@@ -1,0 +1,51 @@
+{
+  "actorSpecification": 1,
+  "name": "usaspending-federal-contracts-mcp",
+  "title": "USASpending Federal Contracts & Grants API (MCP)",
+  "description": "Structured US federal government contracts, grants, recipients, award amounts, NAICS codes, and awarding agencies from official USASpending.gov v2 API. Built for GovCon sales, equity analysts, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "US Federal Awards Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "awardId",
+              "recipientName",
+              "awardAmount",
+              "awardingAgency",
+              "awardingSubAgency",
+              "awardType",
+              "startDate",
+              "endDate",
+              "description",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "awardId": { "label": "Award ID", "format": "text" },
+              "recipientName": { "label": "Recipient", "format": "text" },
+              "awardAmount": { "label": "Amount ($)", "format": "number" },
+              "awardingAgency": { "label": "Agency", "format": "text" },
+              "startDate": { "label": "Start Date", "format": "text" },
+              "description": { "label": "Description", "format": "text" },
+              "url": { "label": "Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

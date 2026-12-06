@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "USASpending Federal Contracts & Grants Output",
+  "description": "Structured US federal awards dataset and run summary produced by the Actor.",
+  "type": "object",
+  "properties": {
+    "awards": {
+      "type": "string",
+      "title": "US Federal Awards Dataset",
+      "description": "Structured list of matching federal contracts, grants, or IDVs from USASpending.gov v2 API.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including total fetched award count, total dollar value, filters used, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "title": "USASpending Federal Contracts & Grants Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Search keywords in award descriptions (e.g., ['artificial intelligence'], ['cybersecurity'], ['semiconductor']).",
+      "editor": "stringList",
+      "prefill": ["artificial intelligence"]
+    },
+    "recipientName": {
+      "title": "Recipient / Contractor Name",
+      "type": "string",
+      "description": "Filter by company or organization name (e.g., 'Palantir', 'Lockheed Martin', 'SpaceX', 'Microsoft').",
+      "editor": "textfield"
+    },
+    "awardingAgency": {
+      "title": "Awarding Agency",
+      "type": "string",
+      "description": "Filter by top-tier federal agency name (e.g., 'Department of Defense', 'Department of Health and Human Services', 'NASA').",
+      "editor": "textfield"
+    },
+    "awardCategory": {
+      "title": "Award Category",
+      "type": "string",
+      "description": "Choose between federal procurement contracts, grants, or direct payments.",
+      "editor": "select",
+      "enum": ["contracts", "grants", "idvs", "loans"],
+      "default": "contracts"
+    },
+    "startDate": {
+      "title": "Start Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Filter awards active on or after this date.",
+      "editor": "textfield",
+      "default": "2025-01-01"
+    },
+    "endDate": {
+      "title": "End Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Filter awards active on or before this date.",
+      "editor": "textfield",
+      "default": "2026-12-31"
+    },
+    "minAwardAmount": {
+      "title": "Minimum Award Amount (USD)",
+      "type": "number",
+      "description": "Optional minimum contract/grant dollar value (e.g., 1000000 for $1M+ awards).",
+      "default": 100000
+    },
+    "maxAwardAmount": {
+      "title": "Maximum Award Amount (USD)",
+      "type": "number",
+      "description": "Optional maximum contract/grant dollar value.",
+      "minimum": 0
+    },
+    "naicsCodes": {
+      "title": "NAICS Industry Codes",
+      "type": "array",
+      "description": "Optional list of 6-digit NAICS codes (e.g., ['541511', '541512'] for software/IT services).",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of federal awards to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}
