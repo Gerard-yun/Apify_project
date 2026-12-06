@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "name": "clinical-trials-intelligence-mcp",
+  "title": "ClinicalTrials.gov Intelligence & MCP API",
+  "description": "Structured clinical trial search, sponsor tracking, primary endpoints, and enrollment data from NIH ClinicalTrials.gov v2 API. Built for biotech analysts, pharma BD, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Clinical Trials Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "nctId",
+              "briefTitle",
+              "overallStatus",
+              "phases",
+              "leadSponsor",
+              "sponsorClass",
+              "conditions",
+              "interventions",
+              "enrollmentCount",
+              "primaryCompletionDate",
+              "lastUpdatePostDate",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "nctId": { "label": "NCT ID", "format": "text" },
+              "briefTitle": { "label": "Title", "format": "text" },
+              "overallStatus": { "label": "Status", "format": "text" },
+              "phases": { "label": "Phase", "format": "array" },
+              "leadSponsor": { "label": "Sponsor", "format": "text" },
+              "enrollmentCount": { "label": "Enrollment", "format": "number" },
+              "primaryCompletionDate": { "label": "Primary Completion", "format": "text" },
+              "url": { "label": "Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "clinical-trials-intelligence-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract structured clinical trials, sponsors, endpoints, and recruitment signals from ClinicalTrials.gov v2 API — ready for AI agents (MCP) and biotech research.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test:local": "node src/test_local.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

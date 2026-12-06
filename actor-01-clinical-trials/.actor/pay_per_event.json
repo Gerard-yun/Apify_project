@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "trial-extracted": {
+    "eventTitle": "Clinical trial record extracted",
+    "eventDescription": "Charged per structured clinical trial record returned in the dataset.",
+    "eventPriceUsd": 0.004
+  }
+}

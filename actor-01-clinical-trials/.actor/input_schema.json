@@ -1,0 +1,90 @@
+{
+  "title": "ClinicalTrials.gov Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "condition": {
+      "title": "Disease / Condition",
+      "type": "string",
+      "description": "Search by medical condition or disease (e.g., 'Alzheimer', 'obesity', 'NSCLC', 'GLP-1').",
+      "editor": "textfield",
+      "prefill": "obesity"
+    },
+    "intervention": {
+      "title": "Drug / Intervention",
+      "type": "string",
+      "description": "Search by drug, biologic, or intervention name (e.g., 'semaglutide', 'pembrolizumab').",
+      "editor": "textfield"
+    },
+    "sponsor": {
+      "title": "Lead Sponsor / Company",
+      "type": "string",
+      "description": "Filter by sponsor or pharma company (e.g., 'Eli Lilly', 'Novo Nordisk', 'Pfizer').",
+      "editor": "textfield"
+    },
+    "queryTerm": {
+      "title": "General Search Term",
+      "type": "string",
+      "description": "Free-text search across all fields (optional).",
+      "editor": "textfield"
+    },
+    "statuses": {
+      "title": "Recruitment Status",
+      "type": "array",
+      "description": "Filter by study recruitment status. Leave empty for all statuses.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "RECRUITING",
+          "NOT_YET_RECRUITING",
+          "ACTIVE_NOT_RECRUITING",
+          "COMPLETED",
+          "TERMINATED",
+          "SUSPENDED",
+          "WITHDRAWN"
+        ]
+      },
+      "default": ["RECRUITING", "ACTIVE_NOT_RECRUITING"]
+    },
+    "phases": {
+      "title": "Clinical Phase",
+      "type": "array",
+      "description": "Filter by clinical trial phase (applied post-fetch for precision).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["EARLY_PHASE1", "PHASE1", "PHASE2", "PHASE3", "PHASE4", "NA"]
+      },
+      "default": []
+    },
+    "sponsorClass": {
+      "title": "Sponsor Type",
+      "type": "string",
+      "description": "Filter by sponsor organization type (INDUSTRY = pharma/biotech companies).",
+      "editor": "select",
+      "enum": ["ALL", "INDUSTRY", "NIH", "FED", "OTHER"],
+      "default": "ALL"
+    },
+    "updatedSince": {
+      "title": "Updated Since (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only include trials whose lastUpdatePostDate is on or after this date (great for scheduled monitoring).",
+      "editor": "textfield"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of clinical trials to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "includePrimaryOutcomes": {
+      "title": "Include Primary Endpoints & Locations",
+      "type": "boolean",
+      "description": "Include detailed primary outcome measures and top trial countries.",
+      "default": true
+    }
+  }
+}

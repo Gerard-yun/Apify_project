@@ -1,0 +1,15 @@
+# Apify Project — Automated AI & Data Actors
+
+Monorepo for Apify Store + MCP Server Actors.
+
+## Actors
+
+| # | Folder | Actor Name | Data Source | Pricing |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | `actor-01-clinical-trials` | **ClinicalTrials.gov Intelligence & MCP API** | NIH ClinicalTrials.gov v2 API (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/trial) |
+
+## Deploying on Apify Console
+1. Go to **Apify Console → Actors → Create new → Link Git repository**.
+2. Repository URL: `https://github.com/Gerard-yun/Apify_project`
+3. Set **Folder path** to the Actor directory (e.g., `actor-01-clinical-trials`).
+4. Click **Build**, test once, then enable **Pay-Per-Event** and **Publish**.
