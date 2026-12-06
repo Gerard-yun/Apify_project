@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "cve-extracted": {
+    "eventTitle": "KEV vulnerability record extracted",
+    "eventDescription": "Charged per structured CISA KEV vulnerability record returned.",
+    "eventPriceUsd": 0.004
+  }
+}

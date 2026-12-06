@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "CISA KEV Vulnerability Intelligence Output",
+  "description": "Structured CISA Known Exploited Vulnerabilities dataset and catalog summary.",
+  "type": "object",
+  "properties": {
+    "vulnerabilities": {
+      "type": "string",
+      "title": "CISA KEV Dataset",
+      "description": "Structured list of matching CISA Known Exploited Vulnerabilities sorted newest-first.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Catalog version, total KEV count, matched count, filters used, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

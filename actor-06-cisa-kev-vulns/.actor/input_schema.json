@@ -1,0 +1,54 @@
+{
+  "title": "CISA KEV Vulnerability Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "vendor": {
+      "title": "Vendor / Project",
+      "type": "string",
+      "description": "Filter by vendor name (case-insensitive substring, e.g., 'Microsoft', 'Cisco', 'Apple', 'Fortinet', 'Google').",
+      "editor": "textfield",
+      "prefill": "Microsoft"
+    },
+    "product": {
+      "title": "Product Name",
+      "type": "string",
+      "description": "Optional product substring filter (e.g., 'Windows', 'Exchange', 'Chrome', 'Azure').",
+      "editor": "textfield"
+    },
+    "cveIds": {
+      "title": "Specific CVE IDs",
+      "type": "array",
+      "description": "Optional list of exact CVE IDs to look up (e.g., ['CVE-2024-3400']).",
+      "editor": "stringList",
+      "default": []
+    },
+    "keyword": {
+      "title": "Keyword Search",
+      "type": "string",
+      "description": "Optional free-text search across vulnerability name, description, and required action.",
+      "editor": "textfield"
+    },
+    "ransomwareOnly": {
+      "title": "Known Ransomware Campaign Use Only",
+      "type": "boolean",
+      "description": "If true, only return CVEs confirmed to be used in ransomware campaigns.",
+      "default": false
+    },
+    "addedSince": {
+      "title": "Date Added Since (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only include CVEs added to CISA KEV on or after this date (great for daily SOC alerts).",
+      "editor": "textfield",
+      "default": "2025-01-01"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of KEV vulnerability records to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

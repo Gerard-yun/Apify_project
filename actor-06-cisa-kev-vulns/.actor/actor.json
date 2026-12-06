@@ -1,0 +1,50 @@
+{
+  "actorSpecification": 1,
+  "name": "cisa-kev-vulnerabilities-mcp",
+  "title": "CISA KEV Cyber Vulnerability Intelligence API (MCP)",
+  "description": "Live US CISA Known Exploited Vulnerabilities (KEV) catalog filtered by vendor, product, CVE ID, ransomware exploitation status, and date added. Built for SOC/DevSecOps teams, MSPs, cyber risk analysts, and AI security agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "CISA KEV Vulnerabilities Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "cveID",
+              "vendorProject",
+              "product",
+              "vulnerabilityName",
+              "dateAdded",
+              "dueDate",
+              "knownRansomwareCampaignUse",
+              "requiredAction",
+              "nvdUrl"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "cveID": { "label": "CVE ID", "format": "text" },
+              "vendorProject": { "label": "Vendor", "format": "text" },
+              "product": { "label": "Product", "format": "text" },
+              "dateAdded": { "label": "Added", "format": "text" },
+              "dueDate": { "label": "Due Date", "format": "text" },
+              "knownRansomwareCampaignUse": { "label": "Ransomware", "format": "text" },
+              "nvdUrl": { "label": "NVD Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

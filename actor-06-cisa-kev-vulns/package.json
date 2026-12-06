@@ -1,0 +1,13 @@
+{
+  "name": "cisa-kev-vulnerabilities-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract live US CISA Known Exploited Vulnerabilities (KEV) catalog with CVE IDs, affected vendors/products, ransomware flags, due dates, and required remediation actions — ready for SOC/DevSecOps teams and AI security agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

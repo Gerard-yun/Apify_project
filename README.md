@@ -11,6 +11,7 @@ Monorepo for Apify Store + MCP Server Actors.
 | 3 | `actor-03-federal-register` | **US Federal Register Regulations & Executive Orders API (MCP)** | US FederalRegister.gov v1 API (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/document) |
 | 4 | `actor-04-openfda-recalls` | **US FDA Drug, Food & Device Recalls API (MCP)** | US FDA openFDA Enforcement API (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/recall) |
 | 5 | `actor-05-nih-reporter-grants` | **NIH RePORTER Biotech & Medical Grants API (MCP)** | US NIH RePORTER v2 API (Official) | Pay-Per-Event (`$0.005`/start + `$0.005`/grant) |
+| 6 | `actor-06-cisa-kev-vulns` | **CISA KEV Cyber Vulnerability Intelligence API (MCP)** | US CISA KEV Official Catalog (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/cve) |
 
 ## Deploying on Apify Console
 1. Go to **Apify Console → Actors → Create new → Link Git repository**.
