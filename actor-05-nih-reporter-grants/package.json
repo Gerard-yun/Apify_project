@@ -1,0 +1,13 @@
+{
+  "name": "nih-reporter-grants-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract US NIH biomedical research grants, funded labs, principal investigators, institutions, and award amounts from the official NIH RePORTER v2 API — ready for biotech sales, pharma BD, VCs, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

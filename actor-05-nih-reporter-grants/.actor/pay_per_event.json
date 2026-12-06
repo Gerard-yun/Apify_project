@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "grant-extracted": {
+    "eventTitle": "NIH grant record extracted",
+    "eventDescription": "Charged per structured NIH RePORTER research grant record returned.",
+    "eventPriceUsd": 0.005
+  }
+}

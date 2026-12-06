@@ -1,0 +1,51 @@
+{
+  "actorSpecification": 1,
+  "name": "nih-reporter-grants-mcp",
+  "title": "NIH RePORTER Biotech & Medical Grants API (MCP)",
+  "description": "Live US NIH biomedical research grants, funded labs, principal investigators, institutions, and award dollar amounts from the official NIH RePORTER v2 API. Built for biotech/lab sales leads, pharma BD, VCs, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "NIH RePORTER Grants Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "projectNum",
+              "projectTitle",
+              "organizationName",
+              "organizationState",
+              "awardAmount",
+              "fiscalYear",
+              "principalInvestigators",
+              "agencyCode",
+              "projectStartDate",
+              "projectEndDate",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "projectNum": { "label": "Project #", "format": "text" },
+              "projectTitle": { "label": "Title", "format": "text" },
+              "organizationName": { "label": "Institution", "format": "text" },
+              "awardAmount": { "label": "Award ($)", "format": "number" },
+              "fiscalYear": { "label": "FY", "format": "number" },
+              "url": { "label": "Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "NIH RePORTER Grants Search Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchText": {
+      "title": "Research Topic / Keywords",
+      "type": "string",
+      "description": "Search across grant titles, abstracts, and NIH terms (e.g., 'CRISPR', 'obesity', 'Alzheimer', 'mRNA', 'single cell sequencing').",
+      "editor": "textfield",
+      "prefill": "obesity"
+    },
+    "fiscalYears": {
+      "title": "Fiscal Years",
+      "type": "array",
+      "description": "Filter by NIH fiscal years (e.g., [2025, 2026]).",
+      "editor": "json",
+      "default": [2025, 2026]
+    },
+    "organizationName": {
+      "title": "Institution / Company Name",
+      "type": "string",
+      "description": "Optional university, hospital, or biotech company name (e.g., 'Stanford', 'Harvard', 'Mayo Clinic').",
+      "editor": "textfield"
+    },
+    "orgStates": {
+      "title": "US State Codes",
+      "type": "array",
+      "description": "Optional 2-letter US state codes (e.g., ['CA', 'MA', 'NY']).",
+      "editor": "stringList",
+      "default": []
+    },
+    "minAwardAmount": {
+      "title": "Minimum Award Amount (USD)",
+      "type": "number",
+      "description": "Optional minimum grant dollar amount (e.g., 250000 for $250k+ grants).",
+      "default": 100000
+    },
+    "activeProjectsOnly": {
+      "title": "Active Projects Only",
+      "type": "boolean",
+      "description": "If true, return only currently active funded projects.",
+      "default": true
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of NIH grant records to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

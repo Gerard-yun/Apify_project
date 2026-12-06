@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "NIH RePORTER Grants Output",
+  "description": "Structured NIH biomedical research grants dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "grants": {
+      "type": "string",
+      "title": "NIH Grants Dataset",
+      "description": "Structured list of matching NIH-funded research projects, institutions, PIs, and award amounts.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including total grants fetched, total funding USD, filters, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
