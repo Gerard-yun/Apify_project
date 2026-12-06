@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "document-extracted": {
+    "eventTitle": "Regulatory document extracted",
+    "eventDescription": "Charged per structured US Federal Register document returned.",
+    "eventPriceUsd": 0.004
+  }
+}

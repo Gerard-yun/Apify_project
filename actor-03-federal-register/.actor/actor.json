@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "name": "federal-register-regulatory-mcp",
+  "title": "US Federal Register Regulations & Executive Orders API (MCP)",
+  "description": "Live US federal regulations, executive orders, tariffs, proposed rules, and agency notices (SEC, FDA, FTC, Commerce, EPA) from the official FederalRegister.gov v1 API. Built for legal/compliance teams, investors, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "US Federal Register Documents Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "documentNumber",
+              "title",
+              "documentType",
+              "publicationDate",
+              "agencies",
+              "significant",
+              "effectiveOn",
+              "commentsCloseOn",
+              "htmlUrl"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "documentNumber": { "label": "Doc #", "format": "text" },
+              "title": { "label": "Title", "format": "text" },
+              "documentType": { "label": "Type", "format": "text" },
+              "publicationDate": { "label": "Published", "format": "text" },
+              "agencies": { "label": "Agencies", "format": "array" },
+              "htmlUrl": { "label": "Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

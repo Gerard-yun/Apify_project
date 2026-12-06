@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US Federal Register Regulatory Output",
+  "description": "Structured US federal regulations, executive orders, and agency notices dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "documents": {
+      "type": "string",
+      "title": "Federal Register Documents Dataset",
+      "description": "Structured list of matching rules, proposed rules, executive orders, and notices.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including total fetched document count, filters used, and capture timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

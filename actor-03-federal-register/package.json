@@ -1,0 +1,13 @@
+{
+  "name": "federal-register-regulatory-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract US Federal Register rules, proposed regulations, executive orders, tariffs, and agency notices (SEC, FDA, FTC, Commerce, EPA) from the official FederalRegister.gov v1 API — ready for compliance teams, law firms, investors, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

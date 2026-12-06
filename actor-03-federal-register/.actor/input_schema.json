@@ -1,0 +1,59 @@
+{
+  "title": "US Federal Register Regulatory Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "term": {
+      "title": "Search Term / Keyword",
+      "type": "string",
+      "description": "Search across document titles, abstracts, and full text (e.g., 'artificial intelligence', 'tariff', 'semiconductor', 'cryptocurrency').",
+      "editor": "textfield",
+      "prefill": "tariff"
+    },
+    "documentTypes": {
+      "title": "Document Types",
+      "type": "array",
+      "description": "Filter by Federal Register document type: RULE (Final Rule), PRORULE (Proposed Rule), NOTICE (Agency Notice), PRESDOCU (Presidential Document / Executive Order).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["RULE", "PRORULE", "NOTICE", "PRESDOCU"]
+      },
+      "default": ["RULE", "PRORULE", "PRESDOCU"]
+    },
+    "agencies": {
+      "title": "Agency Slugs",
+      "type": "array",
+      "description": "Optional Federal Register agency slugs (e.g., ['securities-and-exchange-commission'], ['food-and-drug-administration'], ['commerce-department'], ['federal-trade-commission']).",
+      "editor": "stringList",
+      "default": []
+    },
+    "publishedSince": {
+      "title": "Published Since (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only return documents published on or after this date.",
+      "editor": "textfield",
+      "default": "2026-01-01"
+    },
+    "publishedUntil": {
+      "title": "Published Until (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional end date (YYYY-MM-DD).",
+      "editor": "textfield"
+    },
+    "significantOnly": {
+      "title": "Economically Significant Rules Only",
+      "type": "boolean",
+      "description": "If true, only return rules deemed significant under Executive Order 12866.",
+      "default": false
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of Federal Register documents to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}
