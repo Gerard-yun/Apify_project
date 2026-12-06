@@ -1,0 +1,51 @@
+{
+  "actorSpecification": 1,
+  "name": "openfda-recalls-enforcement-mcp",
+  "title": "US FDA Drug, Food & Device Recalls API (MCP)",
+  "description": "Live US FDA drug, food, and medical device recall & enforcement reports from the official openFDA API. Filter by category, recall class (Class I/II/III), recalling firm, status, and date. Built for pharma QA, investors, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "US FDA Recall & Enforcement Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "recallNumber",
+              "category",
+              "classification",
+              "status",
+              "recallingFirm",
+              "reportDate",
+              "reasonForRecall",
+              "productDescription",
+              "state",
+              "country"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "recallNumber": { "label": "Recall #", "format": "text" },
+              "category": { "label": "Category", "format": "text" },
+              "classification": { "label": "Class", "format": "text" },
+              "status": { "label": "Status", "format": "text" },
+              "recallingFirm": { "label": "Firm", "format": "text" },
+              "reportDate": { "label": "Report Date", "format": "text" },
+              "reasonForRecall": { "label": "Reason", "format": "text" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

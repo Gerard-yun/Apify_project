@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "recall-extracted": {
+    "eventTitle": "FDA recall record extracted",
+    "eventDescription": "Charged per structured US FDA recall & enforcement record returned.",
+    "eventPriceUsd": 0.004
+  }
+}

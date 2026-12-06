@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US FDA Recalls & Enforcement Output",
+  "description": "Structured FDA recall & enforcement dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "recalls": {
+      "type": "string",
+      "title": "FDA Recalls Dataset",
+      "description": "Structured list of FDA drug, food, or medical device recall records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including total fetched recalls, category, filters, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "openfda-recalls-enforcement-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract live US FDA drug, food, and medical device recalls and enforcement reports from the official openFDA API — ready for pharma QA, supply-chain teams, biotech investors, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

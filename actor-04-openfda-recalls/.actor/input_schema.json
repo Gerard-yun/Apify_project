@@ -1,0 +1,58 @@
+{
+  "title": "US FDA Recalls & Enforcement Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "category": {
+      "title": "Product Category",
+      "type": "string",
+      "description": "Select FDA enforcement dataset: drug, food, or device.",
+      "editor": "select",
+      "enum": ["drug", "food", "device"],
+      "default": "drug"
+    },
+    "classification": {
+      "title": "Recall Classification",
+      "type": "string",
+      "description": "Filter by FDA hazard severity: Class I (most serious), Class II, Class III, or ALL.",
+      "editor": "select",
+      "enum": ["ALL", "Class I", "Class II", "Class III"],
+      "default": "ALL"
+    },
+    "status": {
+      "title": "Recall Status",
+      "type": "string",
+      "description": "Filter by recall status.",
+      "editor": "select",
+      "enum": ["ALL", "Ongoing", "Completed", "Terminated", "Pending"],
+      "default": "ALL"
+    },
+    "recallingFirm": {
+      "title": "Recalling Firm / Company",
+      "type": "string",
+      "description": "Optional company name search (e.g., 'Teva', 'Pfizer', 'Abbott').",
+      "editor": "textfield"
+    },
+    "searchKeyword": {
+      "title": "Reason / Product Keyword",
+      "type": "string",
+      "description": "Optional keyword to match in product description or reason for recall (e.g., 'contamination', 'sterility', 'mislabeled').",
+      "editor": "textfield"
+    },
+    "reportDateSince": {
+      "title": "Report Date Since (YYYYMMDD)",
+      "type": "string",
+      "description": "Optional start date in YYYYMMDD format (e.g., '20260101').",
+      "editor": "textfield",
+      "default": "20260101"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of recall records to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}
