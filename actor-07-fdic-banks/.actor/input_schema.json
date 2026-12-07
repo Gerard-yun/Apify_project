@@ -1,0 +1,55 @@
+{
+  "title": "FDIC US Bank Financials & Failures Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Dataset Mode",
+      "type": "string",
+      "description": "Choose 'institutions' for live US bank directory & financials, or 'failures' for historical FDIC bank failures.",
+      "editor": "select",
+      "enum": ["institutions", "failures"],
+      "default": "institutions"
+    },
+    "bankName": {
+      "title": "Bank Name Search",
+      "type": "string",
+      "description": "Optional bank name search (e.g., 'JPMorgan', 'Silicon Valley', 'First Republic', 'Community').",
+      "editor": "textfield"
+    },
+    "state": {
+      "title": "US State Code",
+      "type": "string",
+      "description": "Optional 2-letter US state code (e.g., 'CA', 'NY', 'TX', 'OH').",
+      "editor": "textfield"
+    },
+    "activeOnly": {
+      "title": "Active Banks Only (Institutions Mode)",
+      "type": "boolean",
+      "description": "If true, only return currently active FDIC-insured banks.",
+      "default": true
+    },
+    "minAssetsMillions": {
+      "title": "Minimum Assets (USD Millions)",
+      "type": "number",
+      "description": "Optional minimum total assets in millions of USD (e.g., 1000 for $1B+ banks).",
+      "default": 0
+    },
+    "sortBy": {
+      "title": "Sort Field",
+      "type": "string",
+      "description": "Sort banks by total assets, deposits, ROA, or ROE (institutions mode).",
+      "editor": "select",
+      "enum": ["ASSET", "DEP", "ROA", "ROE", "NETINC"],
+      "default": "ASSET"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of records to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

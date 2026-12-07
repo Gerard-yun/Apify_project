@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "bank-extracted": {
+    "eventTitle": "FDIC bank record extracted",
+    "eventDescription": "Charged per structured FDIC bank financial or failure record returned.",
+    "eventPriceUsd": 0.004
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "FDIC US Banks Output",
+  "description": "Structured FDIC US bank financials or bank failure dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "banks": {
+      "type": "string",
+      "title": "FDIC Banks Dataset",
+      "description": "Structured list of FDIC-insured US banks with assets, deposits, ROA/ROE, or bank failure records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including mode, total fetched count, combined assets USD, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

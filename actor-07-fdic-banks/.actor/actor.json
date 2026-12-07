@@ -1,0 +1,54 @@
+{
+  "actorSpecification": 1,
+  "name": "fdic-us-banks-financials-mcp",
+  "title": "FDIC US Bank Financials & Failures API (MCP)",
+  "description": "Live US FDIC-insured bank directory, quarterly financials (assets, deposits, net income, ROA, ROE, equity), and bank failures from the official FDIC BankFind Suite API. Built for fintechs, bank analysts, B2B sales, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "FDIC US Banks Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "cert",
+              "name",
+              "city",
+              "state",
+              "active",
+              "totalAssetsUsd",
+              "totalDepositsUsd",
+              "roa",
+              "roe",
+              "offices",
+              "charterClass",
+              "website"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "cert": { "label": "CERT", "format": "text" },
+              "name": { "label": "Bank Name", "format": "text" },
+              "state": { "label": "State", "format": "text" },
+              "totalAssetsUsd": { "label": "Assets ($)", "format": "number" },
+              "totalDepositsUsd": { "label": "Deposits ($)", "format": "number" },
+              "roa": { "label": "ROA (%)", "format": "number" },
+              "roe": { "label": "ROE (%)", "format": "number" },
+              "website": { "label": "Website", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

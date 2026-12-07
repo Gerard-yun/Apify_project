@@ -1,0 +1,13 @@
+{
+  "name": "fdic-us-banks-financials-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract live US FDIC-insured bank financials, total assets, deposits, ROA, ROE, branches, and bank failure history from the official FDIC BankFind API — ready for fintechs, equity analysts, B2B sales, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}
