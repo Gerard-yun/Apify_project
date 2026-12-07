@@ -1,0 +1,43 @@
+{
+  "title": "GLEIF Global LEI & KYC Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Company / Entity Name Search",
+      "type": "string",
+      "description": "Full-text search across official legal entity names worldwide (e.g., 'NVIDIA', 'Samsung Electronics', 'Goldman Sachs', 'Stripe').",
+      "editor": "textfield",
+      "prefill": "NVIDIA"
+    },
+    "leiCodes": {
+      "title": "Exact 20-Character LEI Codes",
+      "type": "array",
+      "description": "Optional list of exact 20-character LEI codes to verify directly.",
+      "editor": "stringList",
+      "default": []
+    },
+    "country": {
+      "title": "Country Code (ISO 2-letter)",
+      "type": "string",
+      "description": "Optional 2-letter ISO country code for legal address (e.g., 'US', 'KR', 'GB', 'DE', 'JP').",
+      "editor": "textfield"
+    },
+    "registrationStatus": {
+      "title": "LEI Registration Status",
+      "type": "string",
+      "description": "Filter by LEI registration status (ISSUED = active & valid LEI).",
+      "editor": "select",
+      "enum": ["ALL", "ISSUED", "LAPSED", "RETIRED", "MERGED"],
+      "default": "ALL"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of LEI entity records to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

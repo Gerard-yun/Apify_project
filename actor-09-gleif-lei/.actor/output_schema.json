@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GLEIF Global LEI Output",
+  "description": "Structured global Legal Entity Identifier (LEI) KYC dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "entities": {
+      "type": "string",
+      "title": "GLEIF LEI Dataset",
+      "description": "Structured list of verified global legal entities from the official GLEIF v1 API.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including total fetched entities, filters, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

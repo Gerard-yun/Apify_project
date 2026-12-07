@@ -1,0 +1,13 @@
+{
+  "name": "gleif-global-lei-kyc-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract global Legal Entity Identifiers (LEI), official legal names, jurisdictions, legal addresses, registration status, and BIC mappings from the official GLEIF API — ready for KYC/AML, fintechs, B2B compliance, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

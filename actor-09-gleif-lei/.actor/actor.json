@@ -1,0 +1,50 @@
+{
+  "actorSpecification": 1,
+  "name": "gleif-global-lei-kyc-mcp",
+  "title": "GLEIF Global Legal Entity & LEI KYC API (MCP)",
+  "description": "Live global Legal Entity Identifier (LEI) lookup, official corporate registry verification, jurisdictions, legal addresses, BIC codes, and registration status from the official GLEIF v1 API. Built for KYC/AML, fintechs, compliance, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "GLEIF Global LEI Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "lei",
+              "legalName",
+              "jurisdiction",
+              "country",
+              "city",
+              "entityStatus",
+              "registrationStatus",
+              "bicCodes",
+              "nextRenewalDate",
+              "gleifUrl"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "lei": { "label": "LEI", "format": "text" },
+              "legalName": { "label": "Legal Name", "format": "text" },
+              "jurisdiction": { "label": "Jurisdiction", "format": "text" },
+              "entityStatus": { "label": "Status", "format": "text" },
+              "registrationStatus": { "label": "LEI Status", "format": "text" },
+              "gleifUrl": { "label": "GLEIF Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
