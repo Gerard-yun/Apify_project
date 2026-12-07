@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "NHTSA Vehicle Recalls & Complaints Output",
+  "description": "Structured US NHTSA vehicle recalls and/or consumer safety complaints dataset and summary.",
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "string",
+      "title": "NHTSA Safety Dataset",
+      "description": "Structured list of matching NHTSA recalls and/or consumer defect complaints.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including vehicle queried, mode, total records fetched, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

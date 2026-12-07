@@ -1,0 +1,51 @@
+{
+  "title": "NHTSA Vehicle Recalls & Complaints Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Data Mode",
+      "type": "string",
+      "description": "Fetch official safety recalls, consumer defect complaints, or both.",
+      "editor": "select",
+      "enum": ["recalls", "complaints", "both"],
+      "default": "recalls"
+    },
+    "make": {
+      "title": "Vehicle Make",
+      "type": "string",
+      "description": "Manufacturer / make name (e.g., 'Tesla', 'Toyota', 'Ford', 'Hyundai', 'BMW').",
+      "editor": "textfield",
+      "prefill": "Tesla"
+    },
+    "model": {
+      "title": "Vehicle Model",
+      "type": "string",
+      "description": "Model name (e.g., 'Model Y', 'Camry', 'F-150', 'Ioniq 5').",
+      "editor": "textfield",
+      "prefill": "Model Y"
+    },
+    "modelYears": {
+      "title": "Model Years",
+      "type": "array",
+      "description": "One or more model years to scan (e.g., [2023, 2024, 2025]).",
+      "editor": "json",
+      "default": [2024, 2025]
+    },
+    "componentKeyword": {
+      "title": "Component Keyword Filter",
+      "type": "string",
+      "description": "Optional substring filter on affected component (e.g., 'BATTERY', 'BRAKES', 'AIR BAGS', 'ELECTRICAL').",
+      "editor": "textfield"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of records to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": ["make", "model"]
+}

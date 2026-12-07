@@ -1,0 +1,50 @@
+{
+  "actorSpecification": 1,
+  "name": "nhtsa-vehicle-recalls-mcp",
+  "title": "NHTSA US Vehicle Recalls & Safety Complaints API (MCP)",
+  "description": "Live US NHTSA vehicle safety recalls and consumer defect complaints by make, model, and year(s) from the official NHTSA API. Built for auto dealers, fleet managers, insurers, auto analysts, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "NHTSA Vehicle Safety Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "recordType",
+              "campaignOrOdiNumber",
+              "make",
+              "model",
+              "modelYear",
+              "component",
+              "reportDate",
+              "summary",
+              "remedy"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "recordType": { "label": "Type", "format": "text" },
+              "campaignOrOdiNumber": { "label": "ID", "format": "text" },
+              "make": { "label": "Make", "format": "text" },
+              "model": { "label": "Model", "format": "text" },
+              "modelYear": { "label": "Year", "format": "number" },
+              "component": { "label": "Component", "format": "text" },
+              "reportDate": { "label": "Date", "format": "text" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

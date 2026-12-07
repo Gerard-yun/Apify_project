@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "record-extracted": {
+    "eventTitle": "NHTSA safety record extracted",
+    "eventDescription": "Charged per structured NHTSA recall or safety complaint record returned.",
+    "eventPriceUsd": 0.004
+  }
+}

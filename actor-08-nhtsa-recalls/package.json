@@ -1,0 +1,13 @@
+{
+  "name": "nhtsa-vehicle-recalls-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract live US NHTSA vehicle safety recalls and consumer complaints by make, model, and year from the official NHTSA API — ready for auto dealers, insurers, fleet managers, investors, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}
