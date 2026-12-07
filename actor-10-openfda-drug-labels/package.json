@@ -1,0 +1,13 @@
+{
+  "name": "openfda-drug-labels-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract official US FDA prescription & OTC drug labels, indications, boxed warnings, contraindications, dosage, adverse reactions, and drug interactions from the official openFDA SPL API — ready for healthcare AI agents (MCP) and pharma teams.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

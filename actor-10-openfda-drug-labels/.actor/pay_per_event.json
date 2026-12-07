@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "label-extracted": {
+    "eventTitle": "FDA drug label extracted",
+    "eventDescription": "Charged per structured official US FDA drug label record returned.",
+    "eventPriceUsd": 0.005
+  }
+}

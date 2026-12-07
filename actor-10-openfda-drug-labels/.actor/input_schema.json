@@ -1,0 +1,46 @@
+{
+  "title": "US FDA Drug Labels & Safety Warnings Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "brandName": {
+      "title": "Brand Name",
+      "type": "string",
+      "description": "Search by brand/trade drug name (e.g., 'Ozempic', 'Keytruda', 'Wegovy', 'Eliquis', 'Tylenol').",
+      "editor": "textfield",
+      "prefill": "Ozempic"
+    },
+    "genericName": {
+      "title": "Generic / Active Ingredient",
+      "type": "string",
+      "description": "Search by generic or active substance name (e.g., 'semaglutide', 'pembrolizumab', 'metformin').",
+      "editor": "textfield"
+    },
+    "manufacturer": {
+      "title": "Manufacturer / Labeler",
+      "type": "string",
+      "description": "Optional manufacturer name filter (e.g., 'Novo Nordisk', 'Pfizer', 'Eli Lilly').",
+      "editor": "textfield"
+    },
+    "indicationKeyword": {
+      "title": "Indication / Disease Keyword",
+      "type": "string",
+      "description": "Optional keyword to match in indications_and_usage (e.g., 'diabetes', 'melanoma', 'obesity').",
+      "editor": "textfield"
+    },
+    "boxedWarningOnly": {
+      "title": "Boxed Warning Drugs Only",
+      "type": "boolean",
+      "description": "If true, only return drugs carrying an FDA Black Box Warning.",
+      "default": false
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of drug label records to return (1 to 200).",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200
+    }
+  }
+}

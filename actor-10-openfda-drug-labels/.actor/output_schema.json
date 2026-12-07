@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US FDA Drug Labels Output",
+  "description": "Structured US FDA official drug label dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "labels": {
+      "type": "string",
+      "title": "FDA Drug Labels Dataset",
+      "description": "Structured list of official FDA drug package inserts with warnings, dosage, and interactions.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including total fetched labels, filters used, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

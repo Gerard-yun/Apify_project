@@ -1,0 +1,48 @@
+{
+  "actorSpecification": 1,
+  "name": "openfda-drug-labels-mcp",
+  "title": "US FDA Prescription Drug Labels & Safety Warnings API (MCP)",
+  "description": "Live official US FDA drug package inserts (SPL): brand/generic names, active ingredients, indications, boxed warnings, contraindications, dosage, adverse reactions, and drug interactions via openFDA API. Built for healthcare AI agents (MCP), pharma, and clinical apps.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "US FDA Drug Labels Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "setId",
+              "brandNames",
+              "genericNames",
+              "manufacturerNames",
+              "productType",
+              "routes",
+              "effectiveTime",
+              "hasBoxedWarning",
+              "indicationsAndUsage"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "brandNames": { "label": "Brand", "format": "array" },
+              "genericNames": { "label": "Generic", "format": "array" },
+              "manufacturerNames": { "label": "Manufacturer", "format": "array" },
+              "effectiveTime": { "label": "Effective Date", "format": "text" },
+              "hasBoxedWarning": { "label": "Boxed Warning", "format": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -15,6 +15,7 @@ Monorepo for Apify Store + MCP Server Actors.
 | 7 | `actor-07-fdic-banks` | **FDIC US Bank Financials & Failures API (MCP)** | US FDIC BankFind Suite API (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/bank) |
 | 8 | `actor-08-nhtsa-recalls` | **NHTSA US Vehicle Recalls & Safety Complaints API (MCP)** | US NHTSA Official Safety API (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/record) |
 | 9 | `actor-09-gleif-lei` | **GLEIF Global Legal Entity & LEI KYC API (MCP)** | GLEIF Official Global LEI v1 API (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/entity) |
+| 10 | `actor-10-openfda-drug-labels` | **US FDA Prescription Drug Labels & Safety Warnings API (MCP)** | US FDA openFDA Drug Labels SPL API (Official) | Pay-Per-Event (`$0.005`/start + `$0.005`/label) |
 
 ## Deploying on Apify Console
 1. Go to **Apify Console → Actors → Create new → Link Git repository**.
