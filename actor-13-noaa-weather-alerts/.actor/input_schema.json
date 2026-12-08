@@ -1,0 +1,36 @@
+{
+  "title": "NOAA US Weather Alerts Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "states": {
+      "title": "US State Codes (Optional)",
+      "type": "array",
+      "description": "Optional 2-letter US state codes (e.g., ['CA', 'TX', 'FL', 'NY']). Leave empty for nationwide active alerts.",
+      "editor": "stringList",
+      "default": []
+    },
+    "severities": {
+      "title": "Severity Levels",
+      "type": "array",
+      "description": "Filter by NWS severity levels.",
+      "editor": "select",
+      "items": { "type": "string", "enum": ["Extreme", "Severe", "Moderate", "Minor", "Unknown"] },
+      "default": ["Extreme", "Severe"]
+    },
+    "eventKeyword": {
+      "title": "Event Keyword (Optional)",
+      "type": "string",
+      "description": "Optional substring filter on event name (e.g., 'Flood', 'Tornado', 'Winter', 'Wind', 'Fire').",
+      "editor": "textfield"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of active alerts to return (1 to 500).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    }
+  }
+}

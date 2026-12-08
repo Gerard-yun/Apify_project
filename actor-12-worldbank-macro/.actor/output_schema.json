@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "World Bank Macro Output",
+  "description": "Structured World Bank macroeconomic indicator dataset and summary.",
+  "type": "object",
+  "properties": {
+    "observations": {
+      "type": "string",
+      "title": "World Bank Observations Dataset",
+      "description": "Structured country-year macroeconomic observations.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including indicator code, observation count, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

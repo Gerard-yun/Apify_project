@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "NOAA Weather Alerts Output",
+  "description": "Structured real-time US NOAA/NWS weather alerts dataset and summary.",
+  "type": "object",
+  "properties": {
+    "alerts": {
+      "type": "string",
+      "title": "NOAA Weather Alerts Dataset",
+      "description": "Structured list of active US severe weather and disaster alerts.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including matched alert count, filters, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

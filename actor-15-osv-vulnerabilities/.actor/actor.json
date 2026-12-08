@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "osv-package-vulnerabilities-mcp",
+  "title": "OSV.dev Open-Source Package Vulnerability Scanner API (MCP)",
+  "description": "Batch-scan open-source packages (npm, PyPI, Go, Maven, crates.io, NuGet, RubyGems) for live CVE/GHSA security advisories, severity scores, and fixed versions via the official OSV.dev API. Built for DevSecOps, SBOM teams, and AI coding agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "OSV Package Vulnerabilities Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["packageName", "ecosystem", "queriedVersion", "vulnId", "aliases", "summary", "fixedVersions", "published", "osvUrl"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "packageName": { "label": "Package", "format": "text" },
+              "ecosystem": { "label": "Ecosystem", "format": "text" },
+              "vulnId": { "label": "Advisory ID", "format": "text" },
+              "summary": { "label": "Summary", "format": "text" },
+              "osvUrl": { "label": "OSV Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

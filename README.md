@@ -16,6 +16,11 @@ Monorepo for Apify Store + MCP Server Actors.
 | 8 | `actor-08-nhtsa-recalls` | **NHTSA US Vehicle Recalls & Safety Complaints API (MCP)** | US NHTSA Official Safety API (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/record) |
 | 9 | `actor-09-gleif-lei` | **GLEIF Global Legal Entity & LEI KYC API (MCP)** | GLEIF Official Global LEI v1 API (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/entity) |
 | 10 | `actor-10-openfda-drug-labels` | **US FDA Prescription Drug Labels & Safety Warnings API (MCP)** | US FDA openFDA Drug Labels SPL API (Official) | Pay-Per-Event (`$0.005`/start + `$0.005`/label) |
+| 11 | `actor-11-us-treasury-fiscal` | **US Treasury Interest Rates, Debt & Auctions API (MCP)** | US Treasury Fiscal Data v2 API (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/record) |
+| 12 | `actor-12-worldbank-macro` | **World Bank Global Macro Indicators API (MCP)** | World Bank Open Data v2 API (Official) | Pay-Per-Event (`$0.005`/start + `$0.003`/observation) |
+| 13 | `actor-13-noaa-weather-alerts` | **NOAA US Severe Weather & Disaster Alerts API (MCP)** | US NOAA / NWS Active Alerts API (Official) | Pay-Per-Event (`$0.005`/start + `$0.003`/alert) |
+| 14 | `actor-14-openfda-device-events` | **US FDA MAUDE Medical Device Adverse Events API (MCP)** | US FDA openFDA MAUDE Device Events (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/event) |
+| 15 | `actor-15-osv-vulnerabilities` | **OSV.dev Open-Source Package Vulnerability Scanner API (MCP)** | Google OSV.dev Official API (Official) | Pay-Per-Event (`$0.005`/start + `$0.003`/vuln) |
 
 ## Deploying on Apify Console
 1. Go to **Apify Console → Actors → Create new → Link Git repository**.

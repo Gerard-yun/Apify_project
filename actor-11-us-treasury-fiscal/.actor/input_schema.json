@@ -1,0 +1,42 @@
+{
+  "title": "US Treasury Fiscal Data Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "dataset": {
+      "title": "Treasury Dataset",
+      "type": "string",
+      "description": "Select official US Treasury dataset: avg_interest_rates (Bills/Notes/Bonds/TIPS rates), debt_to_penny (daily US national debt), or auctions (Treasury securities auctions).",
+      "editor": "select",
+      "enum": ["avg_interest_rates", "debt_to_penny", "auctions"],
+      "default": "avg_interest_rates"
+    },
+    "startDate": {
+      "title": "Start Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Return records on or after this date (e.g., '2025-01-01').",
+      "editor": "textfield",
+      "default": "2025-01-01"
+    },
+    "endDate": {
+      "title": "End Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional end date (YYYY-MM-DD).",
+      "editor": "textfield"
+    },
+    "securityFilter": {
+      "title": "Security Type Filter (Optional)",
+      "type": "string",
+      "description": "Optional substring filter on security description/type (e.g., 'Treasury Bills', 'Treasury Notes', 'TIPS').",
+      "editor": "textfield"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of records to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

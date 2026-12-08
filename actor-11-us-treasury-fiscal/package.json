@@ -1,0 +1,13 @@
+{
+  "name": "us-treasury-fiscal-data-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract live US Treasury interest rates, daily national debt (Debt to the Penny), Treasury auction results, and exchange rates from the official US Treasury Fiscal Data API — ready for macro quants, bond analysts, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

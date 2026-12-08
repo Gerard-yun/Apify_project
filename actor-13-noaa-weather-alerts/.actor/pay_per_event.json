@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "alert-extracted": {
+    "eventTitle": "NOAA weather alert extracted",
+    "eventDescription": "Charged per active US NOAA/NWS weather alert returned.",
+    "eventPriceUsd": 0.003
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "noaa-us-weather-alerts-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract real-time US NOAA / National Weather Service severe weather, hurricane, flood, wildfire, and storm alerts from the official weather.gov API — ready for logistics, insurers, energy traders, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

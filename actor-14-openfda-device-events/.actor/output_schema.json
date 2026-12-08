@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US FDA MAUDE Device Events Output",
+  "description": "Structured US FDA MAUDE medical device adverse event dataset and summary.",
+  "type": "object",
+  "properties": {
+    "events": {
+      "type": "string",
+      "title": "MAUDE Device Events Dataset",
+      "description": "Structured list of matching FDA MAUDE device adverse event reports.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including fetched event count, filters, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

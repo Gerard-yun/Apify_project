@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "OSV Package Vulnerabilities Output",
+  "description": "Structured OSV.dev open-source security advisory dataset and scan summary.",
+  "type": "object",
+  "properties": {
+    "vulnerabilities": {
+      "type": "string",
+      "title": "OSV Vulnerabilities Dataset",
+      "description": "Structured CVE/GHSA advisories with fixed versions and links for each scanned package.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Scan Summary",
+      "description": "Summary metadata including packages scanned, total vulnerabilities found, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "osv-package-vulnerabilities-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Scan npm, PyPI, Go, Maven, Cargo, NuGet, and RubyGems packages for known security vulnerabilities (CVE/GHSA) via the official Google OSV.dev API — ready for DevSecOps, SBOM audits, and AI coding agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

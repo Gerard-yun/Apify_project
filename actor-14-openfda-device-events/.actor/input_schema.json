@@ -1,0 +1,43 @@
+{
+  "title": "US FDA MAUDE Medical Device Events Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "brandName": {
+      "title": "Device Brand Name",
+      "type": "string",
+      "description": "Search by medical device brand name (e.g., 'da Vinci', 'FreeStyle Libre', 'Dexcom', 'MiniMed').",
+      "editor": "textfield",
+      "prefill": "da Vinci"
+    },
+    "manufacturer": {
+      "title": "Manufacturer Name",
+      "type": "string",
+      "description": "Optional manufacturer filter (e.g., 'Medtronic', 'Abbott', 'Intuitive Surgical', 'Boston Scientific').",
+      "editor": "textfield"
+    },
+    "eventType": {
+      "title": "Event Type",
+      "type": "string",
+      "description": "Filter by adverse event severity.",
+      "editor": "select",
+      "enum": ["ALL", "Malfunction", "Injury", "Death", "Other"],
+      "default": "ALL"
+    },
+    "dateReceivedSince": {
+      "title": "Date Received Since (YYYYMMDD)",
+      "type": "string",
+      "description": "Optional start date in YYYYMMDD format (e.g., '20260101').",
+      "editor": "textfield",
+      "default": "20260101"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of MAUDE event records to return (1 to 1000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

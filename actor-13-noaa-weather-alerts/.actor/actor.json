@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "noaa-us-weather-alerts-mcp",
+  "title": "NOAA US Severe Weather & Disaster Alerts API (MCP)",
+  "description": "Live US National Weather Service (NOAA) active severe weather, storm, flood, wildfire, and disaster alerts filtered by state, severity, urgency, and event type. Built for logistics, supply-chain ops, insurers, energy traders, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "NOAA Active Weather Alerts Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["alertId", "event", "severity", "urgency", "certainty", "areaDesc", "effective", "expires", "headline"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "event": { "label": "Event", "format": "text" },
+              "severity": { "label": "Severity", "format": "text" },
+              "urgency": { "label": "Urgency", "format": "text" },
+              "areaDesc": { "label": "Area", "format": "text" },
+              "expires": { "label": "Expires", "format": "text" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

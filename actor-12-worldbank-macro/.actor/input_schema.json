@@ -1,0 +1,62 @@
+{
+  "title": "World Bank Global Macro Indicators Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "countries": {
+      "title": "Country Codes (ISO3)",
+      "type": "array",
+      "description": "List of ISO3 country codes (e.g., ['USA', 'KOR', 'JPN', 'DEU', 'CHN']) or ['all'] for all countries.",
+      "editor": "stringList",
+      "default": ["USA", "KOR", "JPN", "DEU"]
+    },
+    "indicator": {
+      "title": "Macroeconomic Indicator Preset",
+      "type": "string",
+      "description": "Choose a preset indicator or use customIndicatorCode below.",
+      "editor": "select",
+      "enum": [
+        "NY.GDP.MKTP.CD",
+        "NY.GDP.MKTP.KD.ZG",
+        "FP.CPI.TOTL.ZG",
+        "SL.UEM.TOTL.ZS",
+        "SP.POP.TOTL",
+        "BX.KLT.DINV.WD.GD.ZS",
+        "NE.EXP.GNFS.ZS"
+      ],
+      "default": "NY.GDP.MKTP.CD"
+    },
+    "customIndicatorCode": {
+      "title": "Custom World Bank Indicator Code (Optional)",
+      "type": "string",
+      "description": "Overrides preset if provided (e.g., 'NY.GDP.PCAP.CD' for GDP per capita).",
+      "editor": "textfield"
+    },
+    "startYear": {
+      "title": "Start Year",
+      "type": "integer",
+      "description": "Start year (e.g., 2020).",
+      "default": 2020
+    },
+    "endYear": {
+      "title": "End Year",
+      "type": "integer",
+      "description": "End year (e.g., 2025).",
+      "default": 2025
+    },
+    "nonNullOnly": {
+      "title": "Exclude Missing (Null) Values",
+      "type": "boolean",
+      "description": "If true, filter out records where World Bank has no published value.",
+      "default": true
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of observations to return (1 to 1000).",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "title": "OSV.dev Package Vulnerability Scanner Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "packages": {
+      "title": "Packages to Scan",
+      "type": "array",
+      "description": "List of packages to audit. Each item supports { ecosystem, name, version (optional) }. Ecosystems: npm, PyPI, Go, Maven, crates.io, NuGet, RubyGems, Packagist.",
+      "editor": "json",
+      "default": [
+        { "ecosystem": "npm", "name": "lodash", "version": "4.17.20" },
+        { "ecosystem": "PyPI", "name": "requests", "version": "2.28.0" }
+      ]
+    },
+    "maxResults": {
+      "title": "Max Vulnerability Records",
+      "type": "integer",
+      "description": "Maximum total vulnerability records to return across all packages (1 to 1000).",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": ["packages"]
+}

@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "vuln-extracted": {
+    "eventTitle": "OSV vulnerability record extracted",
+    "eventDescription": "Charged per structured CVE/GHSA vulnerability record returned.",
+    "eventPriceUsd": 0.003
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "worldbank-macro-indicators-mcp",
+  "title": "World Bank Global Macro Indicators API (MCP)",
+  "description": "Live World Bank macroeconomic time-series (GDP, GDP growth, CPI inflation, unemployment, FDI, population, exports) across 200+ countries from the official World Bank v2 API. Built for macro analysts, consultants, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "World Bank Macro Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["countryIso3", "countryName", "indicatorId", "indicatorName", "year", "value"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "countryIso3": { "label": "Country", "format": "text" },
+              "countryName": { "label": "Name", "format": "text" },
+              "indicatorName": { "label": "Indicator", "format": "text" },
+              "year": { "label": "Year", "format": "number" },
+              "value": { "label": "Value", "format": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

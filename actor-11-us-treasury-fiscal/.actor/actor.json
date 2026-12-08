@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "us-treasury-fiscal-data-mcp",
+  "title": "US Treasury Interest Rates, Debt & Auctions API (MCP)",
+  "description": "Live US Treasury Fiscal Data: average Treasury interest rates (Bills/Notes/Bonds/TIPS), daily national debt to the penny, and Treasury securities auctions from the official US Treasury v2 API. Built for macro quants, fixed-income analysts, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "US Treasury Fiscal Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["dataset", "recordDate", "securityDesc", "avgInterestRatePct", "totalPublicDebtUsd", "issueDate", "highYieldPct"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "dataset": { "label": "Dataset", "format": "text" },
+              "recordDate": { "label": "Date", "format": "text" },
+              "securityDesc": { "label": "Security", "format": "text" },
+              "avgInterestRatePct": { "label": "Avg Rate (%)", "format": "number" },
+              "totalPublicDebtUsd": { "label": "Total Debt ($)", "format": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

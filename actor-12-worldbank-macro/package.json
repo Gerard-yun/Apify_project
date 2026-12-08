@@ -1,0 +1,13 @@
+{
+  "name": "worldbank-macro-indicators-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract global macroeconomic indicators (GDP, CPI inflation, unemployment, population, FDI, trade) for 200+ countries from the official World Bank Open Data v2 API — ready for macro analysts, consultants, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

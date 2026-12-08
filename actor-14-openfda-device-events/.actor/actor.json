@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "openfda-device-maude-mcp",
+  "title": "US FDA MAUDE Medical Device Adverse Events API (MCP)",
+  "description": "Live US FDA MAUDE medical device adverse event, malfunction, injury, and death reports (26M+ official records) via openFDA API. Filter by brand name, manufacturer, event type, and date. Built for medtech QA, regulatory teams, investors, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "FDA MAUDE Device Events Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["reportNumber", "eventType", "dateReceived", "brandName", "genericName", "manufacturerName", "eventSummary"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "reportNumber": { "label": "Report #", "format": "text" },
+              "eventType": { "label": "Event Type", "format": "text" },
+              "dateReceived": { "label": "Received", "format": "text" },
+              "brandName": { "label": "Brand", "format": "text" },
+              "manufacturerName": { "label": "Manufacturer", "format": "text" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

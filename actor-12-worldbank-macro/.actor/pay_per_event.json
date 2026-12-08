@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "observation-extracted": {
+    "eventTitle": "Macro observation extracted",
+    "eventDescription": "Charged per structured World Bank country-year observation returned.",
+    "eventPriceUsd": 0.003
+  }
+}

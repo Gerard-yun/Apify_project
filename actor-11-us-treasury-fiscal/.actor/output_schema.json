@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US Treasury Fiscal Data Output",
+  "description": "Structured US Treasury rates, debt, or auction dataset and summary.",
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "string",
+      "title": "Treasury Fiscal Dataset",
+      "description": "Structured time-series records from official US Treasury Fiscal Data API.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Summary metadata including dataset type, record count, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

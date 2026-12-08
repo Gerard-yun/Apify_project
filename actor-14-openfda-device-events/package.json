@@ -1,0 +1,9 @@
+{
+  "name": "openfda-device-maude-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract US FDA MAUDE medical device adverse event & malfunction reports (26M+ records) from the official openFDA Device Event API — ready for medtech QA, healthcare investors, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}
