@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-website-lead-enricher-mcp",
+  "title": "B2B Company Website Lead & Tech Stack Enricher (MCP)",
+  "description": "Turn company domains into sales-ready B2B leads: extract business emails, phone numbers, LinkedIn/X/GitHub links, 25+ tech stack signals (Stripe, HubSpot, Salesforce, Shopify, Intercom), pricing pages, and ATS careers links via Crawlee + Apify Proxy.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-crawlee-cheerio" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "B2B Enriched Company Leads Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "domain",
+              "companyTitle",
+              "emails",
+              "phones",
+              "linkedinUrl",
+              "techStack",
+              "hasPricingPage",
+              "atsProvider",
+              "careersUrl",
+              "status"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "domain": { "label": "Domain", "format": "text" },
+              "companyTitle": { "label": "Company", "format": "text" },
+              "emails": { "label": "Emails", "format": "array" },
+              "linkedinUrl": { "label": "LinkedIn", "format": "link" },
+              "techStack": { "label": "Tech Stack", "format": "array" },
+              "atsProvider": { "label": "ATS", "format": "text" },
+              "status": { "label": "Status", "format": "text" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

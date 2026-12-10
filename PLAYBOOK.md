@@ -41,6 +41,7 @@
 | **13** | `actor-13-noaa-weather-alerts` | `gerard_yun/noaa-us-weather-alerts-mcp` | US NOAA / NWS Alerts | `$0.005` + `$0.003`/건 | **Published** · [Store](https://apify.com/gerard_yun/noaa-us-weather-alerts-mcp) |
 | **14** | `actor-14-openfda-device-events` | `gerard_yun/openfda-device-maude-mcp` | US FDA openFDA MAUDE | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/openfda-device-maude-mcp) |
 | **15** | `actor-15-osv-vulnerabilities` | `gerard_yun/osv-package-vulnerabilities-mcp` | Google OSV.dev API | `$0.005` + `$0.003`/건 | **Private Ready (내일 Publish)** · [Console](https://console.apify.com/actors/i0l2DsifcuF3XzIDU/publication) |
+| **16** | `actor-16-b2b-lead-enricher` | `gerard_yun/b2b-website-lead-enricher-mcp` | Crawlee + Apify Proxy (B2B Lead Gen) | `$0.01` + `$0.015`/도메인 | **Building (Creator Plan High-Margin)** |
 
 ---
 

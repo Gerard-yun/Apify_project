@@ -21,6 +21,7 @@ Monorepo for Apify Store + MCP Server Actors.
 | 13 | `actor-13-noaa-weather-alerts` | **NOAA US Severe Weather & Disaster Alerts API (MCP)** | US NOAA / NWS Active Alerts API (Official) | Pay-Per-Event (`$0.005`/start + `$0.003`/alert) |
 | 14 | `actor-14-openfda-device-events` | **US FDA MAUDE Medical Device Adverse Events API (MCP)** | US FDA openFDA MAUDE Device Events (Official) | Pay-Per-Event (`$0.005`/start + `$0.004`/event) |
 | 15 | `actor-15-osv-vulnerabilities` | **OSV.dev Open-Source Package Vulnerability Scanner API (MCP)** | Google OSV.dev Official API (Official) | Pay-Per-Event (`$0.005`/start + `$0.003`/vuln) |
+| 16 | `actor-16-b2b-lead-enricher` | **B2B Company Website Lead & Tech Stack Enricher (MCP)** | Crawlee + Apify Proxy Multi-Page Crawler | Pay-Per-Event (`$0.01`/start + `$0.015`/domain) |
 
 ## Deploying on Apify Console
 1. Go to **Apify Console → Actors → Create new → Link Git repository**.

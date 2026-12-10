@@ -1,0 +1,14 @@
+{
+  "name": "b2b-website-lead-enricher-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Enrich B2B company domains with verified emails, phone numbers, LinkedIn/social profiles, 25+ tech stack signals (Stripe, HubSpot, Salesforce, Shopify, AWS), pricing pages, and ATS hiring links using Crawlee & Apify Proxy — ready for sales teams and AI SDR agents (MCP).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "crawlee": "^3.12.0"
+  }
+}

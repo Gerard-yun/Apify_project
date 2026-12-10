@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "B2B Enriched Company Leads Output",
+  "description": "Structured B2B company lead records with emails, phones, social links, tech stack, and hiring signals.",
+  "type": "object",
+  "properties": {
+    "leads": {
+      "type": "string",
+      "title": "Enriched B2B Leads Dataset",
+      "description": "One clean enriched lead record per company domain.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Enrichment Summary",
+      "description": "Summary stats including total domains enriched, emails found, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

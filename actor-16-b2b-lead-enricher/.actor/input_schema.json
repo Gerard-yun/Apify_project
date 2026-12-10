@@ -1,0 +1,37 @@
+{
+  "title": "B2B Website Lead & Tech Stack Enricher Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Company Domains or URLs",
+      "type": "array",
+      "description": "List of company domains or URLs to enrich (e.g., ['stripe.com', 'linear.app', 'apify.com']).",
+      "editor": "stringList",
+      "default": ["stripe.com", "linear.app", "apify.com"],
+      "prefill": ["stripe.com", "linear.app", "apify.com"]
+    },
+    "crawlContactPages": {
+      "title": "Deep Crawl Contact, About, Pricing & Careers Pages",
+      "type": "boolean",
+      "description": "If true, automatically follows internal /contact, /about, /pricing, and /careers links (up to 4 extra pages per domain) to uncover hidden emails and hiring signals.",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Number of parallel HTTP crawlers (1 to 30).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 30
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Apify Proxy settings to avoid IP blocks on high-volume B2B domain lists.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true }
+    }
+  },
+  "required": ["domains"]
+}
