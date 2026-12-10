@@ -18,7 +18,7 @@
 
 ---
 
-## 2. 현재 포트폴리오 현황 (총 10개 제작 · 9개 Published & Active)
+## 2. 현재 포트폴리오 현황 (총 15개 제작 · 14개 Published & Active · 본인인증/정산 완료)
 
 - **GitHub 모노레포**: `https://github.com/Gerard-yun/Apify_project` (Public, branch: `main`)
 - **로컬 작업 경로**: `C:\Users\vsran\.gemini\antigravity\scratch\apify-money-factory`
@@ -31,16 +31,16 @@
 | **3** | `actor-03-federal-register` | `gerard_yun/federal-register-regulatory-mcp` | US FederalRegister.gov v1 | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/federal-register-regulatory-mcp) |
 | **4** | `actor-04-openfda-recalls` | `gerard_yun/openfda-recalls-enforcement-mcp` | US FDA openFDA Enforcement | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/openfda-recalls-enforcement-mcp) |
 | **5** | `actor-05-nih-reporter-grants` | `gerard_yun/nih-reporter-grants-mcp` | US NIH RePORTER v2 | `$0.005` + `$0.005`/건 | **Published** · [Store](https://apify.com/gerard_yun/nih-reporter-grants-mcp) |
-| **6** | `actor-06-cisa-kev-vulns` | `gerard_yun/cisa-kev-vulnerabilities-mcp` | US CISA KEV Official Feed | `$0.005` + `$0.004`/건 | **Ready (본인인증 후 Publish)** · [Console](https://console.apify.com/actors/UQaSYmf30gbem76Tr/publication) |
-| **7** | `actor-07-fdic-banks` | `gerard_yun/fdic-us-banks-financials-mcp` | US FDIC BankFind Suite | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/fdic-us-banks-financials-mcp) |
-| **8** | `actor-08-nhtsa-recalls` | `gerard_yun/nhtsa-vehicle-recalls-mcp` | US NHTSA Recalls & Complaints | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/nhtsa-vehicle-recalls-mcp) |
-| **9** | `actor-09-gleif-lei` | `gerard_yun/gleif-global-lei-kyc-mcp` | GLEIF Global LEI v1 | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/gleif-global-lei-kyc-mcp) |
+| **6** | `actor-06-cisa-kev-vulns` | `gerard_yun/cisa-kev-vulnerabilities-mcp` | US CISA KEV Official Feed | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/cisa-kev-vulnerabilities-mcp) |
+| **7** | `actor-07-fdic-banks` | `gerard_yun/fdic-us-banks-financials-mcp` | US FDIC BankFind Suite | `$0.005` + `$0.004`/건 | **Listed** · [Store](https://apify.com/gerard_yun/fdic-us-banks-financials-mcp) |
+| **8** | `actor-08-nhtsa-recalls` | `gerard_yun/nhtsa-vehicle-recalls-mcp` | US NHTSA Recalls & Complaints | `$0.005` + `$0.004`/건 | **Listed** · [Store](https://apify.com/gerard_yun/nhtsa-vehicle-recalls-mcp) |
+| **9** | `actor-09-gleif-lei` | `gerard_yun/gleif-global-lei-kyc-mcp` | GLEIF Global LEI v1 | `$0.005` + `$0.004`/건 | **Listed** · [Store](https://apify.com/gerard_yun/gleif-global-lei-kyc-mcp) |
 | **10** | `actor-10-openfda-drug-labels` | `gerard_yun/openfda-drug-labels-mcp` | US FDA openFDA Drug Labels | `$0.005` + `$0.005`/건 | **Listed** · [Store](https://apify.com/gerard_yun/openfda-drug-labels-mcp) |
-| **11** | `actor-11-us-treasury-fiscal` | `gerard_yun/us-treasury-fiscal-data-mcp` | US Treasury Fiscal Data v2 | `$0.005` + `$0.004`/건 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/3vIykIj9u7Z9MfKeG/publication) |
-| **12** | `actor-12-worldbank-macro` | `gerard_yun/worldbank-macro-indicators-mcp` | World Bank Open Data v2 | `$0.005` + `$0.003`/건 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/5RHHpC6hZotGyK8ir/publication) |
-| **13** | `actor-13-noaa-weather-alerts` | `gerard_yun/noaa-us-weather-alerts-mcp` | US NOAA / NWS Alerts | `$0.005` + `$0.003`/건 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/7deFpfJecpThcwRqZ/publication) |
-| **14** | `actor-14-openfda-device-events` | `gerard_yun/openfda-device-maude-mcp` | US FDA openFDA MAUDE | `$0.005` + `$0.004`/건 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/yGWoG13DNrNTxfm47/publication) |
-| **15** | `actor-15-osv-vulnerabilities` | `gerard_yun/osv-package-vulnerabilities-mcp` | Google OSV.dev API | `$0.005` + `$0.003`/건 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/i0l2DsifcuF3XzIDU/publication) |
+| **11** | `actor-11-us-treasury-fiscal` | `gerard_yun/us-treasury-fiscal-data-mcp` | US Treasury Fiscal Data v2 | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/us-treasury-fiscal-data-mcp) |
+| **12** | `actor-12-worldbank-macro` | `gerard_yun/worldbank-macro-indicators-mcp` | World Bank Open Data v2 | `$0.005` + `$0.003`/건 | **Published** · [Store](https://apify.com/gerard_yun/worldbank-macro-indicators-mcp) |
+| **13** | `actor-13-noaa-weather-alerts` | `gerard_yun/noaa-us-weather-alerts-mcp` | US NOAA / NWS Alerts | `$0.005` + `$0.003`/건 | **Published** · [Store](https://apify.com/gerard_yun/noaa-us-weather-alerts-mcp) |
+| **14** | `actor-14-openfda-device-events` | `gerard_yun/openfda-device-maude-mcp` | US FDA openFDA MAUDE | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/openfda-device-maude-mcp) |
+| **15** | `actor-15-osv-vulnerabilities` | `gerard_yun/osv-package-vulnerabilities-mcp` | Google OSV.dev API | `$0.005` + `$0.003`/건 | **Private Ready (내일 Publish)** · [Console](https://console.apify.com/actors/i0l2DsifcuF3XzIDU/publication) |
 
 ---
 
