@@ -42,7 +42,7 @@
       "type": "object",
       "description": "Apify Proxy settings for reliable high-volume Shopify store scraping.",
       "editor": "proxy",
-      "default": { "useApifyProxy": true }
+      "default": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] }
     }
   },
   "required": ["storeUrls"]

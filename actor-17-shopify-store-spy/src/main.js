@@ -12,7 +12,7 @@ try {
     collectionHandle = '',
     maxProductsPerStore = 50,
     detectStoreApps = true,
-    proxyConfiguration: proxyInput = { useApifyProxy: true },
+    proxyConfiguration: proxyInput = { useApifyProxy: true, apifyProxyGroups: ['RESIDENTIAL'] },
   } = input;
 
   try {
