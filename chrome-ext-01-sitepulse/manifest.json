@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "SitePulse — Instant SEO Audit, Tech Stack & Shopify Spy",
+  "version": "1.0.0",
+  "description": "1-click technical SEO score (0-100), Schema.org inspector, 25+ tech stack & Shopify app detector, and B2B email/social finder.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SitePulse SEO & Tech Spy"
+  }
+}

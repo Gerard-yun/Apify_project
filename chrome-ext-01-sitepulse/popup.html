@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SitePulse Inspector</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 380px; font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 14px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand { font-size: 16px; font-weight: 800; color: #38bdf8; }
+    .score-badge { padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; background: #1e293b; border: 1px solid #334155; }
+    .score-high { color: #4ade80; border-color: #22c55e; }
+    .score-mid { color: #facc15; border-color: #eab308; }
+    .score-low { color: #f87171; border-color: #ef4444; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { flex: 1; padding: 7px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; text-align: center; }
+    .tab.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 12px; }
+    .card h3 { font-size: 12px; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #0f172a; }
+    .row:last-child { border-bottom: none; }
+    .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill { background: #0f172a; border: 1px solid #334155; color: #e2e8f0; padding: 3px 8px; border-radius: 999px; font-size: 11px; }
+    .issue { color: #fca5a5; font-size: 11.5px; padding: 2px 0; }
+    .cta-box { background: linear-gradient(135deg, #1d4ed8, #7c3aed); border-radius: 10px; padding: 10px; margin-top: 10px; }
+    .cta-box p { font-size: 11.5px; color: #e2e8f0; margin-bottom: 8px; line-height: 1.4; }
+    .cta-btn { display: block; width: 100%; text-align: center; background: #fff; color: #0f172a; font-weight: 700; font-size: 12px; padding: 7px; border-radius: 6px; text-decoration: none; cursor: pointer; border: none; }
+    .cta-btn:hover { background: #f1f5f9; }
+    .export-row { display: flex; gap: 6px; margin-top: 8px; }
+    .btn-sec { flex: 1; background: #1e293b; border: 1px solid #475569; color: #e2e8f0; padding: 6px; border-radius: 6px; font-size: 11.5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">SitePulse Pro</div>
+    <div id="scoreBadge" class="score-badge">Scanning...</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="seo">SEO Audit</div>
+    <div class="tab" data-tab="tech">Tech & Shopify</div>
+    <div class="tab" data-tab="leads">Leads & Links</div>
+  </div>
+
+  <div id="seo" class="panel active">
+    <div class="card">
+      <h3>Core Metrics</h3>
+      <div id="seoMetrics">Scanning current page...</div>
+    </div>
+    <div class="card">
+      <h3>Schema.org (JSON-LD)</h3>
+      <div id="schemaList" class="pills"></div>
+    </div>
+    <div class="card">
+      <h3>Actionable Issues</h3>
+      <div id="issueList"></div>
+    </div>
+    <div class="cta-box">
+      <p>Need a full 500-page site SEO audit & CSV report automatically?</p>
+      <a class="cta-btn" href="https://apify.com/gerard_yun/website-seo-audit-crawler-mcp" target="_blank">Run Full Site SEO Audit on Apify →</a>
+    </div>
+  </div>
+
+  <div id="tech" class="panel">
+    <div class="card">
+      <h3>Detected Tech Stack & Shopify Apps</h3>
+      <div id="techList" class="pills"></div>
+    </div>
+    <div class="cta-box">
+      <p>Spy all best-selling products, prices & stock on this Shopify store:</p>
+      <a class="cta-btn" href="https://apify.com/gerard_yun/shopify-store-products-spy-mcp" target="_blank">Extract Shopify Bestsellers on Apify →</a>
+    </div>
+  </div>
+
+  <div id="leads" class="panel">
+    <div class="card">
+      <h3>Emails & Social Profiles</h3>
+      <div id="leadList"></div>
+    </div>
+    <div class="cta-box">
+      <p>Enrich 1,000+ B2B domains with emails, tech stack & ATS hiring links:</p>
+      <a class="cta-btn" href="https://apify.com/gerard_yun/b2b-website-lead-enricher-mcp" target="_blank">Bulk Enrich B2B Leads on Apify →</a>
+    </div>
+  </div>
+
+  <div class="export-row">
+    <button id="copyJsonBtn" class="btn-sec">Copy Full JSON</button>
+    <a class="btn-sec" style="text-align:center;text-decoration:none;" href="https://apify.com/gerard_yun/web-to-markdown-rag-mcp" target="_blank">Export to LLM Markdown</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
