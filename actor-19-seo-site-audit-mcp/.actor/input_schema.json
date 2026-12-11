@@ -1,0 +1,45 @@
+{
+  "title": "Website SEO & Technical Audit Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Website URLs to Audit",
+      "type": "array",
+      "description": "One or more website URLs to audit (e.g., ['https://stripe.com', 'https://apify.com']).",
+      "editor": "stringList",
+      "default": ["https://apify.com"],
+      "prefill": ["https://apify.com"]
+    },
+    "crawlSubpages": {
+      "title": "Crawl Same-Domain Subpages",
+      "type": "boolean",
+      "description": "If true, crawls internal pages on the same domain up to maxPages.",
+      "default": true
+    },
+    "maxPages": {
+      "title": "Max Pages to Audit",
+      "type": "integer",
+      "description": "Maximum number of pages to audit (1 to 500).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Parallel crawlers (1 to 25).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Apify Proxy settings for reliable crawling.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true }
+    }
+  },
+  "required": ["startUrls"]
+}

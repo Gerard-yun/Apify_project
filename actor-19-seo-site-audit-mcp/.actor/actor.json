@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "name": "website-seo-audit-crawler-mcp",
+  "title": "Website SEO, Schema.org & Technical Audit Crawler (MCP)",
+  "description": "Automated technical SEO site auditor powered by Crawlee + Apify Proxy: scores every page (0-100), checks title/meta lengths, H1 hierarchy, canonical, robots, OpenGraph, JSON-LD Schema.org, missing image alt attributes, link counts, and load time. Built for SEO agencies and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-crawlee-cheerio" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Technical SEO Audit Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["url", "seoScore", "statusCode", "titleLength", "metaDescLength", "h1Count", "imagesMissingAlt", "schemaTypes", "issueCount", "issues"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "url": { "label": "URL", "format": "link" },
+              "seoScore": { "label": "SEO Score", "format": "number" },
+              "statusCode": { "label": "HTTP", "format": "number" },
+              "h1Count": { "label": "H1s", "format": "number" },
+              "imagesMissingAlt": { "label": "No Alt", "format": "number" },
+              "issueCount": { "label": "Issues", "format": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

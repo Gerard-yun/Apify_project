@@ -1,0 +1,12 @@
+{
+  "name": "website-seo-audit-crawler-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Audit any website for technical SEO health: title/meta length, H1-H3 structure, canonical tags, OpenGraph/Twitter cards, JSON-LD Schema.org types, missing image alt tags, internal/external links, and 0-100 SEO score via Crawlee + Apify Proxy.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "crawlee": "^3.12.0"
+  }
+}

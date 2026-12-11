@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "web-to-markdown-rag-mcp",
+  "title": "LLM-Ready Web to Clean Markdown & RAG Crawler (MCP)",
+  "description": "Convert any website or docs site into clean, noise-free Markdown for LLMs, RAG vector DBs, and AI agents (MCP). Strips nav/footer/ads, extracts headings, metadata, token estimates, and crawls subpages via Crawlee + Apify Proxy.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-crawlee-cheerio" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "LLM-Ready Markdown Pages Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["url", "title", "wordCount", "estimatedTokens", "headingsCount", "statusCode", "markdown"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "url": { "label": "URL", "format": "link" },
+              "title": { "label": "Title", "format": "text" },
+              "wordCount": { "label": "Words", "format": "number" },
+              "estimatedTokens": { "label": "Est. Tokens", "format": "number" },
+              "statusCode": { "label": "HTTP", "format": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

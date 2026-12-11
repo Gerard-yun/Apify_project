@@ -1,0 +1,51 @@
+{
+  "title": "LLM-Ready Web to Markdown Crawler Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "One or more URLs to convert to clean Markdown (e.g., ['https://docs.apify.com/platform/actors']).",
+      "editor": "stringList",
+      "default": ["https://docs.apify.com/platform/actors"],
+      "prefill": ["https://docs.apify.com/platform/actors"]
+    },
+    "crawlSubpages": {
+      "title": "Crawl Same-Domain Subpages",
+      "type": "boolean",
+      "description": "If true, automatically follows internal links on the same domain up to maxPages.",
+      "default": true
+    },
+    "includePathPrefix": {
+      "title": "Only Crawl Path Prefix (Optional)",
+      "type": "string",
+      "description": "Optional URL path prefix filter (e.g., '/docs/' or '/blog/').",
+      "editor": "textfield"
+    },
+    "maxPages": {
+      "title": "Max Pages to Crawl",
+      "type": "integer",
+      "description": "Maximum total pages to extract (1 to 500).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Number of parallel crawlers (1 to 25).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Apify Proxy settings for reliable crawling.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true }
+    }
+  },
+  "required": ["startUrls"]
+}

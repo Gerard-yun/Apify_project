@@ -23,6 +23,8 @@ Monorepo for Apify Store + MCP Server Actors.
 | 15 | `actor-15-osv-vulnerabilities` | **OSV.dev Open-Source Package Vulnerability Scanner API (MCP)** | Google OSV.dev Official API (Official) | Pay-Per-Event (`$0.005`/start + `$0.003`/vuln) |
 | 16 | `actor-16-b2b-lead-enricher` | **B2B Company Website Lead & Tech Stack Enricher (MCP)** | Crawlee + Apify Proxy Multi-Page Crawler | Pay-Per-Event (`$0.01`/start + `$0.015`/domain) |
 | 17 | `actor-17-shopify-store-spy` | **Shopify Store Spy — Products, Bestsellers, Prices & Apps (MCP)** | Shopify JSON + Apify Proxy + App Detector | Pay-Per-Event (`$0.01`/start + `$0.005`/product) |
+| 18 | `actor-18-web-to-markdown-mcp` | **LLM-Ready Web to Clean Markdown & RAG Crawler (MCP)** | Crawlee + Turndown + Apify Proxy | Pay-Per-Event (`$0.005`/start + `$0.005`/page) |
+| 19 | `actor-19-seo-site-audit-mcp` | **Website SEO, Schema.org & Technical Audit Crawler (MCP)** | Crawlee + Apify Proxy SEO Auditor | Pay-Per-Event (`$0.01`/start + `$0.01`/page) |
 
 ## Deploying on Apify Console
 1. Go to **Apify Console → Actors → Create new → Link Git repository**.

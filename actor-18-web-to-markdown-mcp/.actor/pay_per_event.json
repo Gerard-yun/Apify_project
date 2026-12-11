@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.005
+  },
+  "page-converted": {
+    "eventTitle": "Web page converted to clean Markdown",
+    "eventDescription": "Charged per web page extracted and converted into LLM-ready Markdown.",
+    "eventPriceUsd": 0.005
+  }
+}

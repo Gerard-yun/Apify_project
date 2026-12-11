@@ -1,0 +1,13 @@
+{
+  "name": "web-to-markdown-rag-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Crawl any website with Apify Proxy and convert pages into clean, LLM-ready Markdown with headings, metadata, word counts, and links — built for RAG pipelines, Claude/Cursor MCP, and AI agents.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "crawlee": "^3.12.0",
+    "turndown": "^7.2.0"
+  }
+}

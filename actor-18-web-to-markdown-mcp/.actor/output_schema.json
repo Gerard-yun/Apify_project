@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "LLM-Ready Markdown Output",
+  "description": "Clean Markdown pages, headings, metadata, and token estimates for LLM/RAG ingestion.",
+  "type": "object",
+  "properties": {
+    "pages": {
+      "type": "string",
+      "title": "Clean Markdown Dataset",
+      "description": "One clean Markdown record per crawled URL.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Crawl Summary",
+      "description": "Total pages crawled, total words/tokens, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
