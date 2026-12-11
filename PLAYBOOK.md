@@ -18,7 +18,7 @@
 
 ---
 
-## 2. 현재 포트폴리오 현황 (총 15개 제작 · 14개 Published & Active · 본인인증/정산 완료)
+## 2. 현재 포트폴리오 현황 (총 17개 제작 · 17개 전원 Published & Active · Creator Plan · 본인인증/정산 완료)
 
 - **GitHub 모노레포**: `https://github.com/Gerard-yun/Apify_project` (Public, branch: `main`)
 - **로컬 작업 경로**: `C:\Users\vsran\.gemini\antigravity\scratch\apify-money-factory`
@@ -40,9 +40,9 @@
 | **12** | `actor-12-worldbank-macro` | `gerard_yun/worldbank-macro-indicators-mcp` | World Bank Open Data v2 | `$0.005` + `$0.003`/건 | **Published** · [Store](https://apify.com/gerard_yun/worldbank-macro-indicators-mcp) |
 | **13** | `actor-13-noaa-weather-alerts` | `gerard_yun/noaa-us-weather-alerts-mcp` | US NOAA / NWS Alerts | `$0.005` + `$0.003`/건 | **Published** · [Store](https://apify.com/gerard_yun/noaa-us-weather-alerts-mcp) |
 | **14** | `actor-14-openfda-device-events` | `gerard_yun/openfda-device-maude-mcp` | US FDA openFDA MAUDE | `$0.005` + `$0.004`/건 | **Published** · [Store](https://apify.com/gerard_yun/openfda-device-maude-mcp) |
-| **15** | `actor-15-osv-vulnerabilities` | `gerard_yun/osv-package-vulnerabilities-mcp` | Google OSV.dev API | `$0.005` + `$0.003`/건 | **Private Ready (내일 Publish)** · [Console](https://console.apify.com/actors/i0l2DsifcuF3XzIDU/publication) |
-| **16** | `actor-16-b2b-lead-enricher` | `gerard_yun/b2b-website-lead-enricher-mcp` | Crawlee + Apify Proxy (B2B Lead Gen) | `$0.01` + `$0.015`/도메인 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/gCO92gAWzk8jQBqG8/publication) |
-| **17** | `actor-17-shopify-store-spy` | `gerard_yun/shopify-store-products-spy-mcp` | Shopify JSON + Residential Proxy (E-commerce) | `$0.01` + `$0.005`/상품 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/sleNWqjkagg87ZASW/publication) |
+| **15** | `actor-15-osv-vulnerabilities` | `gerard_yun/osv-package-vulnerabilities-mcp` | Google OSV.dev API | `$0.005` + `$0.003`/건 | **Published** · [Store](https://apify.com/gerard_yun/osv-package-vulnerabilities-mcp) |
+| **16** | `actor-16-b2b-lead-enricher` | `gerard_yun/b2b-website-lead-enricher-mcp` | Crawlee + Apify Proxy (B2B Lead Gen) | `$0.01` + `$0.015`/도메인 | **Published** · [Store](https://apify.com/gerard_yun/b2b-website-lead-enricher-mcp) |
+| **17** | `actor-17-shopify-store-spy` | `gerard_yun/shopify-store-products-spy-mcp` | Shopify JSON + Residential Proxy (E-commerce) | `$0.01` + `$0.005`/상품 | **Published** · [Store](https://apify.com/gerard_yun/shopify-store-products-spy-mcp) |
 
 ---
 
