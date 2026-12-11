@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-store-products-spy-mcp",
+  "title": "Shopify Store Spy — Products, Bestsellers, Prices & Apps (MCP)",
+  "description": "Scrape any Shopify store's full product catalog, best-selling products ranking, prices, compare-at discounts, real-time stock status, SKUs, variants, and detected Shopify apps (Klaviyo, Yotpo, Recharge, Judge.me) via Apify Proxy. Ready for e-commerce & AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-crawlee-cheerio" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Shopify Products & Bestsellers Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["storeDomain", "bestsellerRank", "title", "vendor", "productType", "price", "compareAtPrice", "discountPct", "inStock", "variantCount", "productUrl"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "storeDomain": { "label": "Store", "format": "text" },
+              "bestsellerRank": { "label": "Rank", "format": "number" },
+              "title": { "label": "Product", "format": "text" },
+              "price": { "label": "Price", "format": "number" },
+              "discountPct": { "label": "Discount %", "format": "number" },
+              "inStock": { "label": "In Stock", "format": "boolean" },
+              "productUrl": { "label": "Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

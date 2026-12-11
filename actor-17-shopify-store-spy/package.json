@@ -1,0 +1,12 @@
+{
+  "name": "shopify-store-products-spy-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract full product catalogs, bestsellers ranking, prices, discounts, stock availability, SKUs, and installed Shopify apps (Klaviyo, Yotpo, Recharge, Judge.me) from any Shopify store via Apify Proxy — built for e-commerce sellers, dropshippers, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "crawlee": "^3.12.0"
+  }
+}

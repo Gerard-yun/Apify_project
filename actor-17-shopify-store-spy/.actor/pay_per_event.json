@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee per Actor run initialization.",
+    "eventPriceUsd": 0.01
+  },
+  "product-extracted": {
+    "eventTitle": "Shopify product extracted",
+    "eventDescription": "Charged per structured Shopify product & bestseller record returned.",
+    "eventPriceUsd": 0.005
+  }
+}

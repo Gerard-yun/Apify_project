@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify Store Spy Output",
+  "description": "Structured Shopify product catalog, bestseller rankings, pricing, stock, and detected store apps.",
+  "type": "object",
+  "properties": {
+    "products": {
+      "type": "string",
+      "title": "Shopify Products Dataset",
+      "description": "Structured product rows with price, discount %, stock status, variants, and store apps.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Store Spy Summary",
+      "description": "Per-store product counts, detected Shopify apps, and timestamp.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

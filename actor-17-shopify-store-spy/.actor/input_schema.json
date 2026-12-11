@@ -1,0 +1,49 @@
+{
+  "title": "Shopify Store Spy Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify Store URLs or Domains",
+      "type": "array",
+      "description": "One or more Shopify store domains/URLs to spy on (e.g., ['allbirds.com', 'gymshark.com', 'colourpop.com']).",
+      "editor": "stringList",
+      "default": ["allbirds.com"],
+      "prefill": ["allbirds.com"]
+    },
+    "sortByBestsellers": {
+      "title": "Sort by Best-Selling Products First",
+      "type": "boolean",
+      "description": "If true, fetches from /collections/all/products.json?sort_by=best-selling to capture real bestseller rankings (falls back to /products.json if disabled by store).",
+      "default": true
+    },
+    "collectionHandle": {
+      "title": "Specific Collection Handle (Optional)",
+      "type": "string",
+      "description": "Optional Shopify collection slug (e.g., 'mens-runners', 'new-arrivals'). Leave empty for all products.",
+      "editor": "textfield"
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products Per Store",
+      "type": "integer",
+      "description": "Maximum products to extract per store (1 to 2000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "detectStoreApps": {
+      "title": "Detect Installed Shopify Apps & Marketing Stack",
+      "type": "boolean",
+      "description": "Scan store homepage for installed Shopify apps (Klaviyo, Yotpo, Judge.me, Loox, Recharge, Gorgias, Attentive, etc.).",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Apify Proxy settings for reliable high-volume Shopify store scraping.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true }
+    }
+  },
+  "required": ["storeUrls"]
+}
