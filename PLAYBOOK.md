@@ -18,7 +18,7 @@
 
 ---
 
-## 2. 현재 포트폴리오 현황 (총 17개 제작 · 17개 전원 Published & Active · Creator Plan · 본인인증/정산 완료)
+## 2. 현재 포트폴리오 현황 (총 19개 제작 · 19개 전원 Published & Active · Creator Plan · 본인인증/정산 완료)
 
 - **GitHub 모노레포**: `https://github.com/Gerard-yun/Apify_project` (Public, branch: `main`)
 - **로컬 작업 경로**: `C:\Users\vsran\.gemini\antigravity\scratch\apify-money-factory`
@@ -43,8 +43,8 @@
 | **15** | `actor-15-osv-vulnerabilities` | `gerard_yun/osv-package-vulnerabilities-mcp` | Google OSV.dev API | `$0.005` + `$0.003`/건 | **Published** · [Store](https://apify.com/gerard_yun/osv-package-vulnerabilities-mcp) |
 | **16** | `actor-16-b2b-lead-enricher` | `gerard_yun/b2b-website-lead-enricher-mcp` | Crawlee + Apify Proxy (B2B Lead Gen) | `$0.01` + `$0.015`/도메인 | **Published** · [Store](https://apify.com/gerard_yun/b2b-website-lead-enricher-mcp) |
 | **17** | `actor-17-shopify-store-spy` | `gerard_yun/shopify-store-products-spy-mcp` | Shopify JSON + Residential Proxy (E-commerce) | `$0.01` + `$0.005`/상품 | **Published** · [Store](https://apify.com/gerard_yun/shopify-store-products-spy-mcp) |
-| **18** | `actor-18-web-to-markdown-mcp` | `gerard_yun/web-to-markdown-rag-mcp` | Crawlee + Turndown + Apify Proxy (AI/RAG) | `$0.005` + `$0.005`/페이지 | **Deploying** |
-| **19** | `actor-19-seo-site-audit-mcp` | `gerard_yun/website-seo-audit-crawler-mcp` | Crawlee + Apify Proxy (SEO Agency Audit) | `$0.01` + `$0.01`/페이지 | **Deploying** |
+| **18** | `actor-18-web-to-markdown-mcp` | `gerard_yun/web-to-markdown-rag-mcp` | Crawlee + Turndown + Apify Proxy (AI/RAG) | `$0.005` + `$0.005`/페이지 | **Published** · [Store](https://apify.com/gerard_yun/web-to-markdown-rag-mcp) |
+| **19** | `actor-19-seo-site-audit-mcp` | `gerard_yun/website-seo-audit-crawler-mcp` | Crawlee + Apify Proxy (SEO Agency Audit) | `$0.01` + `$0.01`/페이지 | **Published** · [Store](https://apify.com/gerard_yun/website-seo-audit-crawler-mcp) |
 
 ---
 
