@@ -34,6 +34,7 @@
     "proxyConfiguration": {
       "title": "Proxy Configuration",
       "type": "object",
+      "description": "Apify Proxy settings for reliable sitemap fetching.",
       "editor": "proxy",
       "default": { "useApifyProxy": true }
     }

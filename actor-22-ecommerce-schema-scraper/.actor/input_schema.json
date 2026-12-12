@@ -14,6 +14,7 @@
     "maxConcurrency": {
       "title": "Max Concurrency",
       "type": "integer",
+      "description": "Number of parallel crawlers (1 to 25).",
       "default": 10,
       "minimum": 1,
       "maximum": 25
@@ -21,6 +22,7 @@
     "proxyConfiguration": {
       "title": "Proxy Configuration",
       "type": "object",
+      "description": "Apify Proxy settings for reliable e-commerce scraping.",
       "editor": "proxy",
       "default": { "useApifyProxy": true }
     }

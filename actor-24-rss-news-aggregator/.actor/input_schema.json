@@ -28,6 +28,7 @@
     "maxArticles": {
       "title": "Max Articles",
       "type": "integer",
+      "description": "Maximum total deduplicated articles to return (1 to 1000).",
       "default": 50,
       "minimum": 1,
       "maximum": 1000
