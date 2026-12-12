@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Universal E-Commerce Product Output",
+  "description": "Structured product price, stock, SKU, brand, and rating dataset.",
+  "type": "object",
+  "properties": {
+    "products": { "type": "string", "title": "Products Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Run Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

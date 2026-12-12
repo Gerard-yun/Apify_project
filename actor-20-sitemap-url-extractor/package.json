@@ -1,0 +1,9 @@
+{
+  "name": "sitemap-rss-url-extractor-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Recursively extract all URLs, lastmod timestamps, and RSS/Atom feed links from any domain's robots.txt and sitemap.xml — built for SEO agencies, RAG pipelines, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6", "crawlee": "^3.12.0" }
+}

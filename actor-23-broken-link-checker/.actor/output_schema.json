@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Broken Link Checker Output",
+  "description": "HTTP status, broken flag, redirect destination, and response latency per checked link.",
+  "type": "object",
+  "properties": {
+    "links": { "type": "string", "title": "Checked Links Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Check Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

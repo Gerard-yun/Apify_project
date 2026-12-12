@@ -1,0 +1,9 @@
+{
+  "name": "rss-atom-news-feed-aggregator-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Aggregate, deduplicate, and keyword-filter articles from multiple RSS/Atom feeds (news sites, Substacks, Hacker News, blogs, YouTube channels) into clean JSON — built for AI news agents (MCP), n8n, and market research.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6", "crawlee": "^3.12.0" }
+}

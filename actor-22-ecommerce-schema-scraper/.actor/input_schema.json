@@ -1,0 +1,29 @@
+{
+  "title": "Universal E-Commerce Product Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "productUrls": {
+      "title": "Product Page URLs",
+      "type": "array",
+      "description": "One or more product page URLs from any e-commerce store.",
+      "editor": "stringList",
+      "default": ["https://www.allbirds.com/products/mens-wool-runners"],
+      "prefill": ["https://www.allbirds.com/products/mens-wool-runners"]
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true }
+    }
+  },
+  "required": ["productUrls"]
+}

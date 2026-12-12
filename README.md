@@ -25,6 +25,11 @@ Monorepo for Apify Store + MCP Server Actors.
 | 17 | `actor-17-shopify-store-spy` | **Shopify Store Spy — Products, Bestsellers, Prices & Apps (MCP)** | Shopify JSON + Apify Proxy + App Detector | Pay-Per-Event (`$0.01`/start + `$0.005`/product) |
 | 18 | `actor-18-web-to-markdown-mcp` | **LLM-Ready Web to Clean Markdown & RAG Crawler (MCP)** | Crawlee + Turndown + Apify Proxy | Pay-Per-Event (`$0.005`/start + `$0.005`/page) |
 | 19 | `actor-19-seo-site-audit-mcp` | **Website SEO, Schema.org & Technical Audit Crawler (MCP)** | Crawlee + Apify Proxy SEO Auditor | Pay-Per-Event (`$0.01`/start + `$0.01`/page) |
+| 20 | `actor-20-sitemap-url-extractor` | **Sitemap, Robots.txt & Full Website URL Extractor (MCP)** | Recursive Sitemap/Robots XML + Proxy | Pay-Per-Event (`$0.005`/start + `$0.003`/url) |
+| 21 | `actor-21-email-mx-verifier` | **Bulk B2B Email & Domain MX/SPF/DMARC Verifier (MCP)** | Live DNS MX/SPF/DMARC + Provider Detector | Pay-Per-Event (`$0.01`/start + `$0.008`/email) |
+| 22 | `actor-22-ecommerce-schema-scraper` | **Universal E-Commerce Product, Price & Stock Scraper (MCP)** | Schema.org Product + OpenGraph + Proxy | Pay-Per-Event (`$0.01`/start + `$0.01`/product) |
+| 23 | `actor-23-broken-link-checker` | **Website Broken Link (404) & Redirect Chain Checker (MCP)** | Crawlee + Parallel HTTP Status Checker | Pay-Per-Event (`$0.01`/start + `$0.006`/link) |
+| 24 | `actor-24-rss-news-aggregator` | **Multi-Source RSS, Atom & News Feed Aggregator API (MCP)** | Universal RSS/Atom Parser + Filter | Pay-Per-Event (`$0.005`/start + `$0.003`/article) |
 
 ## Deploying on Apify Console
 1. Go to **Apify Console → Actors → Create new → Link Git repository**.

@@ -1,0 +1,22 @@
+{
+  "title": "Bulk B2B Email Verifier Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "emails": {
+      "title": "Email Addresses to Verify",
+      "type": "array",
+      "description": "List of email addresses to validate and enrich with DNS MX/SPF/DMARC checks.",
+      "editor": "stringList",
+      "default": ["hello@apify.com", "support@stripe.com", "test@mailinator.com"],
+      "prefill": ["hello@apify.com", "support@stripe.com", "test@mailinator.com"]
+    },
+    "checkSpfDmarc": {
+      "title": "Check Domain SPF & DMARC Records",
+      "type": "boolean",
+      "description": "Also query DNS TXT records for SPF and _dmarc records to assess domain security and deliverability.",
+      "default": true
+    }
+  },
+  "required": ["emails"]
+}

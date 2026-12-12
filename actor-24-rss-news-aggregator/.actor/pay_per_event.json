@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
+  "article-extracted": { "eventTitle": "RSS article extracted", "eventDescription": "Charged per clean deduplicated RSS/Atom article returned.", "eventPriceUsd": 0.003 }
+}

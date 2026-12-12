@@ -1,0 +1,9 @@
+{
+  "name": "website-broken-link-redirect-checker-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Scan any website for broken links (404/500), redirect chains (301/302), and slow endpoints across internal and external links via Crawlee + Apify Proxy — built for SEO agencies, web ops, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6", "crawlee": "^3.12.0" }
+}

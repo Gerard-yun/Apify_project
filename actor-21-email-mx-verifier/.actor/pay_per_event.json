@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.01 },
+  "email-verified": { "eventTitle": "Email verified", "eventDescription": "Charged per email address verified with DNS MX, provider, and SPF/DMARC checks.", "eventPriceUsd": 0.008 }
+}

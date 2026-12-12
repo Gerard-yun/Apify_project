@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "name": "website-broken-link-redirect-checker-mcp",
+  "title": "Website Broken Link (404) & Redirect Chain Checker (MCP)",
+  "description": "Find broken 404/500 links, 301/302 redirects, and timeout URLs on any website. Extracts every link from start pages and checks HTTP status codes, final URLs, and latency in parallel via Apify Proxy. Built for SEO agencies & AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-crawlee-cheerio" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Link Health & Broken Links Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["sourcePage", "targetUrl", "linkType", "statusCode", "isBroken", "isRedirected", "finalUrl", "responseTimeMs"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "targetUrl": { "label": "Target URL", "format": "link" },
+              "linkType": { "label": "Type", "format": "text" },
+              "statusCode": { "label": "HTTP", "format": "number" },
+              "isBroken": { "label": "Broken", "format": "boolean" },
+              "isRedirected": { "label": "Redirected", "format": "boolean" },
+              "responseTimeMs": { "label": "Latency (ms)", "format": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Aggregated RSS News Output",
+  "description": "Clean deduplicated RSS/Atom articles sorted newest-first and run summary.",
+  "type": "object",
+  "properties": {
+    "articles": { "type": "string", "title": "Aggregated Articles Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Aggregation Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

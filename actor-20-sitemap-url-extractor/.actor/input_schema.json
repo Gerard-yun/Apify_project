@@ -1,0 +1,42 @@
+{
+  "title": "Sitemap & Website URL Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains or Sitemap URLs",
+      "type": "array",
+      "description": "Domains (e.g., ['apify.com', 'stripe.com']) or direct sitemap.xml URLs.",
+      "editor": "stringList",
+      "default": ["apify.com"],
+      "prefill": ["apify.com"]
+    },
+    "includePathSubstring": {
+      "title": "Include URL Substring (Optional)",
+      "type": "string",
+      "description": "Only return URLs containing this substring (e.g., '/blog/' or '/docs/').",
+      "editor": "textfield"
+    },
+    "modifiedSince": {
+      "title": "Modified Since (YYYY-MM-DD, Optional)",
+      "type": "string",
+      "description": "Only return URLs whose lastmod date is on or after this date.",
+      "editor": "textfield"
+    },
+    "maxUrls": {
+      "title": "Max URLs to Extract",
+      "type": "integer",
+      "description": "Maximum total URLs to return (1 to 5000).",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true }
+    }
+  },
+  "required": ["domains"]
+}

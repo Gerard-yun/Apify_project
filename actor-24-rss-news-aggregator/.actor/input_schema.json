@@ -1,0 +1,37 @@
+{
+  "title": "Multi-Source RSS & Atom Aggregator Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "feedUrls": {
+      "title": "RSS / Atom Feed URLs",
+      "type": "array",
+      "description": "List of RSS 2.0 or Atom feed URLs to aggregate (news, blogs, Substack, YouTube feeds).",
+      "editor": "stringList",
+      "default": ["https://hnrss.org/frontpage", "https://techcrunch.com/feed/"],
+      "prefill": ["https://hnrss.org/frontpage", "https://techcrunch.com/feed/"]
+    },
+    "keywords": {
+      "title": "Keyword Filter (Optional)",
+      "type": "array",
+      "description": "Optional keywords — only return articles whose title or summary matches at least one keyword (case-insensitive).",
+      "editor": "stringList",
+      "default": []
+    },
+    "publishedWithinHours": {
+      "title": "Published Within Last N Hours (Optional)",
+      "type": "integer",
+      "description": "Only include articles published within the last N hours (0 = no time limit).",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxArticles": {
+      "title": "Max Articles",
+      "type": "integer",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": ["feedUrls"]
+}

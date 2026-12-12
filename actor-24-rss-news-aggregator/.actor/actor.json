@@ -1,0 +1,33 @@
+{
+  "actorSpecification": 1,
+  "name": "rss-atom-news-feed-aggregator-mcp",
+  "title": "Multi-Source RSS, Atom & News Feed Aggregator API (MCP)",
+  "description": "Fetch, merge, deduplicate, and keyword-filter articles across dozens of RSS & Atom feeds (tech news, Substack, blogs, YouTube channel feeds, Reddit RSS) sorted newest-first. Built for AI news agents (MCP), n8n workflows, and content teams.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Aggregated RSS News Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["feedTitle", "title", "publishedAt", "author", "categories", "link"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "feedTitle": { "label": "Source", "format": "text" },
+              "title": { "label": "Title", "format": "text" },
+              "publishedAt": { "label": "Published", "format": "text" },
+              "link": { "label": "Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

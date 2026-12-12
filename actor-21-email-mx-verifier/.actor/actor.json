@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-email-domain-verifier-mcp",
+  "title": "Bulk B2B Email & Domain MX/SPF/DMARC Verifier (MCP)",
+  "description": "Clean cold-email lists before sending: validates email syntax, flags disposable & role accounts (info@, sales@), verifies live DNS MX records, identifies mail provider (Google Workspace, Microsoft 365, Zoho), and checks SPF/DMARC deliverability. Built for B2B sales & AI SDRs (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Verified B2B Emails Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["email", "status", "deliverabilityScore", "provider", "hasMx", "isDisposable", "isRoleAccount", "hasSpf", "hasDmarc"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "email": { "label": "Email", "format": "text" },
+              "status": { "label": "Status", "format": "text" },
+              "deliverabilityScore": { "label": "Score", "format": "number" },
+              "provider": { "label": "Mail Provider", "format": "text" },
+              "hasMx": { "label": "MX Valid", "format": "boolean" },
+              "isRoleAccount": { "label": "Role", "format": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

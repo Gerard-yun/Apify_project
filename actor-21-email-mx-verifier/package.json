@@ -1,0 +1,9 @@
+{
+  "name": "bulk-email-domain-verifier-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Verify B2B email lists at scale: syntax validation, disposable/role-account detection, live DNS MX lookup, email provider detection (Google Workspace, Microsoft 365, Zoho, Proton), and SPF/DMARC checks — ready for cold email & AI SDR agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

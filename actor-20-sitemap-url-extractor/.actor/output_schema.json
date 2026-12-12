@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Sitemap URL Extractor Output",
+  "description": "Extracted website URLs with lastmod metadata and crawl summary.",
+  "type": "object",
+  "properties": {
+    "urls": { "type": "string", "title": "Extracted URLs Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Extraction Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

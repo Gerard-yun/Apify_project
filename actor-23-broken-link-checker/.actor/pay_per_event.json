@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.01 },
+  "link-checked": { "eventTitle": "Link status checked", "eventDescription": "Charged per link verified for 404/500 errors and redirects.", "eventPriceUsd": 0.006 }
+}

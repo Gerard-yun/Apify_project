@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Verified B2B Emails Output",
+  "description": "Verification status, MX/SPF/DMARC flags, mail provider, and deliverability score per email.",
+  "type": "object",
+  "properties": {
+    "verifiedEmails": { "type": "string", "title": "Verified Emails Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Verification Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

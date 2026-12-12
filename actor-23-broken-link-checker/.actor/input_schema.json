@@ -1,0 +1,35 @@
+{
+  "title": "Website Broken Link Checker Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Pages to Scan for Links",
+      "type": "array",
+      "description": "Website URLs whose outgoing internal & external links will be checked.",
+      "editor": "stringList",
+      "default": ["https://apify.com"],
+      "prefill": ["https://apify.com"]
+    },
+    "brokenOnly": {
+      "title": "Return Only Broken or Redirected Links",
+      "type": "boolean",
+      "description": "If true, only outputs links with HTTP >= 400, network errors, or redirects. Set false to output all checked links.",
+      "default": false
+    },
+    "maxLinksToCheck": {
+      "title": "Max Links to Check",
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true }
+    }
+  },
+  "required": ["startUrls"]
+}

@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
+  "url-extracted": { "eventTitle": "Website URL extracted", "eventDescription": "Charged per URL extracted from sitemap.xml.", "eventPriceUsd": 0.003 }
+}

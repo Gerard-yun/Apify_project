@@ -1,0 +1,33 @@
+{
+  "actorSpecification": 1,
+  "name": "sitemap-rss-url-extractor-mcp",
+  "title": "Sitemap, Robots.txt & Full Website URL Extractor (MCP)",
+  "description": "Discover and recursively parse sitemap.xml, sitemap index files, and robots.txt for any domain. Returns clean URLs, lastmod dates, changefreq, priority, and path filters. Built for SEO teams, RAG crawlers, and AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Extracted Website URLs Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["domain", "url", "lastmod", "changefreq", "priority", "sourceSitemap"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "domain": { "label": "Domain", "format": "text" },
+              "url": { "label": "URL", "format": "link" },
+              "lastmod": { "label": "Last Modified", "format": "text" },
+              "priority": { "label": "Priority", "format": "text" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

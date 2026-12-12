@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.01 },
+  "product-scraped": { "eventTitle": "E-commerce product scraped", "eventDescription": "Charged per structured product page extracted.", "eventPriceUsd": 0.01 }
+}

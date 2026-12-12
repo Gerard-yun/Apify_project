@@ -1,0 +1,9 @@
+{
+  "name": "ecommerce-price-stock-monitor-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract structured product title, price, currency, stock availability, brand, SKU, rating, review count, and images from any e-commerce product URL (Shopify, WooCommerce, Magento, BigCommerce) via JSON-LD Schema.org & OpenGraph + Apify Proxy.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6", "crawlee": "^3.12.0" }
+}
