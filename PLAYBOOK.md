@@ -18,7 +18,7 @@
 
 ---
 
-## 2. 현재 포트폴리오 현황 (총 19개 제작 · 19개 전원 Published & Active · Creator Plan · 본인인증/정산 완료)
+## 2. 현재 포트폴리오 현황 (총 24개 제작 · 24개 전원 Published & Active · Creator Plan · 본인인증/정산 완료)
 
 - **GitHub 모노레포**: `https://github.com/Gerard-yun/Apify_project` (Public, branch: `main`)
 - **로컬 작업 경로**: `C:\Users\vsran\.gemini\antigravity\scratch\apify-money-factory`
@@ -45,11 +45,11 @@
 | **17** | `actor-17-shopify-store-spy` | `gerard_yun/shopify-store-products-spy-mcp` | Shopify JSON + Residential Proxy (E-commerce) | `$0.01` + `$0.005`/상품 | **Published** · [Store](https://apify.com/gerard_yun/shopify-store-products-spy-mcp) |
 | **18** | `actor-18-web-to-markdown-mcp` | `gerard_yun/web-to-markdown-rag-mcp` | Crawlee + Turndown + Apify Proxy (AI/RAG) | `$0.005` + `$0.005`/페이지 | **Published** · [Store](https://apify.com/gerard_yun/web-to-markdown-rag-mcp) |
 | **19** | `actor-19-seo-site-audit-mcp` | `gerard_yun/website-seo-audit-crawler-mcp` | Crawlee + Apify Proxy (SEO Agency Audit) | `$0.01` + `$0.01`/페이지 | **Published** · [Store](https://apify.com/gerard_yun/website-seo-audit-crawler-mcp) |
-| **20** | `actor-20-sitemap-url-extractor` | `gerard_yun/sitemap-rss-url-extractor-mcp` | Recursive Sitemap/Robots XML + Proxy | `$0.005` + `$0.003`/URL | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/osVQnVuq0PJxqafSQ/publication) |
-| **21** | `actor-21-email-mx-verifier` | `gerard_yun/bulk-email-domain-verifier-mcp` | Live DNS MX/SPF/DMARC (B2B Cold Email) | `$0.01` + `$0.008`/이메일 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/fvK0hqbnjM9wanTiA/publication) |
-| **22** | `actor-22-ecommerce-schema-scraper` | `gerard_yun/ecommerce-price-stock-monitor-mcp` | Universal Schema.org Product + Proxy | `$0.01` + `$0.01`/상품 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/vWuHMxbueNWU6R3h3/publication) |
-| **23** | `actor-23-broken-link-checker` | `gerard_yun/website-broken-link-redirect-checker-mcp` | Parallel 404 & Redirect Auditor + Proxy | `$0.01` + `$0.006`/링크 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/Y43cj95tohYjzjG5H/publication) |
-| **24** | `actor-24-rss-news-aggregator` | `gerard_yun/rss-atom-news-feed-aggregator-mcp` | Multi-Source RSS/Atom News Aggregator | `$0.005` + `$0.003`/기사 | **Private Ready (PPE Active)** · [Console](https://console.apify.com/actors/slx1CTrmqsZJsIhYu/publication) |
+| **20** | `actor-20-sitemap-url-extractor` | `gerard_yun/sitemap-rss-url-extractor-mcp` | Recursive Sitemap/Robots XML + Proxy | `$0.005` + `$0.003`/URL | **Published** · [Store](https://apify.com/gerard_yun/sitemap-rss-url-extractor-mcp) |
+| **21** | `actor-21-email-mx-verifier` | `gerard_yun/bulk-email-domain-verifier-mcp` | Live DNS MX/SPF/DMARC (B2B Cold Email) | `$0.01` + `$0.008`/이메일 | **Published** · [Store](https://apify.com/gerard_yun/bulk-email-domain-verifier-mcp) |
+| **22** | `actor-22-ecommerce-schema-scraper` | `gerard_yun/ecommerce-price-stock-monitor-mcp` | Universal Schema.org Product + Proxy | `$0.01` + `$0.01`/상품 | **Published** · [Store](https://apify.com/gerard_yun/ecommerce-price-stock-monitor-mcp) |
+| **23** | `actor-23-broken-link-checker` | `gerard_yun/website-broken-link-redirect-checker-mcp` | Parallel 404 & Redirect Auditor + Proxy | `$0.01` + `$0.006`/링크 | **Published** · [Store](https://apify.com/gerard_yun/website-broken-link-redirect-checker-mcp) |
+| **24** | `actor-24-rss-news-aggregator` | `gerard_yun/rss-atom-news-feed-aggregator-mcp` | Multi-Source RSS/Atom News Aggregator | `$0.005` + `$0.003`/기사 | **Published** · [Store](https://apify.com/gerard_yun/rss-atom-news-feed-aggregator-mcp) |
 
 ---
 
