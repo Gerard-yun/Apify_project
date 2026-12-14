@@ -18,7 +18,7 @@
 
 ---
 
-## 2. 현재 포트폴리오 현황 (총 24개 제작 · 24개 전원 Published & Active · Creator Plan · 본인인증/정산 완료)
+## 2. 현재 포트폴리오 현황 (총 29개 제작 · 29개 전원 Published & Active · Creator Plan · 본인인증/정산 완료)
 
 - **GitHub 모노레포**: `https://github.com/Gerard-yun/Apify_project` (Public, branch: `main`)
 - **로컬 작업 경로**: `C:\Users\vsran\.gemini\antigravity\scratch\apify-money-factory`
@@ -50,11 +50,11 @@
 | **22** | `actor-22-ecommerce-schema-scraper` | `gerard_yun/ecommerce-price-stock-monitor-mcp` | Universal Schema.org Product + Proxy | `$0.01` + `$0.01`/상품 | **Published** · [Store](https://apify.com/gerard_yun/ecommerce-price-stock-monitor-mcp) |
 | **23** | `actor-23-broken-link-checker` | `gerard_yun/website-broken-link-redirect-checker-mcp` | Parallel 404 & Redirect Auditor + Proxy | `$0.01` + `$0.006`/링크 | **Published** · [Store](https://apify.com/gerard_yun/website-broken-link-redirect-checker-mcp) |
 | **24** | `actor-24-rss-news-aggregator` | `gerard_yun/rss-atom-news-feed-aggregator-mcp` | Multi-Source RSS/Atom News Aggregator | `$0.005` + `$0.003`/기사 | **Published** · [Store](https://apify.com/gerard_yun/rss-atom-news-feed-aggregator-mcp) |
-| **25** | `actor-25-ssl-domain-dns-intel` | `gerard_yun/domain-ssl-dns-security-intel-mcp` | Live TLS/DNS/Security Headers Auditor | `$0.01` + `$0.01`/도메인 | **Deploying** |
-| **26** | `actor-26-github-repo-intel` | `gerard_yun/github-repo-developer-leads-mcp` | GitHub Official REST API | `$0.005` + `$0.005`/레포 | **Deploying** |
-| **27** | `actor-27-npm-pypi-package-intel` | `gerard_yun/npm-pypi-package-stats-mcp` | npm & PyPI Official Registry APIs | `$0.005` + `$0.005`/패키지 | **Deploying** |
-| **28** | `actor-28-og-social-preview` | `gerard_yun/og-social-preview-card-extractor-mcp` | Crawlee + Proxy Social Preview | `$0.005` + `$0.004`/URL | **Deploying** |
-| **29** | `actor-29-hackernews-trends` | `gerard_yun/hackernews-tech-trends-sentiment-mcp` | HN Official Algolia API | `$0.005` + `$0.003`/스토리 | **Deploying** |
+| **25** | `actor-25-ssl-domain-dns-intel` | `gerard_yun/domain-ssl-dns-security-intel-mcp` | Live TLS/DNS/Security Headers Auditor | `$0.01` + `$0.01`/도메인 | **Published** · [Store](https://apify.com/gerard_yun/domain-ssl-dns-security-intel-mcp) |
+| **26** | `actor-26-github-repo-intel` | `gerard_yun/github-repo-developer-leads-mcp` | GitHub Official REST API | `$0.005` + `$0.005`/레포 | **Published** · [Store](https://apify.com/gerard_yun/github-repo-developer-leads-mcp) |
+| **27** | `actor-27-npm-pypi-package-intel` | `gerard_yun/npm-pypi-package-stats-mcp` | npm & PyPI Official Registry APIs | `$0.005` + `$0.005`/패키지 | **Published** · [Store](https://apify.com/gerard_yun/npm-pypi-package-stats-mcp) |
+| **28** | `actor-28-og-social-preview` | `gerard_yun/og-social-preview-card-extractor-mcp` | Crawlee + Proxy Social Preview | `$0.005` + `$0.004`/URL | **Published** · [Store](https://apify.com/gerard_yun/og-social-preview-card-extractor-mcp) |
+| **29** | `actor-29-hackernews-trends` | `gerard_yun/hackernews-tech-trends-sentiment-mcp` | HN Official Algolia API | `$0.005` + `$0.003`/스토리 | **Published** · [Store](https://apify.com/gerard_yun/hackernews-tech-trends-sentiment-mcp) |
 
 ---
 
