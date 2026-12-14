@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-rdap-whois-registrar-mcp",
+  "title": "Bulk Domain RDAP / WHOIS Registrar & Expiry Lookup (MCP)",
+  "description": "Query official IANA RDAP (modern WHOIS) registries for any list of domains: registrar name, registration date, expiration date, days until expiry, nameservers, DNSSEC status, and EPP status codes. Built for domain investors, legal/brand protection, security & AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Domain RDAP / WHOIS Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["domain", "registrar", "createdDate", "expirationDate", "daysUntilExpiry", "dnssecSigned", "nameservers"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "domain": { "label": "Domain", "format": "text" },
+              "registrar": { "label": "Registrar", "format": "text" },
+              "createdDate": { "label": "Created", "format": "text" },
+              "expirationDate": { "label": "Expires", "format": "text" },
+              "daysUntilExpiry": { "label": "Days Left", "format": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

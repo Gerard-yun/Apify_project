@@ -1,0 +1,9 @@
+{
+  "name": "domain-rdap-whois-registrar-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bulk-lookup official domain registration data via the modern RDAP (WHOIS replacement) protocol: registrar, creation date, expiration date, days until expiry, nameservers, DNSSEC, and domain status — built for domain investors, brand protection, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

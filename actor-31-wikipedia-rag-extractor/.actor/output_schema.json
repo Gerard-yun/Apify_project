@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Wikipedia Knowledge Output",
+  "description": "Structured Wikipedia summaries, Wikidata IDs, thumbnails, and links.",
+  "type": "object",
+  "properties": {
+    "articles": { "type": "string", "title": "Wikipedia Articles Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Run Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

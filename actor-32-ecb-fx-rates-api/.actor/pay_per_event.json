@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
+  "rate-extracted": { "eventTitle": "FX rate extracted", "eventDescription": "Charged per structured currency exchange rate record returned.", "eventPriceUsd": 0.003 }
+}

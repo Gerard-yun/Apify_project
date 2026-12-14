@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.01 },
+  "domain-looked-up": { "eventTitle": "Domain RDAP looked up", "eventDescription": "Charged per domain queried via official RDAP registries.", "eventPriceUsd": 0.008 }
+}

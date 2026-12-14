@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
+  "page-extracted": { "eventTitle": "Wikipedia page extracted", "eventDescription": "Charged per structured Wikipedia article extracted.", "eventPriceUsd": 0.003 }
+}

@@ -35,6 +35,11 @@ Monorepo for Apify Store + MCP Server Actors.
 | 27 | `actor-27-npm-pypi-package-intel` | **npm & PyPI Package Downloads, Dependencies & Health API (MCP)** | npm & PyPI Official Registry APIs | Pay-Per-Event (`$0.005`/start + `$0.005`/package) |
 | 28 | `actor-28-og-social-preview` | **Bulk OpenGraph, Twitter Card & Social Preview Extractor (MCP)** | Crawlee + Apify Proxy Meta Extractor | Pay-Per-Event (`$0.005`/start + `$0.004`/url) |
 | 29 | `actor-29-hackernews-trends` | **Hacker News Top Stories, Show HN & Tech Trends API (MCP)** | HN Official Algolia Search API | Pay-Per-Event (`$0.005`/start + `$0.003`/story) |
+| 30 | `actor-30-arxiv-ai-papers` | **arXiv AI, CS & Science Research Papers API (MCP)** | arXiv Official Atom API | Pay-Per-Event (`$0.005`/start + `$0.004`/paper) |
+| 31 | `actor-31-wikipedia-rag-extractor` | **Wikipedia Structured Article, Summary & RAG Extractor (MCP)** | Wikimedia Official REST API | Pay-Per-Event (`$0.005`/start + `$0.003`/page) |
+| 32 | `actor-32-ecb-fx-rates-api` | **Global FX Exchange Rates & Historical Currencies API (MCP)** | ECB / Frankfurter Official FX API | Pay-Per-Event (`$0.005`/start + `$0.003`/rate) |
+| 33 | `actor-33-whois-rdap-domain-intel` | **Domain RDAP / WHOIS Registrar & Expiry Intelligence (MCP)** | Official IANA / RDAP Protocol | Pay-Per-Event (`$0.01`/start + `$0.008`/domain) |
+| 34 | `actor-34-huggingface-models-intel` | **Hugging Face Models & Datasets Intelligence API (MCP)** | Hugging Face Official Hub API | Pay-Per-Event (`$0.005`/start + `$0.005`/item) |
 
 ## Deploying on Apify Console
 1. Go to **Apify Console → Actors → Create new → Link Git repository**.

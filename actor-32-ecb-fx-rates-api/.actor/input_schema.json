@@ -1,0 +1,42 @@
+{
+  "title": "Global FX Exchange Rates Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "baseCurrency": {
+      "title": "Base Currency (ISO 3-letter)",
+      "type": "string",
+      "description": "Base currency code (e.g., 'USD', 'EUR', 'KRW', 'JPY', 'GBP').",
+      "editor": "textfield",
+      "default": "USD",
+      "prefill": "USD"
+    },
+    "targetCurrencies": {
+      "title": "Target Currencies (Optional)",
+      "type": "array",
+      "description": "List of target currency codes (e.g., ['EUR', 'KRW', 'JPY', 'GBP', 'CNY']). Leave empty for all 30+ currencies.",
+      "editor": "stringList",
+      "default": ["EUR", "KRW", "JPY", "GBP", "CNY"],
+      "prefill": ["EUR", "KRW", "JPY", "GBP", "CNY"]
+    },
+    "amount": {
+      "title": "Amount to Convert",
+      "type": "number",
+      "description": "Amount in baseCurrency to calculate convertedAmount (default: 1).",
+      "default": 1
+    },
+    "startDate": {
+      "title": "Historical Start Date (YYYY-MM-DD, Optional)",
+      "type": "string",
+      "description": "Optional start date for historical time-series FX rates. Leave empty for latest rates.",
+      "editor": "textfield"
+    },
+    "endDate": {
+      "title": "Historical End Date (YYYY-MM-DD, Optional)",
+      "type": "string",
+      "description": "Optional end date for historical time-series FX rates.",
+      "editor": "textfield"
+    }
+  },
+  "required": ["baseCurrency"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "arxiv-research-papers-api-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Search and extract structured arXiv scientific & AI/ML preprints (titles, abstracts, authors, categories, PDF links, published dates) via the official arXiv API — built for R&D teams, VCs, and AI RAG agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

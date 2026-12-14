@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
+  "paper-extracted": { "eventTitle": "arXiv paper extracted", "eventDescription": "Charged per structured arXiv scientific paper record returned.", "eventPriceUsd": 0.004 }
+}

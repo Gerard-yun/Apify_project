@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "huggingface-models-datasets-mcp",
+  "title": "Hugging Face Models & Datasets Intelligence API (MCP)",
+  "description": "Search and extract Hugging Face Hub models and datasets with download counts, likes, pipeline tags, frameworks, licenses, and direct links via the official Hub API.",
+  "version": "0.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

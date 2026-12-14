@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "name": "wikipedia-structured-rag-mcp",
+  "title": "Wikipedia Structured Knowledge & RAG Extractor (MCP)",
+  "description": "Search and extract clean Wikipedia article summaries, Wikidata entity IDs, descriptions, thumbnails, and geo-coordinates across 300+ languages via the official Wikimedia REST API. Built for LLM RAG pipelines, entity enrichment & AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Wikipedia Knowledge Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["title", "language", "wikibaseItem", "description", "extract", "pageUrl"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "title": { "label": "Title", "format": "text" },
+              "language": { "label": "Lang", "format": "text" },
+              "wikibaseItem": { "label": "Wikidata ID", "format": "text" },
+              "description": { "label": "Description", "format": "text" },
+              "pageUrl": { "label": "Wikipedia", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

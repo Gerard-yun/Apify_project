@@ -1,0 +1,9 @@
+{
+  "name": "wikipedia-structured-rag-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Batch-extract clean Wikipedia summaries, full plain-text extracts, Wikidata IDs, thumbnails, and coordinates in any language via the official Wikimedia REST API — built for RAG, fact-checking, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

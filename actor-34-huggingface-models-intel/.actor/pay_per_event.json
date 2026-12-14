@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Charged once when a Hugging Face Hub extraction run starts.",
+    "eventPriceUsd": 0.005
+  },
+  "item-extracted": {
+    "eventTitle": "Model or dataset extracted",
+    "eventDescription": "Charged for each Hugging Face model or dataset record extracted and saved.",
+    "eventPriceUsd": 0.005
+  }
+}

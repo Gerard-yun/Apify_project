@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Hugging Face Models & Datasets Output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Extracted Hugging Face Records",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

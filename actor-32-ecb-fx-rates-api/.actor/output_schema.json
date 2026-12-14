@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Global FX Exchange Rates Output",
+  "description": "Structured live or historical FX exchange rates and converted amounts.",
+  "type": "object",
+  "properties": {
+    "rates": { "type": "string", "title": "FX Rates Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Run Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

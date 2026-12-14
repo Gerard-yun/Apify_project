@@ -1,0 +1,13 @@
+{
+  "name": "huggingface-models-datasets-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract Hugging Face Hub models and datasets metadata, downloads, likes, tags, and library info via official API (MCP-ready).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

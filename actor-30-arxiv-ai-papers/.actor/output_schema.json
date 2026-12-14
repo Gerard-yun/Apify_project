@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "arXiv Preprints Output",
+  "description": "Structured arXiv paper records with abstracts, authors, categories, and PDF links.",
+  "type": "object",
+  "properties": {
+    "papers": { "type": "string", "title": "arXiv Papers Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Search Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "name": "arxiv-research-papers-api-mcp",
+  "title": "arXiv AI, ML & Scientific Preprints Search API (MCP)",
+  "description": "Search arXiv preprints by keyword and category (cs.AI, cs.LG, cs.CL, q-fin, q-bio, physics). Returns structured JSON with titles, abstracts, authors, categories, published/updated dates, and direct PDF URLs. Built for R&D teams & AI RAG agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "arXiv Preprints Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["arxivId", "title", "primaryCategory", "published", "authors", "pdfUrl"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "arxivId": { "label": "arXiv ID", "format": "text" },
+              "title": { "label": "Title", "format": "text" },
+              "primaryCategory": { "label": "Category", "format": "text" },
+              "published": { "label": "Published", "format": "text" },
+              "pdfUrl": { "label": "PDF", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

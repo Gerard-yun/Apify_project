@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Domain RDAP / WHOIS Output",
+  "description": "Structured domain registration, registrar, expiry, and nameserver records.",
+  "type": "object",
+  "properties": {
+    "domains": { "type": "string", "title": "RDAP Domains Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Lookup Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "global-fx-exchange-rates-api-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract live and historical global FX exchange rates (30+ major currencies sourced from the European Central Bank via Frankfurter API) — built for fintechs, e-commerce pricing, treasury teams, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

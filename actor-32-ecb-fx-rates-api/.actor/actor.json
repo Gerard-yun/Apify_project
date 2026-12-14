@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "name": "global-fx-exchange-rates-api-mcp",
+  "title": "Global FX Exchange Rates & Historical Currency API (MCP)",
+  "description": "Live and historical FX exchange rates across 30+ major global currencies (USD, EUR, KRW, JPY, GBP, CNY, CHF, AUD, CAD) sourced from the European Central Bank. Supports instant currency conversion and time-series exports. Built for fintech, finance & AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Global FX Exchange Rates Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["date", "baseCurrency", "targetCurrency", "rate", "amount", "convertedAmount"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "date": { "label": "Date", "format": "text" },
+              "baseCurrency": { "label": "Base", "format": "text" },
+              "targetCurrency": { "label": "Target", "format": "text" },
+              "rate": { "label": "FX Rate", "format": "number" },
+              "convertedAmount": { "label": "Converted", "format": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

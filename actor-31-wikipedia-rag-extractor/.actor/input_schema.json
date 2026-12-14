@@ -1,0 +1,31 @@
+{
+  "title": "Wikipedia Structured RAG Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Topics or Article Titles",
+      "type": "array",
+      "description": "List of entities, companies, people, or concepts to look up (e.g., ['Nvidia', 'Model Context Protocol', 'OpenAI']).",
+      "editor": "stringList",
+      "default": ["Nvidia", "OpenAI", "Apify"],
+      "prefill": ["Nvidia", "OpenAI", "Apify"]
+    },
+    "language": {
+      "title": "Wikipedia Language Code",
+      "type": "string",
+      "description": "2-letter Wikipedia language edition (e.g., 'en', 'ko', 'ja', 'de', 'fr', 'es').",
+      "editor": "textfield",
+      "default": "en"
+    },
+    "resultsPerQuery": {
+      "title": "Articles Per Query",
+      "type": "integer",
+      "description": "How many top matching Wikipedia articles to extract per search query (1 to 10).",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 10
+    }
+  },
+  "required": ["queries"]
+}

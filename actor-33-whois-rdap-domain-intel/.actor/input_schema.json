@@ -1,0 +1,16 @@
+{
+  "title": "Bulk Domain RDAP / WHOIS Lookup Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains to Look Up",
+      "type": "array",
+      "description": "List of domain names to query via official RDAP registries (e.g., ['apify.com', 'stripe.com', 'openai.com']).",
+      "editor": "stringList",
+      "default": ["apify.com", "stripe.com", "openai.com"],
+      "prefill": ["apify.com", "stripe.com", "openai.com"]
+    }
+  },
+  "required": ["domains"]
+}

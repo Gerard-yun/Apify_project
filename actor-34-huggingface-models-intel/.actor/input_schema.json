@@ -1,0 +1,58 @@
+{
+  "title": "Hugging Face Models & Datasets API Input",
+  "description": "Configure search query, resource type (models or datasets), sorting, pipeline filter, and result limit.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "resourceType": {
+      "title": "Resource Type",
+      "type": "string",
+      "description": "Choose whether to search Hugging Face models or datasets.",
+      "enum": ["models", "datasets"],
+      "default": "models",
+      "prefill": "models",
+      "editor": "select"
+    },
+    "query": {
+      "title": "Search Query",
+      "type": "string",
+      "description": "Keyword or model/dataset family to search for (e.g., qwen, llama, whisper, fineweb). Leave blank to fetch top trending items.",
+      "default": "qwen",
+      "prefill": "qwen",
+      "editor": "textfield"
+    },
+    "author": {
+      "title": "Author / Organization Filter",
+      "type": "string",
+      "description": "Optional Hugging Face username or organization to filter results (e.g., meta-llama, Qwen, google, openai).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "pipelineTag": {
+      "title": "Pipeline Tag Filter (Models Only)",
+      "type": "string",
+      "description": "Optional task filter for models (e.g., text-generation, image-to-text, automatic-speech-recognition, feature-extraction).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "sort": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Metric used to sort the returned Hugging Face models or datasets.",
+      "enum": ["downloads", "likes", "lastModified", "trendingScore"],
+      "default": "downloads",
+      "prefill": "downloads",
+      "editor": "select"
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of models or datasets to extract (1 to 200).",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 20,
+      "prefill": 20
+    }
+  },
+  "required": []
+}

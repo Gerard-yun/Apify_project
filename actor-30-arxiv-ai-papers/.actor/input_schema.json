@@ -1,0 +1,38 @@
+{
+  "title": "arXiv Scientific Preprints Search Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Query",
+      "type": "string",
+      "description": "Keywords to search across paper titles and abstracts (e.g., 'LLM agent', 'reasoning', 'diffusion', 'protein folding').",
+      "editor": "textfield",
+      "default": "LLM agent",
+      "prefill": "LLM agent"
+    },
+    "category": {
+      "title": "arXiv Category (Optional)",
+      "type": "string",
+      "description": "Optional arXiv category code (e.g., 'cs.AI', 'cs.LG', 'cs.CL', 'q-fin.TR', 'q-bio.BM').",
+      "editor": "textfield"
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort papers by submission date, last updated date, or relevance.",
+      "editor": "select",
+      "enum": ["submittedDate", "lastUpdatedDate", "relevance"],
+      "default": "submittedDate"
+    },
+    "maxResults": {
+      "title": "Max Papers",
+      "type": "integer",
+      "description": "Maximum number of papers to return (1 to 300).",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 300
+    }
+  },
+  "required": ["query"]
+}
