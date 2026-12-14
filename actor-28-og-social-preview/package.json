@@ -1,0 +1,9 @@
+{
+  "name": "og-social-preview-card-extractor-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Batch-extract OpenGraph (og:title, og:image, og:description), Twitter Card metadata, favicons, canonical URLs, RSS feed links, and brand theme colors from any list of URLs via Crawlee + Apify Proxy.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6", "crawlee": "^3.12.0" }
+}

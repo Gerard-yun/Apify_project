@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
+  "package-extracted": { "eventTitle": "Package stats extracted", "eventDescription": "Charged per npm or PyPI package analyzed.", "eventPriceUsd": 0.005 }
+}

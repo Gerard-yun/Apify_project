@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "npm & PyPI Package Stats Output",
+  "description": "Structured package metadata, download stats, licenses, and release health.",
+  "type": "object",
+  "properties": {
+    "packages": { "type": "string", "title": "Packages Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Run Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

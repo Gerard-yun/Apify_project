@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Social Preview Metadata Output",
+  "description": "Structured OpenGraph, Twitter Card, favicon, and RSS metadata per URL.",
+  "type": "object",
+  "properties": {
+    "previews": { "type": "string", "title": "Social Previews Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Run Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "domain-ssl-dns-security-intel-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Audit domains for live SSL/TLS certificate expiry, issuer, DNS records (A/MX/NS/SPF/DMARC), and HTTP security headers (HSTS, CSP, X-Frame-Options) with 0-100 security score — built for DevSecOps, vendor risk teams, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

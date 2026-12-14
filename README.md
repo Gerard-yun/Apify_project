@@ -30,6 +30,11 @@ Monorepo for Apify Store + MCP Server Actors.
 | 22 | `actor-22-ecommerce-schema-scraper` | **Universal E-Commerce Product, Price & Stock Scraper (MCP)** | Schema.org Product + OpenGraph + Proxy | Pay-Per-Event (`$0.01`/start + `$0.01`/product) |
 | 23 | `actor-23-broken-link-checker` | **Website Broken Link (404) & Redirect Chain Checker (MCP)** | Crawlee + Parallel HTTP Status Checker | Pay-Per-Event (`$0.01`/start + `$0.006`/link) |
 | 24 | `actor-24-rss-news-aggregator` | **Multi-Source RSS, Atom & News Feed Aggregator API (MCP)** | Universal RSS/Atom Parser + Filter | Pay-Per-Event (`$0.005`/start + `$0.003`/article) |
+| 25 | `actor-25-ssl-domain-dns-intel` | **Domain DNS, SSL Certificate & Security Headers Auditor (MCP)** | Live TLS/DNS/Security Headers Auditor | Pay-Per-Event (`$0.01`/start + `$0.01`/domain) |
+| 26 | `actor-26-github-repo-intel` | **GitHub Repository, Stars, Releases & Tech Signals API (MCP)** | GitHub Official Public REST API | Pay-Per-Event (`$0.005`/start + `$0.005`/repo) |
+| 27 | `actor-27-npm-pypi-package-intel` | **npm & PyPI Package Downloads, Dependencies & Health API (MCP)** | npm & PyPI Official Registry APIs | Pay-Per-Event (`$0.005`/start + `$0.005`/package) |
+| 28 | `actor-28-og-social-preview` | **Bulk OpenGraph, Twitter Card & Social Preview Extractor (MCP)** | Crawlee + Apify Proxy Meta Extractor | Pay-Per-Event (`$0.005`/start + `$0.004`/url) |
+| 29 | `actor-29-hackernews-trends` | **Hacker News Top Stories, Show HN & Tech Trends API (MCP)** | HN Official Algolia Search API | Pay-Per-Event (`$0.005`/start + `$0.003`/story) |
 
 ## Deploying on Apify Console
 1. Go to **Apify Console → Actors → Create new → Link Git repository**.

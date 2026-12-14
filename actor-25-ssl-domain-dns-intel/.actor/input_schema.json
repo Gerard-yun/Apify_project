@@ -1,0 +1,16 @@
+{
+  "title": "Domain DNS, SSL & Security Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains to Audit",
+      "type": "array",
+      "description": "List of domain names or URLs to inspect (e.g., ['stripe.com', 'apify.com', 'github.com']).",
+      "editor": "stringList",
+      "default": ["stripe.com", "apify.com", "github.com"],
+      "prefill": ["stripe.com", "apify.com", "github.com"]
+    }
+  },
+  "required": ["domains"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "npm-pypi-package-stats-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extract live npm & PyPI package metadata, latest versions, weekly/monthly download counts, licenses, maintainers, repository URLs, and dependency counts — built for DevTools teams, SBOM audits, VCs, and AI coding agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

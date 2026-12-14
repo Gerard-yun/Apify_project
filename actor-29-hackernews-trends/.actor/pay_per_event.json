@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
+  "story-extracted": { "eventTitle": "Hacker News story extracted", "eventDescription": "Charged per structured Hacker News story record returned.", "eventPriceUsd": 0.003 }
+}

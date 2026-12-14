@@ -1,0 +1,33 @@
+{
+  "actorSpecification": 1,
+  "name": "og-social-preview-card-extractor-mcp",
+  "title": "Bulk OpenGraph, Twitter Card & Social Preview Extractor (MCP)",
+  "description": "Extract clean link-preview metadata from hundreds of URLs in parallel: og:title, og:description, og:image, Twitter Card tags, high-res favicons, canonical URL, theme color, and RSS links via Crawlee + Apify Proxy. Built for SaaS apps, marketers & AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-crawlee-cheerio" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Social Preview Metadata Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["url", "ogTitle", "ogDescription", "ogImage", "twitterCard", "favicon", "themeColor"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "url": { "label": "URL", "format": "link" },
+              "ogTitle": { "label": "OG Title", "format": "text" },
+              "ogImage": { "label": "OG Image", "format": "link" },
+              "twitterCard": { "label": "Twitter Card", "format": "text" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

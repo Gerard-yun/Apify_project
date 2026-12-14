@@ -1,0 +1,23 @@
+{
+  "title": "npm & PyPI Package Stats Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "npmPackages": {
+      "title": "npm Package Names",
+      "type": "array",
+      "description": "List of npm package names (e.g., ['apify', 'crawlee', 'openai', 'langchain']).",
+      "editor": "stringList",
+      "default": ["apify", "crawlee", "openai"],
+      "prefill": ["apify", "crawlee", "openai"]
+    },
+    "pypiPackages": {
+      "title": "PyPI Package Names",
+      "type": "array",
+      "description": "List of Python PyPI package names (e.g., ['fastapi', 'pydantic', 'openai']).",
+      "editor": "stringList",
+      "default": ["fastapi", "pydantic"],
+      "prefill": ["fastapi", "pydantic"]
+    }
+  }
+}

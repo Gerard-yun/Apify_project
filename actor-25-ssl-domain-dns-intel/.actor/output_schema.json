@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Domain Security Audit Output",
+  "description": "SSL certificate expiry, DNS records, HTTP security headers, and 0-100 security score per domain.",
+  "type": "object",
+  "properties": {
+    "audits": { "type": "string", "title": "Domain Security Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Audit Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

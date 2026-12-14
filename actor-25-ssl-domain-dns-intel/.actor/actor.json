@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-ssl-dns-security-intel-mcp",
+  "title": "Domain DNS, SSL Certificate & Security Headers Auditor (MCP)",
+  "description": "Audit any list of domains for SSL/TLS certificate expiry days & issuer, complete DNS records (A, MX, NS, SPF, DMARC), and HTTP security headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options) with a 0-100 security grade. Built for DevSecOps, cyber-risk & AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Domain SSL & Security Audit Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["domain", "securityScore", "sslValid", "sslDaysRemaining", "sslIssuer", "hasSpf", "hasDmarc", "hasHsts", "hasCsp"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "domain": { "label": "Domain", "format": "text" },
+              "securityScore": { "label": "Score", "format": "number" },
+              "sslValid": { "label": "SSL OK", "format": "boolean" },
+              "sslDaysRemaining": { "label": "SSL Days Left", "format": "number" },
+              "sslIssuer": { "label": "SSL Issuer", "format": "text" },
+              "hasHsts": { "label": "HSTS", "format": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

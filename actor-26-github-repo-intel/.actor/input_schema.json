@@ -1,0 +1,45 @@
+{
+  "title": "GitHub Repository Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Keyword / Topic",
+      "type": "string",
+      "description": "Search GitHub repo names, descriptions, and topics (e.g., 'mcp server', 'ai agent', 'vector database').",
+      "editor": "textfield",
+      "default": "mcp server",
+      "prefill": "mcp server"
+    },
+    "language": {
+      "title": "Programming Language (Optional)",
+      "type": "string",
+      "description": "Optional language filter (e.g., 'TypeScript', 'Python', 'Go', 'Rust').",
+      "editor": "textfield"
+    },
+    "minStars": {
+      "title": "Minimum Stars",
+      "type": "integer",
+      "description": "Only return repositories with at least this many GitHub stars.",
+      "default": 50,
+      "minimum": 0
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort results by stars, forks, or recently updated.",
+      "editor": "select",
+      "enum": ["stars", "forks", "updated"],
+      "default": "stars"
+    },
+    "maxResults": {
+      "title": "Max Repositories",
+      "type": "integer",
+      "description": "Maximum number of repositories to return (1 to 200).",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 200
+    }
+  },
+  "required": ["query"]
+}

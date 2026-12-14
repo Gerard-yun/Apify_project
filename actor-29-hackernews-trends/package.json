@@ -1,0 +1,9 @@
+{
+  "name": "hackernews-tech-trends-sentiment-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Search and monitor Hacker News stories, Show HN startup launches, Ask HN threads, points, and comment velocity via the official HN Algolia API — built for VCs, DevTools marketers, and AI trend agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}

@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
+  "preview-extracted": { "eventTitle": "Social preview metadata extracted", "eventDescription": "Charged per URL extracted for OpenGraph, Twitter Card, and favicon metadata.", "eventPriceUsd": 0.004 }
+}

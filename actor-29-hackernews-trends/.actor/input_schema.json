@@ -1,0 +1,45 @@
+{
+  "title": "Hacker News Tech Trends & Show HN Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Keyword (Optional)",
+      "type": "string",
+      "description": "Search Hacker News titles and URLs (e.g., 'AI agent', 'MCP', 'Rust', 'YC'). Leave empty for top recent stories.",
+      "editor": "textfield",
+      "default": "AI",
+      "prefill": "AI"
+    },
+    "category": {
+      "title": "HN Story Type",
+      "type": "string",
+      "description": "Filter by all stories, Show HN (startup launches), Ask HN, or front_page.",
+      "editor": "select",
+      "enum": ["story", "show_hn", "ask_hn", "front_page"],
+      "default": "story"
+    },
+    "minPoints": {
+      "title": "Minimum Points (Upvotes)",
+      "type": "integer",
+      "description": "Only return stories with at least this many HN upvotes.",
+      "default": 50,
+      "minimum": 0
+    },
+    "daysBack": {
+      "title": "Lookback Days",
+      "type": "integer",
+      "description": "Search stories posted within the last N days (e.g., 30 for last month, 0 for all time).",
+      "default": 30,
+      "minimum": 0
+    },
+    "maxResults": {
+      "title": "Max Stories",
+      "type": "integer",
+      "description": "Maximum number of stories to return (1 to 500).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    }
+  }
+}

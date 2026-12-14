@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "name": "github-repo-developer-leads-mcp",
+  "title": "GitHub Repository, Stars, Releases & Tech Signals API (MCP)",
+  "description": "Discover trending & high-growth GitHub repositories by topic, language, minimum stars, and push date. Extracts stars, forks, open issues, license, homepage, topics, and owner details via official GitHub REST API. Built for DevTools B2B sales, VCs & AI agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "GitHub Repositories Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["fullName", "stars", "forks", "language", "license", "homepage", "pushedAt", "htmlUrl"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "fullName": { "label": "Repo", "format": "text" },
+              "stars": { "label": "Stars", "format": "number" },
+              "forks": { "label": "Forks", "format": "number" },
+              "language": { "label": "Language", "format": "text" },
+              "htmlUrl": { "label": "GitHub", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

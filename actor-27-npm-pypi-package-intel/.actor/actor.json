@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "name": "npm-pypi-package-stats-mcp",
+  "title": "npm & PyPI Package Downloads, Dependencies & Health API (MCP)",
+  "description": "Audit npm and PyPI packages at scale: latest version, weekly/monthly npm downloads, license, maintainers, homepage/GitHub links, dependency counts, and last release timestamp via official registry APIs. Built for DevTools teams, SBOM audits, and AI coding agents (MCP).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": { "templateId": "js-start" },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "npm & PyPI Packages Dataset",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["ecosystem", "name", "latestVersion", "weeklyDownloads", "monthlyDownloads", "license", "dependencyCount", "lastPublishDate", "registryUrl"] },
+          "display": {
+            "component": "table",
+            "properties": {
+              "ecosystem": { "label": "Eco", "format": "text" },
+              "name": { "label": "Package", "format": "text" },
+              "latestVersion": { "label": "Version", "format": "text" },
+              "weeklyDownloads": { "label": "Weekly DLs", "format": "number" },
+              "license": { "label": "License", "format": "text" },
+              "registryUrl": { "label": "Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Hacker News Stories Output",
+  "description": "Structured Hacker News stories with points, comment counts, authors, and direct thread URLs.",
+  "type": "object",
+  "properties": {
+    "stories": { "type": "string", "title": "HN Stories Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Run Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
+  "repo-extracted": { "eventTitle": "GitHub repository extracted", "eventDescription": "Charged per structured GitHub repository record returned.", "eventPriceUsd": 0.005 }
+}

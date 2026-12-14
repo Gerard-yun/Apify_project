@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GitHub Repositories Output",
+  "description": "Structured GitHub repository metrics, topics, licenses, and owner links.",
+  "type": "object",
+  "properties": {
+    "repositories": { "type": "string", "title": "GitHub Repos Dataset", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "summary": { "type": "string", "title": "Search Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "github-repo-developer-leads-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Search GitHub repositories by keyword, language, stars, and recency to extract repo stats, homepage URLs, topics, licenses, and owner/organization profiles — built for DevTools sales, VC sourcing, and AI agents (MCP).",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.6" }
+}
