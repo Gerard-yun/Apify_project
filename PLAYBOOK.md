@@ -55,11 +55,11 @@
 | **27** | `actor-27-npm-pypi-package-intel` | `gerard_yun/npm-pypi-package-stats-mcp` | npm & PyPI Official Registry APIs | `$0.005` + `$0.005`/패키지 | **Published** · [Store](https://apify.com/gerard_yun/npm-pypi-package-stats-mcp) |
 | **28** | `actor-28-og-social-preview` | `gerard_yun/og-social-preview-card-extractor-mcp` | Crawlee + Proxy Social Preview | `$0.005` + `$0.004`/URL | **Published** · [Store](https://apify.com/gerard_yun/og-social-preview-card-extractor-mcp) |
 | **29** | `actor-29-hackernews-trends` | `gerard_yun/hackernews-tech-trends-sentiment-mcp` | HN Official Algolia API | `$0.005` + `$0.003`/스토리 | **Published** · [Store](https://apify.com/gerard_yun/hackernews-tech-trends-sentiment-mcp) |
-| **30** | `actor-30-arxiv-ai-papers` | `gerard_yun/arxiv-research-papers-api-mcp` | arXiv Official Atom API | `$0.005` + `$0.004`/논문 | **Private Ready** (2026-12-15 23:45 KST 이후 출시) |
-| **31** | `actor-31-wikipedia-rag-extractor` | `gerard_yun/wikipedia-structured-rag-mcp` | Wikimedia Official REST API | `$0.005` + `$0.003`/문서 | **Private Ready** (2026-12-15 23:45 KST 이후 출시) |
-| **32** | `actor-32-ecb-fx-rates-api` | `gerard_yun/global-fx-exchange-rates-api-mcp` | ECB / Frankfurter Official FX API | `$0.005` + `$0.003`/환율 | **Private Ready** (2026-12-15 23:45 KST 이후 출시) |
-| **33** | `actor-33-whois-rdap-domain-intel` | `gerard_yun/domain-rdap-whois-registrar-mcp` | Official IANA / RDAP Protocol | `$0.01` + `$0.008`/도메인 | **Private Ready** (2026-12-15 23:45 KST 이후 출시) |
-| **34** | `actor-34-huggingface-models-intel` | `gerard_yun/huggingface-models-datasets-mcp` | Hugging Face Official Hub API | `$0.005` + `$0.005`/항목 | **Private Ready** (2026-12-15 23:45 KST 이후 출시) |
+| **30** | `actor-30-arxiv-ai-papers` | `gerard_yun/arxiv-research-papers-api-mcp` | arXiv Official Atom API | `$0.005` + `$0.004`/논문 | **Private Ready** · [Publication](https://console.apify.com/actors/zRoAR7EoIXksojLG6/publication) |
+| **31** | `actor-31-wikipedia-rag-extractor` | `gerard_yun/wikipedia-structured-rag-mcp` | Wikimedia Official REST API | `$0.005` + `$0.003`/문서 | **Private Ready** · [Publication](https://console.apify.com/actors/urHSnxc40wVDppaEe/publication) |
+| **32** | `actor-32-ecb-fx-rates-api` | `gerard_yun/global-fx-exchange-rates-api-mcp` | ECB / Frankfurter Official FX API | `$0.005` + `$0.003`/환율 | **Private Ready** · [Publication](https://console.apify.com/actors/zPFHwTWzzu2Ewlum1/publication) |
+| **33** | `actor-33-whois-rdap-domain-intel` | `gerard_yun/domain-rdap-whois-registrar-mcp` | Official IANA / RDAP Protocol | `$0.01` + `$0.008`/도메인 | **Private Ready** · [Publication](https://console.apify.com/actors/1tI1NyZb4N0G4hH6H/publication) |
+| **34** | `actor-34-huggingface-models-intel` | `gerard_yun/huggingface-models-datasets-mcp` | Hugging Face Official Hub API | `$0.005` + `$0.005`/항목 | **Private Ready** · [Publication](https://console.apify.com/actors/oeSpQ3DGIGExJst5M/publication) |
 
 ---
 
