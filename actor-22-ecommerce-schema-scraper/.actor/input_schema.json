@@ -8,8 +8,8 @@
       "type": "array",
       "description": "One or more product page URLs from any e-commerce store.",
       "editor": "stringList",
-      "default": ["https://www.allbirds.com/products/mens-wool-runners"],
-      "prefill": ["https://www.allbirds.com/products/mens-wool-runners"]
+      "default": ["https://web-scraping.dev/product/1", "https://web-scraping.dev/product/2"],
+      "prefill": ["https://web-scraping.dev/product/1", "https://web-scraping.dev/product/2"]
     },
     "maxConcurrency": {
       "title": "Max Concurrency",

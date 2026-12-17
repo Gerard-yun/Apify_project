@@ -4,8 +4,18 @@
   "version": "1.0.0",
   "description": "1-click technical SEO score (0-100), Schema.org inspector, 25+ tech stack & Shopify app detector, and B2B email/social finder.",
   "permissions": ["activeTab", "scripting"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "SitePulse SEO & Tech Spy"
+    "default_title": "SitePulse SEO & Tech Spy",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   }
 }
