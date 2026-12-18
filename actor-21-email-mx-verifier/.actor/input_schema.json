@@ -1,21 +1,34 @@
 {
-  "title": "Bulk B2B Email Verifier Input",
+  "title": "Bulk B2B Email, Disposable Blocker & MX/SPF/DMARC Verifier Pro (v2.0)",
+  "description": "Verify bulk email lists with live DNS MX/SPF/DMARC policy checks, enterprise mail gateway detection (Google Workspace, M365, Proofpoint, Mimecast), 75+ disposable domain blocker, typo auto-suggestions, and SAFE_TO_SEND deliverability scoring.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "emails": {
       "title": "Email Addresses to Verify",
       "type": "array",
-      "description": "List of email addresses to validate and enrich with DNS MX/SPF/DMARC checks.",
+      "description": "List of email addresses to validate and enrich with DNS MX, SPF strictness, DMARC policy, and deliverability recommendations.",
       "editor": "stringList",
       "default": ["hello@apify.com", "support@stripe.com", "test@mailinator.com"],
       "prefill": ["hello@apify.com", "support@stripe.com", "test@mailinator.com"]
     },
     "checkSpfDmarc": {
-      "title": "Check Domain SPF & DMARC Records",
+      "title": "Check Domain SPF Strictness & DMARC Policy",
       "type": "boolean",
-      "description": "Also query DNS TXT records for SPF and _dmarc records to assess domain security and deliverability.",
+      "description": "Query DNS TXT records for SPF (-all/~all) and _dmarc policy strength (reject/quarantine/none).",
       "default": true
+    },
+    "excludeDisposable": {
+      "title": "Exclude Disposable / Burner Emails from Output",
+      "type": "boolean",
+      "description": "If true, automatically strips detected disposable/temporary email addresses from the output dataset.",
+      "default": false
+    },
+    "onlySafeToSend": {
+      "title": "Only Return SAFE_TO_SEND Emails",
+      "type": "boolean",
+      "description": "If true, returns only high-deliverability emails ready for immediate cold outreach upload.",
+      "default": false
     }
   },
   "required": ["emails"]

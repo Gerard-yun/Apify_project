@@ -1,5 +1,6 @@
 {
-  "title": "Domain DNS, SSL & Security Auditor Input",
+  "title": "Domain SSL, DNS, Email Auth & Security Headers Auditor Pro (v2.0)",
+  "description": "Comprehensive attack-surface & compliance auditor returning A+ to F security grades, TLS expiry alerts, HTTP-to-HTTPS redirect checks, HSTS/CSP/COOP/Permissions-Policy headers, CAA/SPF/DMARC/DKIM DNS checks, and remediation steps.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -10,6 +11,12 @@
       "editor": "stringList",
       "default": ["stripe.com", "apify.com", "github.com"],
       "prefill": ["stripe.com", "apify.com", "github.com"]
+    },
+    "checkDkimSelectors": {
+      "title": "Probe Common DKIM Selectors (google, selector1, selector2, default, k1)",
+      "type": "boolean",
+      "description": "Checks common enterprise DKIM DNS selectors to verify outbound email signing configuration.",
+      "default": true
     }
   },
   "required": ["domains"]
