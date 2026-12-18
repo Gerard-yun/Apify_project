@@ -1,15 +1,29 @@
 {
-  "title": "Universal E-Commerce Product Scraper Input",
+  "title": "Universal E-Commerce Product, Price, Stock & MAP Monitor Pro (v2.0)",
+  "description": "Monitor product prices, discounts, stock availability, ratings, SKUs/GTINs, variants, and platform signals across any e-commerce store via JSON-LD, Microdata, and OpenGraph with optional price-drop alerts.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "productUrls": {
       "title": "Product Page URLs",
       "type": "array",
-      "description": "One or more product page URLs from any e-commerce store.",
+      "description": "One or more product page URLs from any e-commerce store (Shopify, WooCommerce, Magento, BigCommerce, or custom).",
       "editor": "stringList",
       "default": ["https://web-scraping.dev/product/1", "https://web-scraping.dev/product/2"],
       "prefill": ["https://web-scraping.dev/product/1", "https://web-scraping.dev/product/2"]
+    },
+    "targetMaxPrice": {
+      "title": "Target Price-Drop / MAP Alert Threshold (0 = disabled)",
+      "type": "number",
+      "description": "Optional price threshold — sets priceAlertTriggered=true whenever an in-stock product price is at or below this value.",
+      "default": 0,
+      "minimum": 0
+    },
+    "onlyInStock": {
+      "title": "Only Output In-Stock Products",
+      "type": "boolean",
+      "description": "If true, skips products confirmed to be OutOfStock.",
+      "default": false
     },
     "maxConcurrency": {
       "title": "Max Concurrency",

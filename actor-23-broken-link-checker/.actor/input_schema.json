@@ -1,26 +1,43 @@
 {
-  "title": "Website Broken Link Checker Input",
+  "title": "Website Broken Link (404), Redirect Chain & SEO Link Equity Auditor Pro (v2.0)",
+  "description": "Scan single or multi-page websites for broken links (404/5xx), trace exact multi-hop redirect chains (301/302/307/308), detect redirect loops, mixed HTTP content, and nofollow attributes.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "startUrls": {
       "title": "Pages to Scan for Links",
       "type": "array",
-      "description": "Website URLs whose outgoing internal & external links will be checked.",
+      "description": "Website URLs whose outgoing internal & external links will be audited.",
       "editor": "stringList",
       "default": ["https://apify.com"],
       "prefill": ["https://apify.com"]
     },
+    "maxPagesToScan": {
+      "title": "Max Internal Pages to Scan for Links",
+      "type": "integer",
+      "description": "Number of pages on the site to crawl for links (1 = startUrls only; up to 100 for multi-page site audits).",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "linkFilter": {
+      "title": "Link Scope Filter",
+      "type": "string",
+      "description": "Choose whether to check all links, internal links only, or external links only.",
+      "enum": ["all", "internal", "external"],
+      "default": "all",
+      "editor": "select"
+    },
     "brokenOnly": {
-      "title": "Return Only Broken or Redirected Links",
+      "title": "Return Only Broken, Redirected or Mixed-HTTP Links",
       "type": "boolean",
-      "description": "If true, only outputs links with HTTP >= 400, network errors, or redirects. Set false to output all checked links.",
+      "description": "If true, only outputs links with issues (4xx/5xx, redirects, loops, or mixed HTTP). Set false to output all checked links.",
       "default": false
     },
     "maxLinksToCheck": {
       "title": "Max Links to Check",
       "type": "integer",
-      "description": "Maximum number of links to verify per run (1 to 1000).",
+      "description": "Maximum number of unique links to trace and verify per run (1 to 1000).",
       "default": 30,
       "minimum": 1,
       "maximum": 1000
