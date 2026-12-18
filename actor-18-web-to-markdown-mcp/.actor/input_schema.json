@@ -1,12 +1,13 @@
 {
-  "title": "LLM-Ready Web to Markdown Crawler Input",
+  "title": "LLM-Ready Web to Markdown, RAG Chunker & llms.txt Crawler (v2.0)",
+  "description": "Convert any website or docs hub into boilerplate-free ATX Markdown, semantic RAG vector chunks with token overlap, SHA-256 content hashes, and llms.txt / llms-full.txt exports.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "startUrls": {
       "title": "Start URLs",
       "type": "array",
-      "description": "One or more URLs to convert to clean Markdown (e.g., ['https://docs.apify.com/platform/actors']).",
+      "description": "One or more URLs to convert to clean Markdown and RAG chunks (e.g., ['https://docs.apify.com/platform/actors']).",
       "editor": "stringList",
       "default": ["https://docs.apify.com/platform/actors"],
       "prefill": ["https://docs.apify.com/platform/actors"]
@@ -22,6 +23,47 @@
       "type": "string",
       "description": "Optional URL path prefix filter (e.g., '/docs/' or '/blog/').",
       "editor": "textfield"
+    },
+    "excludePathPatterns": {
+      "title": "Exclude URL Path Patterns",
+      "type": "array",
+      "description": "Skip internal URLs containing any of these path substrings (e.g., '/login', '/cart', '/tag/').",
+      "editor": "stringList",
+      "default": ["/login", "/signup", "/cart", "/checkout"]
+    },
+    "contentSelector": {
+      "title": "Custom Main Content CSS Selector (Optional)",
+      "type": "string",
+      "description": "Optional CSS selector to target exact content container (e.g., 'article.docs-content'). Leave blank for smart auto-detection (<main> / <article> / <body>).",
+      "editor": "textfield"
+    },
+    "enableRagChunking": {
+      "title": "Enable Semantic RAG Chunking (chunks[])",
+      "type": "boolean",
+      "description": "Automatically split each page into heading-aware, token-sized chunks ready for Pinecone, Qdrant, Supabase pgvector, or LangChain.",
+      "default": true
+    },
+    "chunkSizeTokens": {
+      "title": "Target Chunk Size (Tokens)",
+      "type": "integer",
+      "description": "Target maximum tokens per RAG chunk (100 to 4000, default 500).",
+      "default": 500,
+      "minimum": 100,
+      "maximum": 4000
+    },
+    "chunkOverlapTokens": {
+      "title": "Chunk Overlap (Tokens)",
+      "type": "integer",
+      "description": "Number of overlapping tokens between consecutive RAG chunks for context continuity (default 50).",
+      "default": 50,
+      "minimum": 0,
+      "maximum": 500
+    },
+    "generateLlmsTxt": {
+      "title": "Generate llms.txt & llms-full.txt in Key-Value Store",
+      "type": "boolean",
+      "description": "Save a consolidated LLMS_TXT index and LLMS_FULL_TXT full-text export in the Actor's Key-Value Store.",
+      "default": true
     },
     "maxPages": {
       "title": "Max Pages to Crawl",

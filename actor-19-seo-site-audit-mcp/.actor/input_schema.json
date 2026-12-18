@@ -1,5 +1,6 @@
 {
-  "title": "Website SEO & Technical Audit Input",
+  "title": "Website Technical SEO, Schema.org & Core Web Vitals Auditor Pro (v2.0)",
+  "description": "Agency-grade multi-page SEO auditor returning A+ to F grades, critical vs warning issues, cross-page duplicate Title/Meta detection, Schema.org JSON-LD, hreflang, render-blocking scripts, and robots.txt/sitemap.xml health.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -14,7 +15,13 @@
     "crawlSubpages": {
       "title": "Crawl Same-Domain Subpages",
       "type": "boolean",
-      "description": "If true, crawls internal pages on the same domain up to maxPages.",
+      "description": "If true, crawls internal pages on the same domain up to maxPages and runs cross-page duplicate Title/Meta checks.",
+      "default": true
+    },
+    "checkRobotsAndSitemap": {
+      "title": "Check Domain robots.txt & sitemap.xml Health",
+      "type": "boolean",
+      "description": "Checks the root domain for valid robots.txt, Sitemap directives, and accessible sitemap.xml in the SUMMARY report.",
       "default": true
     },
     "maxPages": {
@@ -28,7 +35,7 @@
     "maxConcurrency": {
       "title": "Max Concurrency",
       "type": "integer",
-      "description": "Parallel crawlers (1 to 25).",
+      "description": "Number of parallel crawlers (1 to 25).",
       "default": 10,
       "minimum": 1,
       "maximum": 25
