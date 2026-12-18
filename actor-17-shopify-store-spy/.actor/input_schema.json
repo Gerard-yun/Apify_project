@@ -1,5 +1,6 @@
 {
-  "title": "Shopify Store Spy Input",
+  "title": "Shopify Store Spy Pro — Bestsellers, Prices, Themes, Collections & 50+ Apps (v2.0)",
+  "description": "Spy on any Shopify store: extract bestseller rankings, variant prices, discounts, stock ratios, new arrivals, Shopify theme, currency, collections, social links, and 50+ installed Shopify apps.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -14,7 +15,7 @@
     "sortByBestsellers": {
       "title": "Sort by Best-Selling Products First",
       "type": "boolean",
-      "description": "If true, fetches from /collections/all/products.json?sort_by=best-selling to capture real bestseller rankings (falls back to /products.json if disabled by store).",
+      "description": "Fetches from /collections/all/products.json?sort_by=best-selling to capture true bestseller rankings (automatically falls back to /products.json if disabled by store).",
       "default": true
     },
     "collectionHandle": {
@@ -26,21 +27,66 @@
     "maxProductsPerStore": {
       "title": "Max Products Per Store",
       "type": "integer",
-      "description": "Maximum products to extract per store (1 to 2000).",
+      "description": "Maximum number of matching products to extract per store (1 to 2000).",
       "default": 50,
       "minimum": 1,
       "maximum": 2000
     },
     "detectStoreApps": {
-      "title": "Detect Installed Shopify Apps & Marketing Stack",
+      "title": "Detect Store Theme, Currency, Socials & 50+ Shopify Apps",
       "type": "boolean",
-      "description": "Scan store homepage for installed Shopify apps (Klaviyo, Yotpo, Judge.me, Loox, Recharge, Gorgias, Attentive, etc.).",
+      "description": "Scan store homepage for Shopify theme, currency, social links, contact emails, and 50+ marketing/review/subscription/analytics apps (Klaviyo, Yotpo, Judge.me, Recharge, Triple Whale, Gorgias, etc.).",
       "default": true
+    },
+    "fetchStoreCollections": {
+      "title": "Discover Store Collections (/collections.json)",
+      "type": "boolean",
+      "description": "Also fetch up to 50 public collections and product counts per store in the SUMMARY output.",
+      "default": true
+    },
+    "onlyInStock": {
+      "title": "Only In-Stock Products",
+      "type": "boolean",
+      "description": "If true, filters out completely sold-out products and returns only items with at least one available variant.",
+      "default": false
+    },
+    "onlyDiscounted": {
+      "title": "Only Discounted / On-Sale Products",
+      "type": "boolean",
+      "description": "If true, returns only products currently on sale (compare_at_price > price).",
+      "default": false
+    },
+    "minPrice": {
+      "title": "Minimum Price Filter (0 = disabled)",
+      "type": "number",
+      "description": "Optional minimum product price filter in the store's currency (0 disables filter).",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxPrice": {
+      "title": "Maximum Price Filter (0 = disabled)",
+      "type": "number",
+      "description": "Optional maximum product price filter in the store's currency (0 disables filter).",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxDaysSincePublished": {
+      "title": "Max Days Since Published — New Arrivals Filter (0 = all)",
+      "type": "integer",
+      "description": "Spot newly launched winning products by filtering to items published within the last N days (e.g., 14 or 30; 0 disables filter).",
+      "default": 0,
+      "minimum": 0
+    },
+    "searchKeyword": {
+      "title": "Keyword Filter (Optional)",
+      "type": "string",
+      "description": "Optional case-insensitive keyword filter matching product title, vendor, product type, or tags.",
+      "editor": "textfield"
     },
     "proxyConfiguration": {
       "title": "Proxy Configuration",
       "type": "object",
-      "description": "Apify Proxy settings for reliable high-volume Shopify store scraping.",
+      "description": "Apify Proxy settings for reliable high-volume Shopify store scraping (Residential recommended).",
       "editor": "proxy",
       "default": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] }
     }

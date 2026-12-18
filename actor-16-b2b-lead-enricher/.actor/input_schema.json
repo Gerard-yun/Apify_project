@@ -1,5 +1,6 @@
 {
-  "title": "B2B Website Lead & Tech Stack Enricher Input",
+  "title": "B2B Website Lead, Tech Stack & Email Deliverability Enricher (v2.0)",
+  "description": "Enrich any list of B2B company domains with categorized emails, live MX/SPF/DMARC email provider detection, 55+ tech stack signals, ATS hiring boards, JSON-LD company metadata, and 0-100 lead scores.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -12,10 +13,24 @@
       "prefill": ["stripe.com", "linear.app", "apify.com"]
     },
     "crawlContactPages": {
-      "title": "Deep Crawl Contact, About, Pricing & Careers Pages",
+      "title": "Deep Crawl Contact, About, Pricing, Security & Careers Pages",
       "type": "boolean",
-      "description": "If true, automatically follows internal /contact, /about, /pricing, and /careers links (up to 4 extra pages per domain) to uncover hidden emails and hiring signals.",
+      "description": "Automatically follows internal /contact, /about, /pricing, /security, and /careers links (up to 5 extra pages per domain) to uncover hidden emails, compliance badges, and hiring signals.",
       "default": true
+    },
+    "verifyDnsEmailIntel": {
+      "title": "Verify Live DNS MX, Email Provider, SPF & DMARC",
+      "type": "boolean",
+      "description": "Performs live DNS lookups to identify email providers (Google Workspace, Microsoft 365, Proofpoint, etc.) and verify SPF/DMARC deliverability readiness.",
+      "default": true
+    },
+    "minLeadScore": {
+      "title": "Minimum Lead Quality Score (0-100)",
+      "type": "integer",
+      "description": "Filter output to only return companies scoring at or above this 0-100 B2B lead quality threshold (0 returns all domains).",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
     },
     "maxConcurrency": {
       "title": "Max Concurrency",

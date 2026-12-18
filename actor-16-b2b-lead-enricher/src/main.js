@@ -1,6 +1,12 @@
 import { Actor, log } from 'apify';
 import { CheerioCrawler } from 'crawlee';
-import { extractSignalsFromHtml, normalizeDomainInput } from './enricher.js';
+import {
+  classifyEmails,
+  computeLeadScore,
+  extractSignalsFromHtml,
+  normalizeDomainInput,
+  resolveDomainDnsIntel,
+} from './enricher.js';
 
 await Actor.init();
 
@@ -9,6 +15,8 @@ try {
   const {
     domains = ['stripe.com', 'linear.app', 'apify.com'],
     crawlContactPages = true,
+    verifyDnsEmailIntel = true,
+    minLeadScore = 0,
     maxConcurrency = 10,
     proxyConfiguration: proxyInput = { useApifyProxy: true },
   } = input;
@@ -35,7 +43,11 @@ try {
       domain: item.domain,
       url: item.startUrl,
       companyTitle: null,
+      legalName: null,
       metaDescription: null,
+      logoUrl: null,
+      hqAddress: null,
+      foundingDate: null,
       emails: new Set(),
       phones: new Set(),
       linkedinUrl: null,
@@ -43,15 +55,41 @@ try {
       githubUrl: null,
       youtubeUrl: null,
       instagramUrl: null,
+      crunchbaseUrl: null,
       techStack: new Set(),
+      techByCategory: {},
+      enterpriseSignals: new Set(),
       hasPricingPage: false,
       pricingUrl: null,
+      isHiring: false,
       atsProvider: null,
       careersUrl: null,
+      hasValidMx: false,
+      emailProvider: null,
+      mxRecords: [],
+      hasSpf: false,
+      hasDmarc: false,
       pagesCrawled: 0,
       status: 'FAILED',
       error: null,
     });
+  }
+
+  // Run live DNS MX/SPF/DMARC intelligence in parallel batches
+  if (verifyDnsEmailIntel && normalized.length > 0) {
+    await Promise.all(
+      normalized.map(async (item) => {
+        const rec = store.get(item.domain);
+        const dnsIntel = await resolveDomainDnsIntel(item.domain);
+        if (rec) {
+          rec.hasValidMx = dnsIntel.hasValidMx;
+          rec.emailProvider = dnsIntel.emailProvider;
+          rec.mxRecords = dnsIntel.mxRecords;
+          rec.hasSpf = dnsIntel.hasSpf;
+          rec.hasDmarc = dnsIntel.hasDmarc;
+        }
+      })
+    );
   }
 
   let proxyConfiguration;
@@ -82,22 +120,42 @@ try {
         rec.url = request.loadedUrl || request.url;
       }
 
+      if (sig.jsonLd) {
+        rec.legalName = rec.legalName || sig.jsonLd.legalName || null;
+        rec.logoUrl = rec.logoUrl || sig.jsonLd.logoUrl || null;
+        rec.hqAddress = rec.hqAddress || sig.jsonLd.hqAddress || null;
+        rec.foundingDate = rec.foundingDate || sig.jsonLd.foundingDate || null;
+      }
+
       for (const e of sig.emails) rec.emails.add(e);
       for (const p of sig.phones) rec.phones.add(p);
       for (const t of sig.techStack) rec.techStack.add(t);
+      for (const s of sig.enterpriseSignals) rec.enterpriseSignals.add(s);
+
+      for (const [cat, items] of Object.entries(sig.techByCategory)) {
+        if (!rec.techByCategory[cat]) rec.techByCategory[cat] = new Set();
+        for (const item of items) rec.techByCategory[cat].add(item);
+      }
 
       rec.linkedinUrl = rec.linkedinUrl || sig.socials.linkedinUrl || null;
       rec.twitterUrl = rec.twitterUrl || sig.socials.twitterUrl || null;
       rec.githubUrl = rec.githubUrl || sig.socials.githubUrl || null;
       rec.youtubeUrl = rec.youtubeUrl || sig.socials.youtubeUrl || null;
       rec.instagramUrl = rec.instagramUrl || sig.socials.instagramUrl || null;
+      rec.crunchbaseUrl = rec.crunchbaseUrl || sig.socials.crunchbaseUrl || null;
 
       if (sig.pricingUrl) {
         rec.hasPricingPage = true;
         rec.pricingUrl = rec.pricingUrl || sig.pricingUrl;
       }
-      if (sig.atsProvider) rec.atsProvider = sig.atsProvider;
-      if (sig.careersUrl) rec.careersUrl = rec.careersUrl || sig.careersUrl;
+      if (sig.atsProvider) {
+        rec.atsProvider = sig.atsProvider;
+        rec.isHiring = true;
+      }
+      if (sig.careersUrl) {
+        rec.careersUrl = rec.careersUrl || sig.careersUrl;
+        rec.isHiring = true;
+      }
 
       if (isRoot && crawlContactPages && sig.subpages.length > 0) {
         await c.addRequests(
@@ -124,30 +182,63 @@ try {
     }))
   );
 
-  const output = Array.from(store.values()).map((r) => ({
-    domain: r.domain,
-    url: r.url,
-    companyTitle: r.companyTitle,
-    metaDescription: r.metaDescription,
-    emails: Array.from(r.emails).slice(0, 15),
-    phones: Array.from(r.phones).slice(0, 5),
-    linkedinUrl: r.linkedinUrl,
-    twitterUrl: r.twitterUrl,
-    githubUrl: r.githubUrl,
-    youtubeUrl: r.youtubeUrl,
-    instagramUrl: r.instagramUrl,
-    techStack: Array.from(r.techStack).sort(),
-    hasPricingPage: r.hasPricingPage,
-    pricingUrl: r.pricingUrl,
-    atsProvider: r.atsProvider,
-    careersUrl: r.careersUrl,
-    pagesCrawled: r.pagesCrawled,
-    status: r.status,
-    error: r.error,
-  }));
+  const minScore = Math.max(0, Math.min(Number(minLeadScore) || 0, 100));
 
+  const allOutput = Array.from(store.values()).map((r) => {
+    const emailList = Array.from(r.emails).slice(0, 20);
+    const { salesEmails, supportEmails, personalEmails } = classifyEmails(emailList);
+    const techCategories = {};
+    for (const [cat, set] of Object.entries(r.techByCategory)) {
+      techCategories[cat] = Array.from(set).sort();
+    }
+
+    const row = {
+      domain: r.domain,
+      url: r.url,
+      companyTitle: r.companyTitle,
+      legalName: r.legalName,
+      metaDescription: r.metaDescription,
+      logoUrl: r.logoUrl,
+      hqAddress: r.hqAddress,
+      foundingDate: r.foundingDate,
+      leadScore: 0,
+      emails: emailList,
+      salesEmails,
+      personalEmails,
+      supportEmails,
+      phones: Array.from(r.phones).slice(0, 5),
+      hasValidMx: r.hasValidMx,
+      emailProvider: r.emailProvider,
+      hasSpf: r.hasSpf,
+      hasDmarc: r.hasDmarc,
+      mxRecords: r.mxRecords,
+      linkedinUrl: r.linkedinUrl,
+      twitterUrl: r.twitterUrl,
+      githubUrl: r.githubUrl,
+      crunchbaseUrl: r.crunchbaseUrl,
+      youtubeUrl: r.youtubeUrl,
+      instagramUrl: r.instagramUrl,
+      techStackCount: r.techStack.size,
+      techStack: Array.from(r.techStack).sort(),
+      techByCategory: techCategories,
+      enterpriseSignals: Array.from(r.enterpriseSignals).sort(),
+      hasPricingPage: r.hasPricingPage,
+      pricingUrl: r.pricingUrl,
+      isHiring: r.isHiring,
+      atsProvider: r.atsProvider,
+      careersUrl: r.careersUrl,
+      pagesCrawled: r.pagesCrawled,
+      status: r.status,
+      error: r.error,
+      enrichedAt: new Date().toISOString(),
+    };
+    row.leadScore = computeLeadScore(row);
+    return row;
+  });
+
+  const output = allOutput.filter((o) => o.leadScore >= minScore);
   const okCount = output.filter((o) => o.status === 'OK').length;
-  log.info(`Enriched ${okCount}/${output.length} B2B domains.`);
+  log.info(`Enriched ${okCount}/${allOutput.length} B2B domains (returning ${output.length} with leadScore >= ${minScore}).`);
 
   if (output.length > 0) {
     await Actor.pushData(output);
@@ -159,8 +250,10 @@ try {
   }
 
   await Actor.setValue('SUMMARY', {
-    domainsSubmitted: output.length,
+    domainsSubmitted: allOutput.length,
     domainsEnriched: okCount,
+    domainsReturned: output.length,
+    avgLeadScore: output.length > 0 ? Math.round(output.reduce((s, o) => s + o.leadScore, 0) / output.length) : 0,
     totalEmailsFound: output.reduce((s, o) => s + o.emails.length, 0),
     capturedAt: new Date().toISOString(),
   });
