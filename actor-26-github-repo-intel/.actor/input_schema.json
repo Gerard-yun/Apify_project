@@ -1,5 +1,6 @@
 {
-  "title": "GitHub Repository Intelligence Input",
+  "title": "GitHub Repository, Star Velocity & Developer Leads Intelligence Pro (v2.0)",
+  "description": "Discover high-momentum open-source startups, DevTool leads, and trending repositories with star velocity (stars/day), activity status, commercial homepage detection, and 0-100 momentum scores.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -24,6 +25,18 @@
       "default": 50,
       "minimum": 0
     },
+    "createdAfter": {
+      "title": "Created After Date (YYYY-MM-DD, Optional)",
+      "type": "string",
+      "description": "Spot breakout new startups/repos created on or after this ISO date (e.g., '2025-01-01').",
+      "editor": "textfield"
+    },
+    "excludeArchived": {
+      "title": "Exclude Archived Repositories",
+      "type": "boolean",
+      "description": "If true, filters out archived/unmaintained repositories from search results.",
+      "default": true
+    },
     "sortBy": {
       "title": "Sort Order",
       "type": "string",
@@ -35,10 +48,17 @@
     "maxResults": {
       "title": "Max Repositories",
       "type": "integer",
-      "description": "Maximum number of repositories to return (1 to 200).",
+      "description": "Maximum number of repositories to return (1 to 300).",
       "default": 30,
       "minimum": 1,
-      "maximum": 200
+      "maximum": 300
+    },
+    "githubToken": {
+      "title": "GitHub Personal Access Token (Optional)",
+      "type": "string",
+      "description": "Optional GitHub token to increase API rate limits for large batch queries (leave blank for standard unauthenticated search).",
+      "editor": "textfield",
+      "isSecret": true
     }
   },
   "required": ["query"]

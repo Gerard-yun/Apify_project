@@ -1,12 +1,13 @@
 {
-  "title": "npm & PyPI Package Stats Input",
+  "title": "npm & PyPI Package Downloads, OSV Security & Health Auditor Pro (v2.0)",
+  "description": "Audit npm and PyPI packages in parallel with weekly/monthly download metrics (including PyPIStats), live Google OSV.dev vulnerability scanning, A+ to F health grades, TypeScript/ESM checks, and dependency lists.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "npmPackages": {
       "title": "npm Package Names",
       "type": "array",
-      "description": "List of npm package names (e.g., ['apify', 'crawlee', 'openai', 'langchain']).",
+      "description": "List of npm package names to audit (e.g., ['apify', 'crawlee', 'openai', 'langchain']).",
       "editor": "stringList",
       "default": ["apify", "crawlee", "openai"],
       "prefill": ["apify", "crawlee", "openai"]
@@ -14,10 +15,16 @@
     "pypiPackages": {
       "title": "PyPI Package Names",
       "type": "array",
-      "description": "List of Python PyPI package names (e.g., ['fastapi', 'pydantic', 'openai']).",
+      "description": "List of Python PyPI package names to audit with live PyPIStats download counts and OSV security checks (e.g., ['fastapi', 'pydantic']).",
       "editor": "stringList",
       "default": ["fastapi", "pydantic"],
       "prefill": ["fastapi", "pydantic"]
+    },
+    "checkSecurityVulns": {
+      "title": "Scan Latest Version Against Google OSV.dev Vulnerabilities",
+      "type": "boolean",
+      "description": "Queries Google OSV.dev in real time to flag known CVEs/GHSA advisories on each package's latest version.",
+      "default": true
     }
   }
 }
