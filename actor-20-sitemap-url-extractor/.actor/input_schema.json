@@ -1,12 +1,13 @@
 {
-  "title": "Sitemap & Website URL Extractor Input",
+  "title": "Sitemap, Gzip (.xml.gz), Robots.txt & URL Taxonomy Extractor Pro (v2.0)",
+  "description": "Recursively extract and classify website URLs from robots.txt, sitemap indexes, and gzipped .xml.gz sitemaps with content-type taxonomy, freshness tracking, include/exclude filters, and section analytics.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "domains": {
       "title": "Domains or Sitemap URLs",
       "type": "array",
-      "description": "Domains (e.g., ['apify.com', 'stripe.com']) or direct sitemap.xml URLs.",
+      "description": "Domains (e.g., ['apify.com', 'stripe.com']) or direct sitemap.xml / sitemap.xml.gz URLs.",
       "editor": "stringList",
       "default": ["apify.com"],
       "prefill": ["apify.com"]
@@ -17,11 +18,24 @@
       "description": "Only return URLs containing this substring (e.g., '/blog/' or '/docs/').",
       "editor": "textfield"
     },
+    "excludePathPatterns": {
+      "title": "Exclude URL Substrings (Optional)",
+      "type": "array",
+      "description": "Skip URLs containing any of these substrings (e.g., ['/tag/', '/author/', '/page/']).",
+      "editor": "stringList",
+      "default": []
+    },
     "modifiedSince": {
       "title": "Modified Since (YYYY-MM-DD, Optional)",
       "type": "string",
-      "description": "Only return URLs whose lastmod date is on or after this date.",
+      "description": "Only return URLs whose lastmod date is on or after this ISO date.",
       "editor": "textfield"
+    },
+    "sortByLastmod": {
+      "title": "Sort by Most Recently Modified First",
+      "type": "boolean",
+      "description": "Sorts extracted URLs with the newest lastmod dates first so you immediately see fresh content.",
+      "default": true
     },
     "maxUrls": {
       "title": "Max URLs to Extract",

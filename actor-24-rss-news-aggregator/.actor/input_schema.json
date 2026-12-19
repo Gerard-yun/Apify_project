@@ -1,20 +1,28 @@
 {
-  "title": "Multi-Source RSS & Atom Aggregator Input",
+  "title": "Multi-Source RSS, Atom & AI News Digest Aggregator Pro (v2.0)",
+  "description": "Aggregate, auto-discover, deduplicate, and filter RSS/Atom news feeds in parallel with include/exclude keyword matching, thumbnails, SHA-256 content hashes, and ready-to-send Markdown digests.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "feedUrls": {
-      "title": "RSS / Atom Feed URLs",
+      "title": "RSS / Atom Feed URLs or Website Homepages",
       "type": "array",
-      "description": "List of RSS 2.0 or Atom feed URLs to aggregate (news, blogs, Substack, YouTube feeds).",
+      "description": "List of RSS/Atom feed URLs (or normal blog/news URLs — auto-discovers RSS/Atom links automatically).",
       "editor": "stringList",
       "default": ["https://hnrss.org/frontpage", "https://techcrunch.com/feed/"],
       "prefill": ["https://hnrss.org/frontpage", "https://techcrunch.com/feed/"]
     },
     "keywords": {
-      "title": "Keyword Filter (Optional)",
+      "title": "Include Keywords (Optional)",
       "type": "array",
-      "description": "Optional keywords — only return articles whose title or summary matches at least one keyword (case-insensitive).",
+      "description": "Only return articles matching at least one of these keywords in title, summary, or categories (case-insensitive).",
+      "editor": "stringList",
+      "default": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude / Negative Keywords (Optional)",
+      "type": "array",
+      "description": "Filter out articles containing any of these words (e.g., ['sponsored', 'podcast', 'giveaway']).",
       "editor": "stringList",
       "default": []
     },
@@ -24,6 +32,12 @@
       "description": "Only include articles published within the last N hours (0 = no time limit).",
       "default": 0,
       "minimum": 0
+    },
+    "generateMarkdownDigest": {
+      "title": "Generate DIGEST_MARKDOWN in Key-Value Store",
+      "type": "boolean",
+      "description": "Saves a clean formatted Markdown news briefing ready for Slack, Discord, newsletters, or AI prompts.",
+      "default": true
     },
     "maxArticles": {
       "title": "Max Articles",
