@@ -1,15 +1,22 @@
 {
-  "title": "Bulk OpenGraph & Social Preview Input",
+  "title": "Bulk OpenGraph, Twitter Card & Social Preview Auditor Pro (v2.0)",
+  "description": "Extract and audit OpenGraph, Twitter/X Cards, LinkedIn/Slack link previews, favicons, RSS feeds, and live og:image HTTP reachability with 0-100 socialReadinessScore and A+ to F grades.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "urls": {
-      "title": "URLs to Extract",
+      "title": "URLs to Extract & Audit",
       "type": "array",
-      "description": "List of webpage URLs to extract OpenGraph, Twitter Card, and favicon metadata from.",
+      "description": "List of webpage URLs to extract OpenGraph, Twitter Card, favicon, and social readiness audit data from.",
       "editor": "stringList",
       "default": ["https://stripe.com", "https://github.com", "https://apify.com"],
       "prefill": ["https://stripe.com", "https://github.com", "https://apify.com"]
+    },
+    "verifyOgImage": {
+      "title": "Verify og:image Live HTTP Status & File Size",
+      "type": "boolean",
+      "description": "Sends a fast HEAD request to each og:image URL to detect broken 404 preview images and measure file size.",
+      "default": true
     },
     "proxyConfiguration": {
       "title": "Proxy Configuration",

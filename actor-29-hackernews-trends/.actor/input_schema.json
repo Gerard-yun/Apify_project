@@ -1,5 +1,6 @@
 {
-  "title": "Hacker News Tech Trends & Show HN Input",
+  "title": "Hacker News Tech Trends, Viral Velocity & Show HN Intelligence Pro (v2.0)",
+  "description": "Track Hacker News trends, Show HN startups, and breaking tech discussions with pointsPerHour viral velocity, 0-100 viralScore, comment-to-point controversy ratios, and automated DIGEST_MARKDOWN briefings.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -19,11 +20,26 @@
       "enum": ["story", "show_hn", "ask_hn", "front_page"],
       "default": "story"
     },
+    "sortBy": {
+      "title": "Sort Mode",
+      "type": "string",
+      "description": "Sort by relevance/points or newest breaking posts (search_by_date).",
+      "editor": "select",
+      "enum": ["relevance", "date"],
+      "default": "relevance"
+    },
     "minPoints": {
       "title": "Minimum Points (Upvotes)",
       "type": "integer",
       "description": "Only return stories with at least this many HN upvotes.",
       "default": 50,
+      "minimum": 0
+    },
+    "minComments": {
+      "title": "Minimum Comments (Optional)",
+      "type": "integer",
+      "description": "Only return stories with at least this many discussion comments (0 = no minimum).",
+      "default": 0,
       "minimum": 0
     },
     "daysBack": {
@@ -32,6 +48,12 @@
       "description": "Search stories posted within the last N days (e.g., 30 for last month, 0 for all time).",
       "default": 30,
       "minimum": 0
+    },
+    "generateMarkdownDigest": {
+      "title": "Generate DIGEST_MARKDOWN Briefing in Key-Value Store",
+      "type": "boolean",
+      "description": "Saves a clean formatted Markdown Hacker News briefing ready for Slack, newsletters, or AI research prompts.",
+      "default": true
     },
     "maxResults": {
       "title": "Max Stories",
