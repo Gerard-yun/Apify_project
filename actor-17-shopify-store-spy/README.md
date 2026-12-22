@@ -34,7 +34,7 @@ All field names below match the Actor's **Input** tab directly:
 
 ```json
 {
-  "storeUrls": ["allbirds.com"],
+  "storeUrls": ["colourpop.com"],
   "sortByBestsellers": true,
   "collectionHandle": "",
   "maxProductsPerStore": 50,

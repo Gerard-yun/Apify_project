@@ -9,8 +9,8 @@
       "type": "array",
       "description": "One or more Shopify store domains/URLs to spy on (e.g., ['allbirds.com', 'gymshark.com', 'colourpop.com']).",
       "editor": "stringList",
-      "default": ["allbirds.com"],
-      "prefill": ["allbirds.com"]
+      "default": ["colourpop.com"],
+      "prefill": ["colourpop.com"]
     },
     "sortByBestsellers": {
       "title": "Sort by Best-Selling Products First",

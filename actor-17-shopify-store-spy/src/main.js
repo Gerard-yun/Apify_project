@@ -33,7 +33,7 @@ await Actor.init();
 try {
   const input = (await Actor.getInput()) ?? {};
   const {
-    storeUrls = ['allbirds.com'],
+    storeUrls = ['colourpop.com'],
     sortByBestsellers = true,
     collectionHandle = '',
     maxProductsPerStore = 50,
