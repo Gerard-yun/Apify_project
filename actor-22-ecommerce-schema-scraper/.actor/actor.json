@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "ecommerce-price-stock-monitor-mcp",
   "title": "Universal E-Commerce Product, Price & Stock Scraper (MCP)",
-  "description": "Universal product & price monitor for any online store (WooCommerce, Shopify, Magento, BigCommerce, custom). Extracts price, currency, stock status, SKU, brand, ratings, review count, and images via JSON-LD Schema.org + OpenGraph with Apify Proxy.",
-  "version": "1.0",
+  "description": "Monitor product prices, discounts, stock availability, ratings, SKUs/GTINs, variants, and platform signals across any e-commerce store via JSON-LD, Microdata, and OpenGraph with optional target price-drop alerts.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-crawlee-cheerio" },
   "input": "./input_schema.json",
@@ -13,19 +13,49 @@
     "dataset": {
       "actorSpecification": 1,
       "title": "Universal E-Commerce Products Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "description": "Product page URL" },
+          "domain": { "type": ["string", "null"], "description": "Store domain" },
+          "platformDetected": { "type": "string", "description": "Detected store platform (Shopify, WooCommerce, Magento, BigCommerce, Custom)" },
+          "name": { "type": ["string", "null"], "description": "Product name" },
+          "brand": { "type": ["string", "null"], "description": "Product brand" },
+          "sku": { "type": ["string", "null"], "description": "Product SKU" },
+          "gtin": { "type": ["string", "null"], "description": "GTIN/UPC/EAN/MPN barcode" },
+          "price": { "type": ["number", "null"], "description": "Current active product price" },
+          "compareAtPrice": { "type": ["number", "null"], "description": "Original pre-discount price if on sale" },
+          "discountPct": { "type": "integer", "description": "Calculated discount percentage (0-100)" },
+          "isOnSale": { "type": "boolean", "description": "True if discounted" },
+          "currency": { "type": ["string", "null"], "description": "ISO currency code (e.g. USD, EUR)" },
+          "inStock": { "type": ["boolean", "null"], "description": "Normalized stock availability boolean" },
+          "stockStatus": { "type": "string", "description": "IN_STOCK, OUT_OF_STOCK, PREORDER, or UNKNOWN" },
+          "offersCount": { "type": "integer", "description": "Count of structured Offer objects" },
+          "ratingValue": { "type": ["number", "null"], "description": "Average review rating" },
+          "reviewCount": { "type": ["number", "null"], "description": "Total review count" },
+          "primaryImage": { "type": ["string", "null"], "description": "Primary product image URL" },
+          "hasSchemaProduct": { "type": "boolean", "description": "True if Schema.org Product JSON-LD was found" },
+          "priceAlertTriggered": { "type": "boolean", "description": "True if price <= targetMaxPrice and in stock" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["url", "name", "brand", "price", "currency", "availability", "sku", "ratingValue", "reviewCount"] },
+          "transformation": { "fields": ["primaryImage", "name", "domain", "platformDetected", "price", "currency", "discountPct", "stockStatus", "priceAlertTriggered", "url"] },
           "display": {
             "component": "table",
             "properties": {
-              "url": { "label": "URL", "format": "link" },
+              "primaryImage": { "label": "Image", "format": "image" },
               "name": { "label": "Product", "format": "text" },
+              "domain": { "label": "Store", "format": "text" },
+              "platformDetected": { "label": "Platform", "format": "text" },
               "price": { "label": "Price", "format": "number" },
               "currency": { "label": "Currency", "format": "text" },
-              "availability": { "label": "Stock", "format": "text" },
-              "ratingValue": { "label": "Rating", "format": "number" }
+              "discountPct": { "label": "Discount %", "format": "number" },
+              "stockStatus": { "label": "Stock", "format": "text" },
+              "priceAlertTriggered": { "label": "Alert", "format": "boolean" },
+              "url": { "label": "URL", "format": "link" }
             }
           }
         }

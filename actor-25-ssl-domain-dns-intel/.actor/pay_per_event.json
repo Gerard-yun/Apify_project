@@ -1,4 +1,12 @@
 {
-  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.01 },
-  "domain-audited": { "eventTitle": "Domain security audited", "eventDescription": "Charged per domain audited for SSL, DNS, and HTTP security headers.", "eventPriceUsd": 0.01 }
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Charged once per run when the Actor starts.",
+    "eventPriceUsd": 0.001
+  },
+  "domain-audited": {
+    "eventTitle": "Domain security audited",
+    "eventDescription": "Charged per domain audited for SSL/TLS, DNS, email authentication, and HTTP security headers.",
+    "eventPriceUsd": 0.0015
+  }
 }

@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "rss-atom-news-feed-aggregator-mcp",
   "title": "Multi-Source RSS, Atom & News Feed Aggregator API (MCP)",
-  "description": "Fetch, merge, deduplicate, and keyword-filter articles across dozens of RSS & Atom feeds (tech news, Substack, blogs, YouTube channel feeds, Reddit RSS) sorted newest-first. Built for AI news agents (MCP), n8n workflows, and content teams.",
-  "version": "1.0",
+  "description": "Aggregate, auto-discover, deduplicate, and keyword-filter RSS & Atom feeds in parallel with include/exclude keywords, thumbnails, SHA-256 content hashes, and DIGEST_MARKDOWN briefings.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-start" },
   "input": "./input_schema.json",
@@ -13,16 +13,40 @@
     "dataset": {
       "actorSpecification": 1,
       "title": "Aggregated RSS News Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "feedTitle": { "type": ["string", "null"], "description": "Source feed title" },
+          "feedUrl": { "type": "string", "description": "Resolved RSS or Atom feed URL" },
+          "sourceDomain": { "type": ["string", "null"], "description": "Article hostname" },
+          "title": { "type": ["string", "null"], "description": "Article headline" },
+          "link": { "type": ["string", "null"], "description": "Direct article URL" },
+          "author": { "type": ["string", "null"], "description": "Author name if present" },
+          "publishedAt": { "type": ["string", "null"], "description": "ISO publish timestamp" },
+          "hoursAgo": { "type": ["number", "null"], "description": "Hours elapsed since publish" },
+          "summary": { "type": ["string", "null"], "description": "Cleaned plain-text article summary" },
+          "wordCount": { "type": "integer", "description": "Summary word count" },
+          "readingTimeMinutes": { "type": "integer", "description": "Estimated reading time in minutes" },
+          "thumbnailUrl": { "type": ["string", "null"], "description": "Extracted thumbnail image URL" },
+          "categories": { "type": "array", "description": "Feed category/tag strings" },
+          "matchedKeywords": { "type": "array", "description": "Include keywords matched in this article" },
+          "contentHash": { "type": "string", "description": "16-char SHA-256 hash for downstream deduplication" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["feedTitle", "title", "publishedAt", "author", "categories", "link"] },
+          "transformation": { "fields": ["feedTitle", "title", "sourceDomain", "hoursAgo", "publishedAt", "matchedKeywords", "link"] },
           "display": {
             "component": "table",
             "properties": {
               "feedTitle": { "label": "Source", "format": "text" },
-              "title": { "label": "Title", "format": "text" },
+              "title": { "label": "Headline", "format": "text" },
+              "sourceDomain": { "label": "Domain", "format": "text" },
+              "hoursAgo": { "label": "Hours Ago", "format": "number" },
               "publishedAt": { "label": "Published", "format": "text" },
+              "matchedKeywords": { "label": "Keywords", "format": "array" },
               "link": { "label": "Link", "format": "link" }
             }
           }

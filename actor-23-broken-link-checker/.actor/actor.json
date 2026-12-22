@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "website-broken-link-redirect-checker-mcp",
   "title": "Website Broken Link (404) & Redirect Chain Checker (MCP)",
-  "description": "Find broken 404/500 links, 301/302 redirects, and timeout URLs on any website. Extracts every link from start pages and checks HTTP status codes, final URLs, and latency in parallel via Apify Proxy. Built for SEO agencies & AI agents (MCP).",
-  "version": "1.0",
+  "description": "Scan single or multi-page websites for broken 404/5xx links, trace exact hop-by-hop redirect chains (301/302/307/308), detect redirect loops, mixed HTTP content, and nofollow attributes.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-crawlee-cheerio" },
   "input": "./input_schema.json",
@@ -12,19 +12,42 @@
   "storages": {
     "dataset": {
       "actorSpecification": 1,
-      "title": "Link Health & Broken Links Dataset",
+      "title": "Link Health & Redirect Chain Audit Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "sourcePage": { "type": "string", "description": "Page where the link was discovered" },
+          "targetUrl": { "type": "string", "description": "Initial link href target" },
+          "anchorText": { "type": ["string", "null"], "description": "Visible anchor text" },
+          "linkType": { "type": "string", "description": "internal or external" },
+          "severity": { "type": "string", "description": "CRITICAL_BROKEN, WARNING_REDIRECT_CHAIN, WARNING_TEMP_302, WARNING_MIXED_HTTP, INFO_REDIRECT_301, or OK" },
+          "statusCode": { "type": "integer", "description": "Final HTTP status code (0 on network error)" },
+          "isBroken": { "type": "boolean", "description": "True if HTTP >= 400, network error, or redirect loop" },
+          "isRedirected": { "type": "boolean", "description": "True if 1 or more redirect hops occurred" },
+          "redirectHops": { "type": "integer", "description": "Number of redirect hops traced (up to 6)" },
+          "hasRedirectLoop": { "type": "boolean", "description": "True if a circular redirect loop was detected" },
+          "finalUrl": { "type": ["string", "null"], "description": "Final destination URL after redirects" },
+          "redirectChain": { "type": "array", "description": "Array of hop objects with statusCode, from, and to URLs" },
+          "isNofollow": { "type": "boolean", "description": "True if rel attribute contains nofollow" },
+          "hasMixedContentHttp": { "type": "boolean", "description": "True if an HTTPS page links to an HTTP URL" },
+          "responseTimeMs": { "type": "integer", "description": "Total link check duration in milliseconds" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["sourcePage", "targetUrl", "linkType", "statusCode", "isBroken", "isRedirected", "finalUrl", "responseTimeMs"] },
+          "transformation": { "fields": ["severity", "statusCode", "targetUrl", "linkType", "redirectHops", "isBroken", "hasMixedContentHttp", "responseTimeMs"] },
           "display": {
             "component": "table",
             "properties": {
+              "severity": { "label": "Severity", "format": "text" },
+              "statusCode": { "label": "HTTP", "format": "number" },
               "targetUrl": { "label": "Target URL", "format": "link" },
               "linkType": { "label": "Type", "format": "text" },
-              "statusCode": { "label": "HTTP", "format": "number" },
+              "redirectHops": { "label": "Hops", "format": "number" },
               "isBroken": { "label": "Broken", "format": "boolean" },
-              "isRedirected": { "label": "Redirected", "format": "boolean" },
+              "hasMixedContentHttp": { "label": "Mixed HTTP", "format": "boolean" },
               "responseTimeMs": { "label": "Latency (ms)", "format": "number" }
             }
           }

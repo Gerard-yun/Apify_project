@@ -1,4 +1,12 @@
 {
-  "actor-start": { "eventTitle": "Actor start", "eventDescription": "Flat fee per Actor run.", "eventPriceUsd": 0.005 },
-  "preview-extracted": { "eventTitle": "Social preview metadata extracted", "eventDescription": "Charged per URL extracted for OpenGraph, Twitter Card, and favicon metadata.", "eventPriceUsd": 0.004 }
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Charged once per run when the Actor starts.",
+    "eventPriceUsd": 0.001
+  },
+  "preview-extracted": {
+    "eventTitle": "Social preview audited",
+    "eventDescription": "Charged per URL audited for OpenGraph, Twitter Card, and og:image reachability.",
+    "eventPriceUsd": 0.0008
+  }
 }

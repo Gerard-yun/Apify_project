@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "npm-pypi-package-stats-mcp",
   "title": "npm & PyPI Package Downloads, Dependencies & Health API (MCP)",
-  "description": "Audit npm and PyPI packages at scale: latest version, weekly/monthly npm downloads, license, maintainers, homepage/GitHub links, dependency counts, and last release timestamp via official registry APIs. Built for DevTools teams, SBOM audits, and AI coding agents (MCP).",
-  "version": "1.0",
+  "description": "Audit npm and PyPI packages in parallel with weekly/monthly download metrics (including live PyPIStats), real-time Google OSV.dev vulnerability scanning, A+ to F health grades, TypeScript/ESM checks, and dependency lists.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-start" },
   "input": "./input_schema.json",
@@ -12,20 +12,45 @@
   "storages": {
     "dataset": {
       "actorSpecification": 1,
-      "title": "npm & PyPI Packages Dataset",
+      "title": "npm & PyPI Package Health Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "ecosystem": { "type": "string", "description": "npm or PyPI" },
+          "name": { "type": "string", "description": "Package name" },
+          "latestVersion": { "type": ["string", "null"], "description": "Latest published version" },
+          "healthScore": { "type": "integer", "description": "0-100 package health score" },
+          "healthGrade": { "type": "string", "description": "Letter grade (A+ to F)" },
+          "maintenanceStatus": { "type": "string", "description": "ACTIVE, STABLE, STALE, or DEPRECATED" },
+          "isDeprecated": { "type": "boolean", "description": "True if deprecated (npm) or yanked (PyPI)" },
+          "weeklyDownloads": { "type": ["integer", "null"], "description": "Last 7-day download count (npm API & PyPIStats)" },
+          "monthlyDownloads": { "type": ["integer", "null"], "description": "Last 30-day download count" },
+          "knownVulnCount": { "type": "integer", "description": "Known vulnerabilities on latest version via Google OSV.dev" },
+          "knownVulnIds": { "type": "array", "description": "CVE / GHSA advisory IDs from OSV.dev" },
+          "license": { "type": ["string", "null"], "description": "Package license" },
+          "dependencyCount": { "type": "integer", "description": "Direct dependency count" },
+          "daysSinceLastPublish": { "type": ["integer", "null"], "description": "Days since latest release" },
+          "registryUrl": { "type": "string", "description": "Official npm or PyPI package URL" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["ecosystem", "name", "latestVersion", "weeklyDownloads", "monthlyDownloads", "license", "dependencyCount", "lastPublishDate", "registryUrl"] },
+          "transformation": { "fields": ["ecosystem", "name", "latestVersion", "healthGrade", "healthScore", "maintenanceStatus", "weeklyDownloads", "knownVulnCount", "license", "registryUrl"] },
           "display": {
             "component": "table",
             "properties": {
-              "ecosystem": { "label": "Eco", "format": "text" },
+              "ecosystem": { "label": "Ecosystem", "format": "text" },
               "name": { "label": "Package", "format": "text" },
               "latestVersion": { "label": "Version", "format": "text" },
+              "healthGrade": { "label": "Grade", "format": "text" },
+              "healthScore": { "label": "Score", "format": "number" },
+              "maintenanceStatus": { "label": "Status", "format": "text" },
               "weeklyDownloads": { "label": "Weekly DLs", "format": "number" },
+              "knownVulnCount": { "label": "OSV Vulns", "format": "number" },
               "license": { "label": "License", "format": "text" },
-              "registryUrl": { "label": "Link", "format": "link" }
+              "registryUrl": { "label": "Registry", "format": "link" }
             }
           }
         }

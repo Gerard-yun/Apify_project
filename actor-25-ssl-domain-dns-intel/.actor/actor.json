@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "domain-ssl-dns-security-intel-mcp",
   "title": "Domain DNS, SSL Certificate & Security Headers Auditor (MCP)",
-  "description": "Audit any list of domains for SSL/TLS certificate expiry days & issuer, complete DNS records (A, MX, NS, SPF, DMARC), and HTTP security headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options) with a 0-100 security grade. Built for DevSecOps, cyber-risk & AI agents (MCP).",
-  "version": "1.0",
+  "description": "Audit domains for TLS/SSL expiry & protocol, HTTP-to-HTTPS redirect enforcement, HSTS/CSP/COOP/Permissions-Policy headers, CAA/SPF/DMARC/DKIM DNS records, and A+ to F security grades with remediation steps.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-start" },
   "input": "./input_schema.json",
@@ -13,19 +13,49 @@
     "dataset": {
       "actorSpecification": 1,
       "title": "Domain SSL & Security Audit Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string", "description": "Audited domain name" },
+          "securityScore": { "type": "integer", "description": "0-100 overall security posture score" },
+          "securityGrade": { "type": "string", "description": "Letter grade (A+ to F)" },
+          "sslValid": { "type": "boolean", "description": "True if TLS certificate is valid" },
+          "sslDaysRemaining": { "type": ["integer", "null"], "description": "Days remaining before SSL certificate expiry" },
+          "sslExpiryStatus": { "type": "string", "description": "HEALTHY, EXPIRING_SOON, EXPIRED, or INVALID" },
+          "sslIssuer": { "type": ["string", "null"], "description": "Certificate Authority issuer" },
+          "tlsProtocol": { "type": ["string", "null"], "description": "Negotiated TLS protocol (e.g. TLSv1.3)" },
+          "redirectsHttpToHttps": { "type": "boolean", "description": "True if port 80 redirects to HTTPS" },
+          "dnsProvider": { "type": "string", "description": "Detected DNS host (Cloudflare, AWS Route 53, Google Cloud DNS, etc.)" },
+          "emailProvider": { "type": "string", "description": "Detected email host from MX records" },
+          "hasCaa": { "type": "boolean", "description": "True if DNS CAA records restrict certificate issuance" },
+          "hasSpf": { "type": "boolean", "description": "True if SPF TXT record exists" },
+          "hasDmarc": { "type": "boolean", "description": "True if _dmarc TXT record exists" },
+          "dmarcPolicy": { "type": "string", "description": "DMARC policy (reject, quarantine, none)" },
+          "dkimSelectorsFound": { "type": "array", "description": "Active DKIM selectors discovered among common enterprise selectors" },
+          "hasHsts": { "type": "boolean", "description": "True if Strict-Transport-Security header is set" },
+          "hasCsp": { "type": "boolean", "description": "True if Content-Security-Policy header is set" },
+          "criticalFindings": { "type": "array", "description": "Critical security findings" },
+          "remediationSteps": { "type": "array", "description": "Concrete remediation actions" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["domain", "securityScore", "sslValid", "sslDaysRemaining", "sslIssuer", "hasSpf", "hasDmarc", "hasHsts", "hasCsp"] },
+          "transformation": { "fields": ["domain", "securityGrade", "securityScore", "sslExpiryStatus", "sslDaysRemaining", "dnsProvider", "dmarcPolicy", "hasCaa", "hasHsts", "hasCsp"] },
           "display": {
             "component": "table",
             "properties": {
               "domain": { "label": "Domain", "format": "text" },
+              "securityGrade": { "label": "Grade", "format": "text" },
               "securityScore": { "label": "Score", "format": "number" },
-              "sslValid": { "label": "SSL OK", "format": "boolean" },
-              "sslDaysRemaining": { "label": "SSL Days Left", "format": "number" },
-              "sslIssuer": { "label": "SSL Issuer", "format": "text" },
-              "hasHsts": { "label": "HSTS", "format": "boolean" }
+              "sslExpiryStatus": { "label": "SSL Status", "format": "text" },
+              "sslDaysRemaining": { "label": "SSL Days", "format": "number" },
+              "dnsProvider": { "label": "DNS Host", "format": "text" },
+              "dmarcPolicy": { "label": "DMARC", "format": "text" },
+              "hasCaa": { "label": "CAA", "format": "boolean" },
+              "hasHsts": { "label": "HSTS", "format": "boolean" },
+              "hasCsp": { "label": "CSP", "format": "boolean" }
             }
           }
         }

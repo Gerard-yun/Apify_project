@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "hackernews-tech-trends-sentiment-mcp",
   "title": "Hacker News Top Stories, Show HN & Tech Trends API (MCP)",
-  "description": "Track Hacker News front-page stories, Show HN startup launches, Ask HN discussions, points, and comment counts filtered by keyword, tag, minimum points, and time range via the official HN Algolia API. Built for VCs, founders, DevTools teams & AI agents (MCP).",
-  "version": "1.0",
+  "description": "Track Hacker News trends, Show HN startups, and breaking tech discussions with pointsPerHour viral velocity, 0-100 viralScore, comment-to-point ratios, and DIGEST_MARKDOWN briefings.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-start" },
   "input": "./input_schema.json",
@@ -12,19 +12,42 @@
   "storages": {
     "dataset": {
       "actorSpecification": 1,
-      "title": "Hacker News Stories Dataset",
+      "title": "Hacker News Viral Trends Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "objectID": { "type": ["string", "null"], "description": "Hacker News item ID" },
+          "postType": { "type": "string", "description": "Show HN, Ask HN, Launch HN, Tell HN, or Story" },
+          "title": { "type": ["string", "null"], "description": "Story title" },
+          "url": { "type": ["string", "null"], "description": "External article URL if present" },
+          "sourceDomain": { "type": ["string", "null"], "description": "Hostname of external URL" },
+          "author": { "type": ["string", "null"], "description": "HN submitter username" },
+          "points": { "type": "integer", "description": "Total HN upvotes" },
+          "numComments": { "type": "integer", "description": "Total discussion comments" },
+          "hoursAgo": { "type": ["number", "null"], "description": "Hours elapsed since submission" },
+          "pointsPerHour": { "type": ["number", "null"], "description": "Upvote velocity per hour" },
+          "commentToPointRatio": { "type": "number", "description": "Comments divided by points (discussion depth)" },
+          "viralScore": { "type": "integer", "description": "0-100 combined viral momentum score" },
+          "createdAt": { "type": ["string", "null"], "description": "ISO submission timestamp" },
+          "hnUrl": { "type": ["string", "null"], "description": "Direct Hacker News discussion link" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["objectID", "title", "points", "numComments", "author", "createdAt", "url", "hnUrl"] },
+          "transformation": { "fields": ["postType", "title", "viralScore", "points", "numComments", "pointsPerHour", "sourceDomain", "hnUrl"] },
           "display": {
             "component": "table",
             "properties": {
+              "postType": { "label": "Type", "format": "text" },
               "title": { "label": "Title", "format": "text" },
+              "viralScore": { "label": "Viral", "format": "number" },
               "points": { "label": "Points", "format": "number" },
               "numComments": { "label": "Comments", "format": "number" },
-              "author": { "label": "Author", "format": "text" },
-              "hnUrl": { "label": "HN Thread", "format": "link" }
+              "pointsPerHour": { "label": "Pts/Hr", "format": "number" },
+              "sourceDomain": { "label": "Domain", "format": "text" },
+              "hnUrl": { "label": "HN Link", "format": "link" }
             }
           }
         }

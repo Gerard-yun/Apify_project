@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "github-repo-developer-leads-mcp",
   "title": "GitHub Repository, Stars, Releases & Tech Signals API (MCP)",
-  "description": "Discover trending & high-growth GitHub repositories by topic, language, minimum stars, and push date. Extracts stars, forks, open issues, license, homepage, topics, and owner details via official GitHub REST API. Built for DevTools B2B sales, VCs & AI agents (MCP).",
-  "version": "1.0",
+  "description": "Search GitHub repositories with star velocity (starsPerDay), 0-100 breakout momentumScore, activity status (HYPER_ACTIVE/ACTIVE/STALE), commercial homepage detection, and createdAfter startup filters.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-start" },
   "input": "./input_schema.json",
@@ -12,18 +12,44 @@
   "storages": {
     "dataset": {
       "actorSpecification": 1,
-      "title": "GitHub Repositories Dataset",
+      "title": "GitHub Repository Intelligence Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "fullName": { "type": "string", "description": "owner/repo full name" },
+          "owner": { "type": ["string", "null"], "description": "GitHub user or organization login" },
+          "ownerType": { "type": ["string", "null"], "description": "Organization or User" },
+          "description": { "type": ["string", "null"], "description": "Repository description" },
+          "stars": { "type": "integer", "description": "Total GitHub stars" },
+          "forks": { "type": "integer", "description": "Total forks" },
+          "starsPerDay": { "type": ["number", "null"], "description": "Average star velocity per day since creation" },
+          "momentumScore": { "type": "integer", "description": "0-100 breakout momentum score" },
+          "activityStatus": { "type": "string", "description": "HYPER_ACTIVE, ACTIVE, MAINTAINED, STALE, or ARCHIVED" },
+          "daysSinceLastPush": { "type": ["integer", "null"], "description": "Days since last git push" },
+          "forkToStarRatioPct": { "type": "number", "description": "Fork-to-star percentage" },
+          "hasCommercialHomepage": { "type": "boolean", "description": "True if homepage is a non-GitHub domain" },
+          "language": { "type": ["string", "null"], "description": "Primary programming language" },
+          "license": { "type": ["string", "null"], "description": "SPDX license identifier" },
+          "homepage": { "type": ["string", "null"], "description": "Project homepage URL" },
+          "htmlUrl": { "type": ["string", "null"], "description": "GitHub repository URL" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["fullName", "stars", "forks", "language", "license", "homepage", "pushedAt", "htmlUrl"] },
+          "transformation": { "fields": ["fullName", "momentumScore", "stars", "starsPerDay", "activityStatus", "ownerType", "language", "hasCommercialHomepage", "htmlUrl"] },
           "display": {
             "component": "table",
             "properties": {
-              "fullName": { "label": "Repo", "format": "text" },
+              "fullName": { "label": "Repository", "format": "text" },
+              "momentumScore": { "label": "Momentum", "format": "number" },
               "stars": { "label": "Stars", "format": "number" },
-              "forks": { "label": "Forks", "format": "number" },
+              "starsPerDay": { "label": "Stars/Day", "format": "number" },
+              "activityStatus": { "label": "Activity", "format": "text" },
+              "ownerType": { "label": "Owner", "format": "text" },
               "language": { "label": "Language", "format": "text" },
+              "hasCommercialHomepage": { "label": "Commercial", "format": "boolean" },
               "htmlUrl": { "label": "GitHub", "format": "link" }
             }
           }

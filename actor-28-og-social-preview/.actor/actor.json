@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "og-social-preview-card-extractor-mcp",
   "title": "Bulk OpenGraph, Twitter Card & Social Preview Extractor (MCP)",
-  "description": "Extract clean link-preview metadata from hundreds of URLs in parallel: og:title, og:description, og:image, Twitter Card tags, high-res favicons, canonical URL, theme color, and RSS links via Crawlee + Apify Proxy. Built for SaaS apps, marketers & AI agents (MCP).",
-  "version": "1.0",
+  "description": "Extract and audit OpenGraph, Twitter/X Cards, LinkedIn/Slack link previews, favicons, RSS feeds, and live og:image HTTP reachability & file size with 0-100 socialReadinessScore and A+ to F grades.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-crawlee-cheerio" },
   "input": "./input_schema.json",
@@ -12,18 +12,44 @@
   "storages": {
     "dataset": {
       "actorSpecification": 1,
-      "title": "Social Preview Metadata Dataset",
+      "title": "Social Preview & OpenGraph Audit Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "description": "Audited webpage URL" },
+          "domain": { "type": ["string", "null"], "description": "Hostname" },
+          "socialReadinessScore": { "type": "integer", "description": "0-100 social sharing card completeness score" },
+          "socialGrade": { "type": "string", "description": "Letter grade (A+ to F)" },
+          "missingTags": { "type": "array", "description": "List of missing or broken social preview tags" },
+          "ogTitle": { "type": ["string", "null"], "description": "OpenGraph or fallback page title" },
+          "ogDescription": { "type": ["string", "null"], "description": "OpenGraph or fallback meta description" },
+          "ogImage": { "type": ["string", "null"], "description": "Resolved og:image URL" },
+          "ogImageReachable": { "type": ["boolean", "null"], "description": "True if live HEAD request to og:image returned HTTP 2xx" },
+          "ogImageStatus": { "type": ["integer", "null"], "description": "HTTP status code of og:image" },
+          "ogImageSizeKb": { "type": ["number", "null"], "description": "Content-Length of og:image in KB" },
+          "twitterCard": { "type": ["string", "null"], "description": "twitter:card type (e.g. summary_large_image)" },
+          "favicon": { "type": ["string", "null"], "description": "Resolved favicon URL" },
+          "rssFeedUrl": { "type": ["string", "null"], "description": "Auto-discovered RSS/Atom feed URL if present" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["url", "ogTitle", "ogDescription", "ogImage", "twitterCard", "favicon", "themeColor"] },
+          "transformation": { "fields": ["ogImage", "domain", "socialGrade", "socialReadinessScore", "ogTitle", "ogImageReachable", "ogImageSizeKb", "twitterCard", "missingTags", "url"] },
           "display": {
             "component": "table",
             "properties": {
-              "url": { "label": "URL", "format": "link" },
+              "ogImage": { "label": "OG Image", "format": "image" },
+              "domain": { "label": "Domain", "format": "text" },
+              "socialGrade": { "label": "Grade", "format": "text" },
+              "socialReadinessScore": { "label": "Score", "format": "number" },
               "ogTitle": { "label": "OG Title", "format": "text" },
-              "ogImage": { "label": "OG Image", "format": "link" },
-              "twitterCard": { "label": "Twitter Card", "format": "text" }
+              "ogImageReachable": { "label": "Img OK", "format": "boolean" },
+              "ogImageSizeKb": { "label": "Img KB", "format": "number" },
+              "twitterCard": { "label": "Twitter Card", "format": "text" },
+              "missingTags": { "label": "Missing", "format": "array" },
+              "url": { "label": "URL", "format": "link" }
             }
           }
         }
