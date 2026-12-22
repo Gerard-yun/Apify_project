@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "website-seo-audit-crawler-mcp",
   "title": "Website SEO, Schema.org & Technical Audit Crawler (MCP)",
-  "description": "Automated technical SEO site auditor powered by Crawlee + Apify Proxy: scores every page (0-100), checks title/meta lengths, H1 hierarchy, canonical, robots, OpenGraph, JSON-LD Schema.org, missing image alt attributes, link counts, and load time. Built for SEO agencies and AI agents (MCP).",
-  "version": "1.0",
+  "description": "Multi-page technical SEO auditor returning 0-100 scores, A+ to F grades, critical vs warning issues, cross-page duplicate Title/Meta detection, Schema.org JSON-LD, hreflang, render-blocking scripts, and robots.txt/sitemap.xml health.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-crawlee-cheerio" },
   "input": "./input_schema.json",
@@ -13,21 +13,55 @@
     "dataset": {
       "actorSpecification": 1,
       "title": "Technical SEO Audit Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "description": "Audited page URL" },
+          "statusCode": { "type": "integer", "description": "HTTP status code" },
+          "isHttps": { "type": "boolean", "description": "Whether page is served over HTTPS" },
+          "seoScore": { "type": "integer", "description": "0-100 technical SEO score" },
+          "grade": { "type": "string", "description": "Letter grade (A+ to F)" },
+          "responseTimeMs": { "type": "integer", "description": "HTML response time in milliseconds" },
+          "htmlSizeKb": { "type": "number", "description": "Raw HTML payload size in KB" },
+          "textToHtmlRatioPct": { "type": "number", "description": "Visible text to HTML ratio percentage" },
+          "title": { "type": ["string", "null"], "description": "Page <title> text" },
+          "titleLength": { "type": "integer", "description": "Character length of <title>" },
+          "isDuplicateTitle": { "type": "boolean", "description": "True if duplicate title detected across crawled pages" },
+          "metaDescription": { "type": ["string", "null"], "description": "Meta description text" },
+          "metaDescLength": { "type": "integer", "description": "Character length of meta description" },
+          "isDuplicateMetaDesc": { "type": "boolean", "description": "True if duplicate meta description detected" },
+          "canonical": { "type": ["string", "null"], "description": "Canonical link href" },
+          "canonicalMismatch": { "type": "boolean", "description": "True if canonical points to a different URL" },
+          "h1Count": { "type": "integer", "description": "Number of H1 headings" },
+          "wordCount": { "type": "integer", "description": "Body word count" },
+          "imagesMissingAlt": { "type": "integer", "description": "Count of images missing alt attributes" },
+          "renderBlockingScripts": { "type": "integer", "description": "Synchronous <script> tags in <head>" },
+          "schemaTypes": { "type": "array", "description": "JSON-LD Schema.org @type values found" },
+          "criticalIssuesCount": { "type": "integer", "description": "Count of critical SEO errors" },
+          "warningIssuesCount": { "type": "integer", "description": "Count of SEO warnings" },
+          "criticalIssues": { "type": "array", "description": "Critical issues requiring immediate fix" },
+          "warningIssues": { "type": "array", "description": "Recommended SEO improvements" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
           "transformation": {
-            "fields": ["url", "seoScore", "statusCode", "titleLength", "metaDescLength", "h1Count", "imagesMissingAlt", "schemaTypes", "issueCount", "issues"]
+            "fields": ["url", "grade", "seoScore", "statusCode", "responseTimeMs", "criticalIssuesCount", "warningIssuesCount", "isDuplicateTitle", "schemaTypes"]
           },
           "display": {
             "component": "table",
             "properties": {
               "url": { "label": "URL", "format": "link" },
-              "seoScore": { "label": "SEO Score", "format": "number" },
+              "grade": { "label": "Grade", "format": "text" },
+              "seoScore": { "label": "Score", "format": "number" },
               "statusCode": { "label": "HTTP", "format": "number" },
-              "h1Count": { "label": "H1s", "format": "number" },
-              "imagesMissingAlt": { "label": "No Alt", "format": "number" },
-              "issueCount": { "label": "Issues", "format": "number" }
+              "responseTimeMs": { "label": "Time (ms)", "format": "number" },
+              "criticalIssuesCount": { "label": "Critical", "format": "number" },
+              "warningIssuesCount": { "label": "Warnings", "format": "number" },
+              "isDuplicateTitle": { "label": "Dup Title", "format": "boolean" },
+              "schemaTypes": { "label": "Schema.org", "format": "array" }
             }
           }
         }

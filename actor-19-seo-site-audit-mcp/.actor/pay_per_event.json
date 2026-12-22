@@ -1,12 +1,12 @@
 {
   "actor-start": {
     "eventTitle": "Actor start",
-    "eventDescription": "Flat fee per Actor run initialization.",
-    "eventPriceUsd": 0.01
+    "eventDescription": "Charged once per run when the Actor starts.",
+    "eventPriceUsd": 0.001
   },
   "page-audited": {
-    "eventTitle": "Web page SEO audited",
-    "eventDescription": "Charged per web page audited with full SEO score, Schema.org, meta, and issue diagnostics.",
-    "eventPriceUsd": 0.01
+    "eventTitle": "Page SEO audited",
+    "eventDescription": "Charged per webpage audited for technical SEO and Schema.org checks.",
+    "eventPriceUsd": 0.0015
   }
 }

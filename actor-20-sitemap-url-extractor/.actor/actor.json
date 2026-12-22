@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "sitemap-rss-url-extractor-mcp",
   "title": "Sitemap, Robots.txt & Full Website URL Extractor (MCP)",
-  "description": "Discover and recursively parse sitemap.xml, sitemap index files, and robots.txt for any domain. Returns clean URLs, lastmod dates, changefreq, priority, and path filters. Built for SEO teams, RAG crawlers, and AI agents (MCP).",
-  "version": "1.0",
+  "description": "Recursively extract website URLs from robots.txt, sitemap indexes, and gzipped .xml.gz sitemaps with content-type taxonomy, freshness tracking, include/exclude filters, and section analytics.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-start" },
   "input": "./input_schema.json",
@@ -13,17 +13,39 @@
     "dataset": {
       "actorSpecification": 1,
       "title": "Extracted Website URLs Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string", "description": "Source website domain" },
+          "url": { "type": "string", "description": "Extracted page URL" },
+          "lastmod": { "type": ["string", "null"], "description": "ISO last-modified timestamp from sitemap" },
+          "daysSinceModified": { "type": ["integer", "null"], "description": "Days elapsed since lastmod" },
+          "isRecentlyUpdated": { "type": "boolean", "description": "True if modified within the last 30 days" },
+          "changefreq": { "type": ["string", "null"], "description": "Sitemap changefreq hint" },
+          "priority": { "type": ["number", "null"], "description": "Sitemap numeric priority (0.0-1.0)" },
+          "pathDepth": { "type": "integer", "description": "URL path segment depth" },
+          "topSection": { "type": "string", "description": "First path segment (e.g., /blog, /docs, /)" },
+          "contentType": { "type": "string", "description": "Auto-classified type (homepage, blog, docs, product, category, pricing, legal, page)" },
+          "imageCount": { "type": "integer", "description": "Count of <image:image> entries in sitemap" },
+          "newsTitle": { "type": ["string", "null"], "description": "Google News <news:title> if present" },
+          "sourceSitemap": { "type": "string", "description": "Sitemap XML URL where this URL was found" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["domain", "url", "lastmod", "changefreq", "priority", "sourceSitemap"] },
+          "transformation": { "fields": ["domain", "url", "contentType", "topSection", "pathDepth", "lastmod", "isRecentlyUpdated", "sourceSitemap"] },
           "display": {
             "component": "table",
             "properties": {
               "domain": { "label": "Domain", "format": "text" },
               "url": { "label": "URL", "format": "link" },
+              "contentType": { "label": "Type", "format": "text" },
+              "topSection": { "label": "Section", "format": "text" },
+              "pathDepth": { "label": "Depth", "format": "number" },
               "lastmod": { "label": "Last Modified", "format": "text" },
-              "priority": { "label": "Priority", "format": "text" }
+              "isRecentlyUpdated": { "label": "Fresh (30d)", "format": "boolean" }
             }
           }
         }

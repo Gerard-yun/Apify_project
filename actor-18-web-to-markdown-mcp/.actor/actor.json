@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "web-to-markdown-rag-mcp",
   "title": "LLM-Ready Web to Clean Markdown & RAG Crawler (MCP)",
-  "description": "Convert any website or docs site into clean, noise-free Markdown for LLMs, RAG vector DBs, and AI agents (MCP). Strips nav/footer/ads, extracts headings, metadata, token estimates, and crawls subpages via Crawlee + Apify Proxy.",
-  "version": "1.0",
+  "description": "Convert websites and documentation hubs into boilerplate-free ATX Markdown, heading-aware semantic RAG chunks with token overlap, SHA-256 content hashes, and llms.txt / llms-full.txt exports.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-crawlee-cheerio" },
   "input": "./input_schema.json",
@@ -12,12 +12,35 @@
   "storages": {
     "dataset": {
       "actorSpecification": 1,
-      "title": "LLM-Ready Markdown Pages Dataset",
+      "title": "LLM-Ready Markdown & RAG Pages Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "description": "Final resolved page URL" },
+          "title": { "type": ["string", "null"], "description": "HTML page title" },
+          "description": { "type": ["string", "null"], "description": "Meta or OpenGraph description" },
+          "canonicalUrl": { "type": ["string", "null"], "description": "Canonical URL if present" },
+          "lang": { "type": ["string", "null"], "description": "HTML lang attribute" },
+          "author": { "type": ["string", "null"], "description": "Article author metadata" },
+          "publishedTime": { "type": ["string", "null"], "description": "Published timestamp if present" },
+          "statusCode": { "type": "integer", "description": "HTTP response status code" },
+          "contentHash": { "type": "string", "description": "16-char SHA-256 hash of Markdown for incremental RAG deduplication" },
+          "wordCount": { "type": "integer", "description": "Extracted Markdown word count" },
+          "estimatedTokens": { "type": "integer", "description": "Estimated LLM token count (~1.33x words)" },
+          "headingsCount": { "type": "integer", "description": "Number of H1-H3 headings" },
+          "codeBlocksCount": { "type": "integer", "description": "Number of fenced code blocks" },
+          "tablesCount": { "type": "integer", "description": "Number of HTML tables converted" },
+          "chunksCount": { "type": "integer", "description": "Number of semantic RAG chunks generated" },
+          "chunks": { "type": "array", "description": "Heading-aware RAG vector chunks with token counts" },
+          "markdown": { "type": "string", "description": "Clean boilerplate-free ATX Markdown" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
           "transformation": {
-            "fields": ["url", "title", "wordCount", "estimatedTokens", "headingsCount", "statusCode", "markdown"]
+            "fields": ["url", "title", "wordCount", "estimatedTokens", "chunksCount", "contentHash", "statusCode"]
           },
           "display": {
             "component": "table",
@@ -26,6 +49,8 @@
               "title": { "label": "Title", "format": "text" },
               "wordCount": { "label": "Words", "format": "number" },
               "estimatedTokens": { "label": "Est. Tokens", "format": "number" },
+              "chunksCount": { "label": "RAG Chunks", "format": "number" },
+              "contentHash": { "label": "Hash", "format": "text" },
               "statusCode": { "label": "HTTP", "format": "number" }
             }
           }

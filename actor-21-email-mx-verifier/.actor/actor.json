@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "bulk-email-domain-verifier-mcp",
   "title": "Bulk B2B Email & Domain MX/SPF/DMARC Verifier (MCP)",
-  "description": "Clean cold-email lists before sending: validates email syntax, flags disposable & role accounts (info@, sales@), verifies live DNS MX records, identifies mail provider (Google Workspace, Microsoft 365, Zoho), and checks SPF/DMARC deliverability. Built for B2B sales & AI SDRs (MCP).",
-  "version": "1.0",
+  "description": "Verify bulk B2B email lists with live DNS MX/SPF/DMARC policy checks, enterprise gateway detection (Google Workspace, M365, Proofpoint, Mimecast), 75+ disposable domain blocker, typo auto-suggestions, and SAFE_TO_SEND deliverability scoring.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-start" },
   "input": "./input_schema.json",
@@ -13,19 +13,46 @@
     "dataset": {
       "actorSpecification": 1,
       "title": "Verified B2B Emails Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "description": "Normalized email address" },
+          "status": { "type": "string", "description": "VALID, RISKY, DISPOSABLE, NO_MX_RECORD, TYPO_SUSPECTED, or INVALID_SYNTAX" },
+          "recommendation": { "type": "string", "description": "SAFE_TO_SEND, CAUTION, or DO_NOT_SEND" },
+          "deliverabilityScore": { "type": "integer", "description": "0-100 deliverability readiness score" },
+          "syntaxValid": { "type": "boolean", "description": "RFC syntax check result" },
+          "didYouMean": { "type": ["string", "null"], "description": "Suggested correction for common domain typos (e.g. gmial.com -> gmail.com)" },
+          "domain": { "type": "string", "description": "Email domain" },
+          "isB2B": { "type": "boolean", "description": "True if non-free, non-disposable corporate domain" },
+          "hasMx": { "type": "boolean", "description": "True if active DNS MX records exist" },
+          "provider": { "type": "string", "description": "Detected mail provider (Google Workspace, Microsoft 365, Proofpoint, Mimecast, etc.)" },
+          "isEnterpriseGateway": { "type": "boolean", "description": "True if protected by Proofpoint, Mimecast, Barracuda, or Cisco IronPort" },
+          "isDisposable": { "type": "boolean", "description": "True if known burner/disposable domain" },
+          "isFreeProvider": { "type": "boolean", "description": "True if consumer webmail (gmail, yahoo, etc.)" },
+          "isRoleAccount": { "type": "boolean", "description": "True if role-based mailbox (info@, sales@, support@)" },
+          "hasSpf": { "type": "boolean", "description": "True if domain publishes an SPF TXT record" },
+          "spfStrictness": { "type": "string", "description": "SPF policy strictness (hardfail (-all), softfail (~all), neutral, none)" },
+          "hasDmarc": { "type": "boolean", "description": "True if domain publishes a _dmarc TXT record" },
+          "dmarcPolicy": { "type": "string", "description": "DMARC policy (reject, quarantine, none)" },
+          "riskReasons": { "type": "array", "description": "Specific deliverability risk flags" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
-          "transformation": { "fields": ["email", "status", "deliverabilityScore", "provider", "hasMx", "isDisposable", "isRoleAccount", "hasSpf", "hasDmarc"] },
+          "transformation": { "fields": ["email", "recommendation", "status", "deliverabilityScore", "provider", "isB2B", "isDisposable", "dmarcPolicy", "spfStrictness", "didYouMean"] },
           "display": {
             "component": "table",
             "properties": {
               "email": { "label": "Email", "format": "text" },
+              "recommendation": { "label": "Action", "format": "text" },
               "status": { "label": "Status", "format": "text" },
               "deliverabilityScore": { "label": "Score", "format": "number" },
-              "provider": { "label": "Mail Provider", "format": "text" },
-              "hasMx": { "label": "MX Valid", "format": "boolean" },
-              "isRoleAccount": { "label": "Role", "format": "boolean" }
+              "provider": { "label": "Provider", "format": "text" },
+              "isB2B": { "label": "B2B", "format": "boolean" },
+              "isDisposable": { "label": "Disposable", "format": "boolean" },
+              "dmarcPolicy": { "label": "DMARC", "format": "text" }
             }
           }
         }
