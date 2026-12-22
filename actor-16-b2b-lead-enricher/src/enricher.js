@@ -293,7 +293,7 @@ export function extractSignalsFromHtml(html, $, baseUrl) {
     }
   }
 
-  // Collect socials from JSON-LD sameAs first
+  // Collect socials & messaging platforms from JSON-LD sameAs and links
   const checkSocial = (url) => {
     if (/linkedin\.com\/company\//i.test(url) && !socials.linkedinUrl) socials.linkedinUrl = url.split('?')[0];
     if (/(?:twitter\.com|x\.com)\/[a-zA-Z0-9_]+/i.test(url) && !/share|intent/i.test(url) && !socials.twitterUrl) socials.twitterUrl = url.split('?')[0];
@@ -301,6 +301,12 @@ export function extractSignalsFromHtml(html, $, baseUrl) {
     if (/youtube\.com\/(?:@|channel\/|c\/)/i.test(url) && !socials.youtubeUrl) socials.youtubeUrl = url.split('?')[0];
     if (/instagram\.com\/[a-zA-Z0-9_.]+/i.test(url) && !socials.instagramUrl) socials.instagramUrl = url.split('?')[0];
     if (/crunchbase\.com\/organization\//i.test(url) && !socials.crunchbaseUrl) socials.crunchbaseUrl = url.split('?')[0];
+    if (/facebook\.com\/[a-zA-Z0-9_.-]+/i.test(url) && !/sharer|share\.php|tr\?/i.test(url) && !socials.facebookUrl) socials.facebookUrl = url.split('?')[0];
+    if (/tiktok\.com\/@[a-zA-Z0-9_.]+/i.test(url) && !socials.tiktokUrl) socials.tiktokUrl = url.split('?')[0];
+    if (/threads\.net\/@[a-zA-Z0-9_.]+/i.test(url) && !socials.threadsUrl) socials.threadsUrl = url.split('?')[0];
+    if (/(?:discord\.gg|discord\.com\/invite)\/[a-zA-Z0-9-]+/i.test(url) && !socials.discordUrl) socials.discordUrl = url.split('?')[0];
+    if (/(?:t\.me|telegram\.me)\/[a-zA-Z0-9_]+/i.test(url) && !socials.telegramUrl) socials.telegramUrl = url.split('?')[0];
+    if (/(?:wa\.me|api\.whatsapp\.com\/send)/i.test(url) && !socials.whatsappUrl) socials.whatsappUrl = url;
   };
   for (const s of jsonLd.sameAs) checkSocial(s);
 

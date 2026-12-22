@@ -56,6 +56,12 @@ try {
       youtubeUrl: null,
       instagramUrl: null,
       crunchbaseUrl: null,
+      facebookUrl: null,
+      tiktokUrl: null,
+      threadsUrl: null,
+      discordUrl: null,
+      telegramUrl: null,
+      whatsappUrl: null,
       techStack: new Set(),
       techByCategory: {},
       enterpriseSignals: new Set(),
@@ -143,6 +149,12 @@ try {
       rec.youtubeUrl = rec.youtubeUrl || sig.socials.youtubeUrl || null;
       rec.instagramUrl = rec.instagramUrl || sig.socials.instagramUrl || null;
       rec.crunchbaseUrl = rec.crunchbaseUrl || sig.socials.crunchbaseUrl || null;
+      rec.facebookUrl = rec.facebookUrl || sig.socials.facebookUrl || null;
+      rec.tiktokUrl = rec.tiktokUrl || sig.socials.tiktokUrl || null;
+      rec.threadsUrl = rec.threadsUrl || sig.socials.threadsUrl || null;
+      rec.discordUrl = rec.discordUrl || sig.socials.discordUrl || null;
+      rec.telegramUrl = rec.telegramUrl || sig.socials.telegramUrl || null;
+      rec.whatsappUrl = rec.whatsappUrl || sig.socials.whatsappUrl || null;
 
       if (sig.pricingUrl) {
         rec.hasPricingPage = true;
@@ -218,6 +230,12 @@ try {
       crunchbaseUrl: r.crunchbaseUrl,
       youtubeUrl: r.youtubeUrl,
       instagramUrl: r.instagramUrl,
+      facebookUrl: r.facebookUrl,
+      tiktokUrl: r.tiktokUrl,
+      threadsUrl: r.threadsUrl,
+      discordUrl: r.discordUrl,
+      telegramUrl: r.telegramUrl,
+      whatsappUrl: r.whatsappUrl,
       techStackCount: r.techStack.size,
       techStack: Array.from(r.techStack).sort(),
       techByCategory: techCategories,
@@ -242,10 +260,12 @@ try {
 
   if (output.length > 0) {
     await Actor.pushData(output);
-    try {
-      await Actor.charge({ eventName: 'domain-enriched', count: okCount || output.length });
-    } catch (err) {
-      log.debug('PPE domain-enriched skipped', { message: err.message });
+    if (okCount > 0) {
+      try {
+        await Actor.charge({ eventName: 'domain-enriched', count: okCount });
+      } catch (err) {
+        log.debug('PPE domain-enriched skipped', { message: err.message });
+      }
     }
   }
 

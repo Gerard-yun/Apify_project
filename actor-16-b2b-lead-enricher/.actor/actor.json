@@ -2,8 +2,8 @@
   "actorSpecification": 1,
   "name": "b2b-website-lead-enricher-mcp",
   "title": "B2B Company Website Lead & Tech Stack Enricher (MCP)",
-  "description": "Turn company domains into sales-ready B2B leads: extract business emails, phone numbers, LinkedIn/X/GitHub links, 25+ tech stack signals (Stripe, HubSpot, Salesforce, Shopify, Intercom), pricing pages, and ATS careers links via Crawlee + Apify Proxy.",
-  "version": "1.0",
+  "description": "Enrich company domains with categorized emails, live DNS MX/SPF/DMARC & email provider detection, 12+ social/chat links, 55+ tech stack signals, 13 ATS hiring boards, enterprise compliance badges, and 0-100 lead scores. Failed domains are never billed.",
+  "version": "2.1",
   "buildTag": "latest",
   "meta": { "templateId": "js-crawlee-cheerio" },
   "input": "./input_schema.json",
@@ -13,20 +13,48 @@
     "dataset": {
       "actorSpecification": 1,
       "title": "B2B Enriched Company Leads Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string", "description": "Normalized company domain name" },
+          "url": { "type": "string", "description": "Final resolved homepage URL" },
+          "companyTitle": { "type": "string", "description": "Website <title> tag" },
+          "legalName": { "type": "string", "description": "Organization name from JSON-LD Schema.org" },
+          "leadScore": { "type": "integer", "description": "0-100 B2B lead quality score" },
+          "emails": { "type": "array", "description": "All deduplicated business email addresses found" },
+          "salesEmails": { "type": "array", "description": "Sales, contact, and partnership emails" },
+          "personalEmails": { "type": "array", "description": "Non-role individual email addresses" },
+          "phones": { "type": "array", "description": "Phone numbers extracted from tel: links and text" },
+          "hasValidMx": { "type": "boolean", "description": "Whether the domain has active DNS MX mail servers" },
+          "emailProvider": { "type": "string", "description": "Detected email host (Google Workspace, Microsoft 365, Proofpoint, etc.)" },
+          "hasSpf": { "type": "boolean", "description": "Whether an SPF TXT record is configured" },
+          "hasDmarc": { "type": "boolean", "description": "Whether a DMARC TXT record is configured" },
+          "linkedinUrl": { "type": "string", "description": "Company LinkedIn profile URL" },
+          "twitterUrl": { "type": "string", "description": "Company X/Twitter URL" },
+          "githubUrl": { "type": "string", "description": "Company GitHub organization URL" },
+          "techStack": { "type": "array", "description": "Detected technologies across 55+ signatures" },
+          "enterpriseSignals": { "type": "array", "description": "Detected compliance and GTM signals (SOC 2, ISO 27001, SSO, Demo CTA, Free Trial)" },
+          "hasPricingPage": { "type": "boolean", "description": "Whether a /pricing or /plans page was detected" },
+          "isHiring": { "type": "boolean", "description": "Whether an active careers page or ATS board was detected" },
+          "atsProvider": { "type": "string", "description": "Detected ATS provider (Greenhouse, Lever, Ashby, Workday, etc.)" },
+          "status": { "type": "string", "description": "OK if enriched successfully, FAILED if unreachable (unbilled)" }
+        }
+      },
       "views": {
         "overview": {
           "title": "Overview",
           "transformation": {
             "fields": [
               "domain",
-              "companyTitle",
+              "leadScore",
+              "emailProvider",
+              "salesEmails",
               "emails",
-              "phones",
               "linkedinUrl",
               "techStack",
-              "hasPricingPage",
               "atsProvider",
-              "careersUrl",
+              "enterpriseSignals",
               "status"
             ]
           },
@@ -34,11 +62,14 @@
             "component": "table",
             "properties": {
               "domain": { "label": "Domain", "format": "text" },
-              "companyTitle": { "label": "Company", "format": "text" },
-              "emails": { "label": "Emails", "format": "array" },
+              "leadScore": { "label": "Lead Score", "format": "number" },
+              "emailProvider": { "label": "Email Host", "format": "text" },
+              "salesEmails": { "label": "Sales Emails", "format": "array" },
+              "emails": { "label": "All Emails", "format": "array" },
               "linkedinUrl": { "label": "LinkedIn", "format": "link" },
               "techStack": { "label": "Tech Stack", "format": "array" },
               "atsProvider": { "label": "ATS", "format": "text" },
+              "enterpriseSignals": { "label": "Enterprise Signals", "format": "array" },
               "status": { "label": "Status", "format": "text" }
             }
           }

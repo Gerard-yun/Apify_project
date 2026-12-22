@@ -27,10 +27,10 @@
     "maxProductsPerStore": {
       "title": "Max Products Per Store",
       "type": "integer",
-      "description": "Maximum number of matching products to extract per store (1 to 2000).",
+      "description": "Maximum number of matching products to extract per store (1 to 50,000 for whole-catalog scraping).",
       "default": 50,
       "minimum": 1,
-      "maximum": 2000
+      "maximum": 50000
     },
     "detectStoreApps": {
       "title": "Detect Store Theme, Currency, Socials & 50+ Shopify Apps",

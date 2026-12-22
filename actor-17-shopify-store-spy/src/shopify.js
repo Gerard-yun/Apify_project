@@ -157,6 +157,11 @@ export function normalizeShopifyProduct(p, storeDomain, origin, rank, storeProfi
   const inStock = variants.some((v) => v.available === true);
   const availableVariants = variants.filter((v) => v.available === true).length;
   const skus = variants.map((v) => v.sku).filter(Boolean).slice(0, 15);
+  const barcodes = Array.from(new Set(variants.map((v) => v.barcode).filter(Boolean))).slice(0, 15);
+  const weightGrams = Number(firstVar.grams) || null;
+  const options = Array.isArray(p.options)
+    ? p.options.map((o) => ({ name: o.name || null, values: Array.isArray(o.values) ? o.values.slice(0, 20) : [] }))
+    : [];
   const tags = Array.isArray(p.tags)
     ? p.tags
     : (typeof p.tags === 'string' && p.tags ? p.tags.split(',').map((t) => t.trim()).filter(Boolean) : []);
@@ -173,6 +178,8 @@ export function normalizeShopifyProduct(p, storeDomain, origin, rank, storeProfi
   const variantSummary = variants.slice(0, 15).map((v) => ({
     title: v.title || 'Default',
     sku: v.sku || null,
+    barcode: v.barcode || null,
+    grams: Number(v.grams) || null,
     price: Number(v.price) || 0,
     compareAtPrice: v.compare_at_price ? Number(v.compare_at_price) : null,
     available: Boolean(v.available),
@@ -199,6 +206,9 @@ export function normalizeShopifyProduct(p, storeDomain, origin, rank, storeProfi
     variantCount: variants.length,
     availableVariants,
     skus,
+    barcodes,
+    weightGrams,
+    options,
     variantSummary,
     primaryImage: (p.images ?? [])[0]?.src ?? null,
     imageCount: (p.images ?? []).length,

@@ -1,12 +1,12 @@
 {
   "actor-start": {
     "eventTitle": "Actor start",
-    "eventDescription": "Flat fee per Actor run initialization.",
-    "eventPriceUsd": 0.01
+    "eventDescription": "Charged once per run when the Actor starts.",
+    "eventPriceUsd": 0.001
   },
   "domain-enriched": {
-    "eventTitle": "Company domain enriched",
-    "eventDescription": "Charged per B2B company domain enriched with emails, socials, tech stack, and hiring signals.",
-    "eventPriceUsd": 0.015
+    "eventTitle": "Domain enriched",
+    "eventDescription": "Charged per successfully enriched company domain (status = OK). Failed or unreachable domains are free.",
+    "eventPriceUsd": 0.0015
   }
 }

@@ -61,7 +61,7 @@ try {
     log.warning('Proxy config unavailable, using direct HTTP', { message: err.message });
   }
 
-  const limitPerStore = Math.max(1, Math.min(Number(maxProductsPerStore) || 50, 2000));
+  const limitPerStore = Math.max(1, Math.min(Number(maxProductsPerStore) || 50, 50000));
   const minP = Math.max(0, Number(minPrice) || 0);
   const maxP = Math.max(0, Number(maxPrice) || 0);
   const maxDays = Math.max(0, Number(maxDaysSincePublished) || 0);
@@ -124,7 +124,7 @@ try {
     let fallbackToRoot = false;
     let rawRank = 0;
 
-    for (let page = 1; page <= 20 && storeProducts.length < limitPerStore; page += 1) {
+    for (let page = 1; page <= 200 && storeProducts.length < limitPerStore; page += 1) {
       const pageSize = Math.min(250, Math.max(50, limitPerStore - storeProducts.length));
       let url;
       if (useCollection && !fallbackToRoot) {
